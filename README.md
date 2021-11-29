@@ -32,7 +32,8 @@ Start by installing dependencies and generating entities!
 ### Working versions for SDK
 
 ```
-[✓] Flutter (Channel stable, 2.0.6, on Linux, locale de_DE.UTF-8)
+Flutter version 2.5.3
+Dart version 2.14.4
 ```
 
 ## Dependencies

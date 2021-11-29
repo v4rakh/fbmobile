@@ -14,12 +14,13 @@ class History {
   final Map<String, HistoryMultipasteItem> multipasteItems;
 
   @JsonKey(name: "total_size")
-  final String totalSize;
+  final String? totalSize;
 
-  History({this.items, this.multipasteItems, this.totalSize});
+  History({required this.items, required this.multipasteItems, this.totalSize});
 
   // JSON Init
-  factory History.fromJson(Map<String, dynamic> json) => _$HistoryFromJson(json);
+  factory History.fromJson(Map<String, dynamic> json) =>
+      _$HistoryFromJson(json);
 
   // JSON Export
   Map<String, dynamic> toJson() => _$HistoryToJson(this);

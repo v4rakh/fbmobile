@@ -22,7 +22,7 @@ class StartUpView extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                         CircularProgressIndicator(),
-                        (model.stateMessage.isNotEmpty ? Text(model.stateMessage) : Container())
+                        (model.stateMessage!.isNotEmpty ? Text(model.stateMessage!) : Container())
                       ]))
                 : Container()));
   }

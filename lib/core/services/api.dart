@@ -24,25 +24,34 @@ class Api implements ApiErrorConverter {
   String _url = "";
   String _apiKey = "";
 
-  Map<String, String> _headers = {"Content-Type": _applicationJson, "Accept": _applicationJson};
+  Map<String, String> _headers = {
+    "Content-Type": _applicationJson,
+    "Accept": _applicationJson
+  };
   Duration _timeout = Duration(seconds: Constants.apiRequestTimeoutLimit);
 
   Future<http.Response> fetch<T>(String route) async {
     try {
-      _logger
-          .d("Requesting GET API endpoint '${_url + route}' with headers '$_headers' and maximum timeout '$_timeout'");
-      var response = await http.get(Uri.parse(_url + route), headers: _headers).timeout(_timeout);
+      _logger.d(
+          "Requesting GET API endpoint '${_url + route}' with headers '$_headers' and maximum timeout '$_timeout'");
+      var response = await http
+          .get(Uri.parse(_url + route), headers: _headers)
+          .timeout(_timeout);
       handleRestErrors(response);
       return response;
     } on TimeoutException {
-      throw ServiceException(code: ErrorCode.SOCKET_TIMEOUT, message: _errorTimeout);
+      throw ServiceException(
+          code: ErrorCode.SOCKET_TIMEOUT, message: _errorTimeout);
     } on SocketException {
-      throw ServiceException(code: ErrorCode.SOCKET_ERROR, message: _errorNoConnection);
+      throw ServiceException(
+          code: ErrorCode.SOCKET_ERROR, message: _errorNoConnection);
     }
   }
 
   Future<http.Response> post<T>(String route,
-      {Map<String, String> fields, List<File> files, Map<String, String> additionalFiles}) async {
+      {Map<String, String?>? fields,
+      List<File>? files,
+      Map<String, String>? additionalFiles}) async {
     try {
       var uri = Uri.parse(_url + route);
       var request = http.MultipartRequest('POST', uri)
@@ -54,32 +63,39 @@ class Api implements ApiErrorConverter {
       }
 
       if (fields != null && fields.isNotEmpty) {
-        request.fields.addAll(fields);
+        request.fields.addAll(fields as Map<String, String>);
       }
 
       if (files != null && files.isNotEmpty) {
         files.forEach((element) async {
-          request.files.add(await http.MultipartFile.fromPath('file[${files.indexOf(element) + 1}]', element.path));
+          request.files.add(await http.MultipartFile.fromPath(
+              'file[${files.indexOf(element) + 1}]', element.path));
         });
       }
 
       if (additionalFiles != null && additionalFiles.length > 0) {
         List<String> keys = additionalFiles.keys.toList();
         additionalFiles.forEach((key, value) {
-          var index = files != null ? files.length + keys.indexOf(key) + 1 : keys.indexOf(key) + 1;
-          request.files.add(http.MultipartFile.fromString('file[$index]', value, filename: key));
+          var index = files != null
+              ? files.length + keys.indexOf(key) + 1
+              : keys.indexOf(key) + 1;
+          request.files.add(http.MultipartFile.fromString('file[$index]', value,
+              filename: key));
         });
       }
 
-      _logger.d("Requesting POST API endpoint '${uri.toString()}' and ${request.files.length} files");
+      _logger.d(
+          "Requesting POST API endpoint '${uri.toString()}' and ${request.files.length} files");
       var multiResponse = await request.send();
       var response = await http.Response.fromStream(multiResponse);
       handleRestErrors(response);
       return response;
     } on TimeoutException {
-      throw ServiceException(code: ErrorCode.SOCKET_TIMEOUT, message: _errorTimeout);
+      throw ServiceException(
+          code: ErrorCode.SOCKET_TIMEOUT, message: _errorTimeout);
     } on SocketException {
-      throw ServiceException(code: ErrorCode.SOCKET_ERROR, message: _errorNoConnection);
+      throw ServiceException(
+          code: ErrorCode.SOCKET_ERROR, message: _errorNoConnection);
     }
   }
 
@@ -107,20 +123,21 @@ class Api implements ApiErrorConverter {
   /// have a json decoded object. Replace this with a custom
   /// conversion method by overwriting the interface if needed
   void handleRestErrors(http.Response response) {
-    if (response != null) {
-      if (response.statusCode != HttpStatus.ok && response.statusCode != HttpStatus.noContent) {
-        if (response.headers.containsKey(HttpHeaders.contentTypeHeader)) {
-          ContentType responseContentType = ContentType.parse(response.headers[HttpHeaders.contentTypeHeader]);
+    if (response.statusCode != HttpStatus.ok &&
+        response.statusCode != HttpStatus.noContent) {
+      if (response.headers.containsKey(HttpHeaders.contentTypeHeader)) {
+        ContentType responseContentType =
+            ContentType.parse(response.headers[HttpHeaders.contentTypeHeader]!);
 
-          if (ContentType.json.primaryType == responseContentType.primaryType &&
-              ContentType.json.subType == responseContentType.subType) {
-            var parsedBody = convert(response);
-            throw new RestServiceException(response.statusCode, responseBody: parsedBody);
-          }
+        if (ContentType.json.primaryType == responseContentType.primaryType &&
+            ContentType.json.subType == responseContentType.subType) {
+          var parsedBody = convert(response);
+          throw new RestServiceException(response.statusCode,
+              responseBody: parsedBody);
         }
-
-        throw new RestServiceException(response.statusCode);
       }
+
+      throw new RestServiceException(response.statusCode);
     }
   }
 

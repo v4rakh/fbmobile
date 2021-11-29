@@ -8,8 +8,9 @@ import 'tabbar_authenticated.dart';
 class TabBarContainerView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    Session currentSession = Provider.of<Session>(context);
-    bool isAuthenticated = currentSession != null && currentSession.apiKey.isNotEmpty;
+    Session? currentSession = Provider.of<Session?>(context);
+    bool isAuthenticated =
+        currentSession != null ? currentSession.apiKey.isNotEmpty : false;
 
     if (isAuthenticated) {
       return AuthenticatedTabBarView();

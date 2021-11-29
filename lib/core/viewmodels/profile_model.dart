@@ -24,25 +24,28 @@ class ProfileModel extends BaseModel {
   final FileService _fileService = locator<FileService>();
   final Logger _logger = getLogger();
 
-  String errorMessage;
+  String? errorMessage;
 
   Future logout() async {
     var dialogResult = await _dialogService.showConfirmationDialog(
-        title: translate('logout.title'), description: translate('logout.confirm'));
+        title: translate('logout.title'),
+        description: translate('logout.confirm'));
 
-    if (dialogResult.confirmed) {
+    if (dialogResult.confirmed!) {
       await _sessionService.logout();
     }
   }
 
-  Future revealApiKey(String apiKey) async {
+  Future revealApiKey(String? apiKey) async {
     await _dialogService.showDialog(
         title: translate('profile.revealed_api_key.title'),
-        description: translate('profile.revealed_api_key.description', args: {'apiKey': apiKey}));
+        description: translate('profile.revealed_api_key.description',
+            args: {'apiKey': apiKey}));
   }
 
   Future showConfig(String url) async {
-    Config config;
+    setStateView(ViewState.Busy);
+    Config? config;
     try {
       config = await _fileService.getConfig(url);
       errorMessage = null;
@@ -50,13 +53,15 @@ class ProfileModel extends BaseModel {
       if (e is RestServiceException) {
         if (e.statusCode == HttpStatus.unauthorized) {
           errorMessage = translate('login.errors.wrong_credentials');
-        } else if (e.statusCode != HttpStatus.unauthorized && e.statusCode == HttpStatus.forbidden) {
+        } else if (e.statusCode != HttpStatus.unauthorized &&
+            e.statusCode == HttpStatus.forbidden) {
           errorMessage = translate('login.errors.forbidden');
         } else if (e.statusCode == HttpStatus.notFound) {
           errorMessage = translate('api.incompatible_error_not_found');
         }
         if (e.statusCode == HttpStatus.badRequest) {
-          errorMessage = translate('api.bad_request', args: {'reason': e.responseBody.message});
+          errorMessage = translate('api.bad_request',
+              args: {'reason': e.responseBody.message});
         } else {
           errorMessage = translate('api.general_rest_error');
         }
@@ -66,6 +71,7 @@ class ProfileModel extends BaseModel {
         errorMessage = translate('api.socket_timeout');
       } else {
         errorMessage = translate('app.unknown_error');
+        setStateView(ViewState.Idle);
         _sessionService.logout();
         setStateView(ViewState.Idle);
         _logger.e('An unknown error occurred', e);
@@ -73,19 +79,24 @@ class ProfileModel extends BaseModel {
       }
     }
 
+    setStateView(ViewState.Idle);
+
     if (config != null && errorMessage == null) {
       await _dialogService.showDialog(
           title: translate('profile.shown_config.title'),
           description: translate('profile.shown_config.description', args: {
-            'uploadMaxSize': FormatterUtil.formatBytes(config.uploadMaxSize, 2),
+            'uploadMaxSize':
+                FormatterUtil.formatBytes(config.uploadMaxSize as int, 2),
             'maxFilesPerRequest': config.maxFilesPerRequest,
             'maxInputVars': config.maxInputVars,
-            'requestMaxSize': FormatterUtil.formatBytes(config.requestMaxSize, 2)
+            'requestMaxSize':
+                FormatterUtil.formatBytes(config.requestMaxSize as int, 2)
           }));
     } else {
       await _dialogService.showDialog(
           title: translate('profile.shown_config.error.title'),
-          description: translate('profile.shown_config.error.description', args: {'message': errorMessage}));
+          description: translate('profile.shown_config.error.description',
+              args: {'message': errorMessage}));
     }
   }
 

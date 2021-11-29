@@ -17,7 +17,8 @@ class LinkService {
       _logger.e('Could not launch link $link');
       _dialogService.showDialog(
           title: translate('link.dialog.title'),
-          description: translate('link.dialog.description', args: {'link': link}));
+          description:
+              translate('link.dialog.description', args: {'link': link}));
     }
   }
 }

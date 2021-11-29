@@ -37,14 +37,14 @@ class UploadModel extends BaseModel {
   TextEditingController _pasteTextController = TextEditingController();
   bool pasteTextTouched = false;
 
-  StreamSubscription _intentDataStreamSubscription;
+  late StreamSubscription _intentDataStreamSubscription;
 
   bool createMulti = false;
-  String fileName;
-  List<PlatformFile> paths;
-  String _extension;
+  String? fileName;
+  List<PlatformFile>? paths;
+  String? _extension;
   bool loadingPath = false;
-  String errorMessage;
+  String? errorMessage;
 
   TextEditingController get pasteTextController => _pasteTextController;
 
@@ -55,8 +55,9 @@ class UploadModel extends BaseModel {
     });
 
     // For sharing images coming from outside the app while the app is in the memory
-    _intentDataStreamSubscription = ReceiveSharingIntent.getMediaStream().listen((List<SharedMediaFile> value) {
-      if (value != null && value.length > 0) {
+    _intentDataStreamSubscription = ReceiveSharingIntent.getMediaStream()
+        .listen((List<SharedMediaFile> value) {
+      if (value.length > 0) {
         setStateView(ViewState.Busy);
         paths = value.map((sharedFile) {
           return PlatformFile.fromMap({
@@ -67,7 +68,7 @@ class UploadModel extends BaseModel {
           });
         }).toList();
         setStateView(ViewState.Idle);
-        if (paths.isNotEmpty && paths.length > 0) {
+        if (paths!.isNotEmpty && paths!.length > 0) {
           _swipeService.addEvent(SwipeEvent.Start);
         }
       }
@@ -77,7 +78,7 @@ class UploadModel extends BaseModel {
 
     // For sharing images coming from outside the app while the app is closed
     ReceiveSharingIntent.getInitialMedia().then((List<SharedMediaFile> value) {
-      if (value != null && value.length > 0) {
+      if (value.length > 0) {
         setStateView(ViewState.Busy);
         paths = value.map((sharedFile) {
           return PlatformFile.fromMap({
@@ -88,7 +89,7 @@ class UploadModel extends BaseModel {
           });
         }).toList();
         setStateView(ViewState.Idle);
-        if (paths.isNotEmpty && paths.length > 0) {
+        if (paths!.isNotEmpty && paths!.length > 0) {
           _swipeService.addEvent(SwipeEvent.Start);
         }
       }
@@ -97,8 +98,9 @@ class UploadModel extends BaseModel {
     });
 
     // For sharing or opening urls/text coming from outside the app while the app is in the memory
-    _intentDataStreamSubscription = ReceiveSharingIntent.getTextStream().listen((String value) {
-      if (value != null && value.isNotEmpty) {
+    _intentDataStreamSubscription =
+        ReceiveSharingIntent.getTextStream().listen((String value) {
+      if (value.isNotEmpty) {
         setStateView(ViewState.Busy);
         pasteTextController.text = value;
         setStateView(ViewState.Idle);
@@ -109,12 +111,12 @@ class UploadModel extends BaseModel {
     });
 
     // For sharing or opening urls/text coming from outside the app while the app is closed
-    ReceiveSharingIntent.getInitialText().then((String value) {
+    ReceiveSharingIntent.getInitialText().then((String? value) {
       if (value != null && value.isNotEmpty) {
         setStateView(ViewState.Busy);
         pasteTextController.text = value;
         setStateView(ViewState.Idle);
-        if (paths.isNotEmpty && paths.length > 0) {
+        if (paths!.isNotEmpty && paths!.length > 0) {
           _swipeService.addEvent(SwipeEvent.Start);
         }
       }
@@ -132,7 +134,7 @@ class UploadModel extends BaseModel {
     _swipeService.addEvent(SwipeEvent.Start);
   }
 
-  String generatePasteLinks(Map<String, bool> uploads, String url) {
+  String? generatePasteLinks(Map<String, bool>? uploads, String url) {
     if (uploads != null && uploads.length > 0) {
       var links = '';
 
@@ -165,7 +167,9 @@ class UploadModel extends BaseModel {
         allowMultiple: true,
         withData: false,
         withReadStream: true,
-        allowedExtensions: (_extension?.isNotEmpty ?? false) ? _extension?.replaceAll(' ', '')?.split(',') : null,
+        allowedExtensions: (_extension?.isNotEmpty ?? false)
+            ? _extension?.replaceAll(' ', '').split(',')
+            : null,
       ))
           ?.files;
     } on PlatformException catch (e) {
@@ -175,7 +179,7 @@ class UploadModel extends BaseModel {
     }
 
     loadingPath = false;
-    fileName = paths != null ? paths.map((e) => e.name).toString() : '...';
+    fileName = paths != null ? paths!.map((e) => e.name).toString() : '...';
 
     setStateMessage(null);
     setStateView(ViewState.Idle);
@@ -190,31 +194,35 @@ class UploadModel extends BaseModel {
     setStateView(ViewState.Idle);
   }
 
-  Future<Map<String, bool>> upload() async {
+  Future<Map<String, bool>?> upload() async {
     setStateView(ViewState.Busy);
     setStateMessage(translate('upload.uploading_now'));
 
     Map<String, bool> uploadedPasteIds = new Map();
     try {
-      List<File> files;
-      Map<String, String> additionalFiles;
+      List<File>? files;
+      Map<String, String>? additionalFiles;
 
-      if (pasteTextController.text != null && pasteTextController.text.isNotEmpty) {
-        additionalFiles = Map.from(
-            {'paste-${(new DateTime.now().millisecondsSinceEpoch / 1000).round()}.txt': pasteTextController.text});
+      if (pasteTextController.text.isNotEmpty) {
+        additionalFiles = Map.from({
+          'paste-${(new DateTime.now().millisecondsSinceEpoch / 1000).round()}.txt':
+              pasteTextController.text
+        });
       }
 
-      if (paths != null && paths.length > 0) {
-        files = paths.map((e) => new File(e.path)).toList();
+      if (paths != null && paths!.length > 0) {
+        files = paths!.map((e) => new File(e.path!)).toList();
       }
 
-      UploadedResponse response = await _fileService.uploadPaste(files, additionalFiles);
+      UploadedResponse response =
+          await _fileService.uploadPaste(files, additionalFiles);
       response.data.ids.forEach((element) {
         uploadedPasteIds.putIfAbsent(element, () => false);
       });
 
       if (createMulti && response.data.ids.length > 1) {
-        UploadedMultiResponse multiResponse = await _fileService.uploadMultiPaste(response.data.ids);
+        UploadedMultiResponse multiResponse =
+            await _fileService.uploadMultiPaste(response.data.ids);
         uploadedPasteIds.putIfAbsent(multiResponse.data.urlId, () => true);
       }
 
@@ -234,9 +242,11 @@ class UploadModel extends BaseModel {
             e.responseBody is RestError &&
             e.responseBody.message != null) {
           if (e.statusCode == HttpStatus.badRequest) {
-            errorMessage = translate('api.bad_request', args: {'reason': e.responseBody.message});
+            errorMessage = translate('api.bad_request',
+                args: {'reason': e.responseBody.message});
           } else {
-            errorMessage = translate('api.general_rest_error_payload', args: {'message': e.responseBody.message});
+            errorMessage = translate('api.general_rest_error_payload',
+                args: {'message': e.responseBody.message});
           }
         } else {
           errorMessage = translate('api.general_rest_error');

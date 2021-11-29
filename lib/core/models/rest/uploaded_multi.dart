@@ -10,10 +10,11 @@ class UploadedMulti {
   @JsonKey(required: true, name: "url_id")
   final String urlId;
 
-  UploadedMulti({this.url, this.urlId});
+  UploadedMulti({required this.url, required this.urlId});
 
   // JSON Init
-  factory UploadedMulti.fromJson(Map<String, dynamic> json) => _$UploadedMultiFromJson(json);
+  factory UploadedMulti.fromJson(Map<String, dynamic> json) =>
+      _$UploadedMultiFromJson(json);
 
   // JSON Export
   Map<String, dynamic> toJson() => _$UploadedMultiToJson(this);

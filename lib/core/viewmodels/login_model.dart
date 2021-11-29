@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -40,7 +41,7 @@ class LoginModel extends BaseModel {
   final Logger _logger = getLogger();
 
   bool useCredentialsLogin = true;
-  String errorMessage;
+  String? errorMessage;
 
   void toggleLoginMethod() {
     setStateView(ViewState.Busy);
@@ -53,7 +54,7 @@ class LoginModel extends BaseModel {
 
     if (hasLastUrl) {
       setStateView(ViewState.Busy);
-      var s = await _storageService.retrieveLastUrl();
+      var s = await (_storageService.retrieveLastUrl() as FutureOr<String>);
 
       if (s.isNotEmpty) {
         _uriController = new TextEditingController(text: s);
@@ -116,8 +117,20 @@ class LoginModel extends BaseModel {
     try {
       if (useCredentialsLogin) {
         CreateApiKeyResponse apiKeyResponse = await _userService.createApiKey(
-            url, username, password, 'apikey', 'fbmobile-${new DateTime.now().millisecondsSinceEpoch}');
-        success = await _sessionService.login(url, apiKeyResponse.data['new_key']);
+            url,
+            username,
+            password,
+            'apikey',
+            'fbmobile-${new DateTime.now().millisecondsSinceEpoch}');
+
+        var newKey = apiKeyResponse.data['new_key'];
+        if (newKey != null) {
+          success = await _sessionService.login(url, newKey);
+        } else {
+          throw new ServiceException(
+              code: ErrorCode.INVALID_API_KEY,
+              message: translate('login.errors.invalid_api_key'));
+        }
       } else {
         _sessionService.setApiConfig(url, apiKey);
         await _userService.checkAccessLevelIsAtLeastApiKey();
@@ -128,13 +141,15 @@ class LoginModel extends BaseModel {
       if (e is RestServiceException) {
         if (e.statusCode == HttpStatus.unauthorized) {
           errorMessage = translate('login.errors.wrong_credentials');
-        } else if (e.statusCode != HttpStatus.unauthorized && e.statusCode == HttpStatus.forbidden) {
+        } else if (e.statusCode != HttpStatus.unauthorized &&
+            e.statusCode == HttpStatus.forbidden) {
           errorMessage = translate('login.errors.forbidden');
         } else if (e.statusCode == HttpStatus.notFound) {
           errorMessage = translate('api.incompatible_error_not_found');
         }
         if (e.statusCode == HttpStatus.badRequest) {
-          errorMessage = translate('api.bad_request', args: {'reason': e.responseBody.message});
+          errorMessage = translate('api.bad_request',
+              args: {'reason': e.responseBody.message});
         } else {
           errorMessage = translate('api.general_rest_error');
         }
@@ -152,7 +167,7 @@ class LoginModel extends BaseModel {
         throw e;
       }
 
-      if (errorMessage.isNotEmpty) {
+      if (errorMessage!.isNotEmpty) {
         _sessionService.logout();
       }
 

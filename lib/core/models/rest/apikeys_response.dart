@@ -12,10 +12,11 @@ class ApiKeysResponse {
   @JsonKey(required: true)
   final ApiKeys data;
 
-  ApiKeysResponse({this.status, this.data});
+  ApiKeysResponse({required this.status, required this.data});
 
   // JSON Init
-  factory ApiKeysResponse.fromJson(Map<String, dynamic> json) => _$ApiKeysResponseFromJson(json);
+  factory ApiKeysResponse.fromJson(Map<String, dynamic> json) =>
+      _$ApiKeysResponseFromJson(json);
 
   // JSON Export
   Map<String, dynamic> toJson() => _$ApiKeysResponseToJson(this);

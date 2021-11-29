@@ -15,15 +15,16 @@ class FileService {
     return await _fileRepository.getConfig(url);
   }
 
-  Future<History> getHistory() async {
+  FutureOr<History> getHistory() async {
     return await _fileRepository.getHistory();
   }
 
-  Future<void> deletePaste(String id) async {
+  Future deletePaste(String id) async {
     return await _fileRepository.postDelete(id);
   }
 
-  Future<UploadedResponse> uploadPaste(List<File> files, Map<String, String> additionalFiles) async {
+  Future<UploadedResponse> uploadPaste(
+      List<File>? files, Map<String, String>? additionalFiles) async {
     return await _fileRepository.postUpload(files, additionalFiles);
   }
 

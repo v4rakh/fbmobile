@@ -1,7 +1,10 @@
 # CHANGELOG
 
-## 1.3.3+13 - UNRELEASED
-* Increased target SDK to 30
+## 1.4.0+13 - UNRELEASED
+* Increased target SDK to `30`
+* Upgraded to Dart `2.14.4`
+* Upgraded to use null-safety
+* Upgraded internal dependencies to latest versions
 
 ## 1.3.3+12
 * Automatically switch to initial tab when coming from the share menu

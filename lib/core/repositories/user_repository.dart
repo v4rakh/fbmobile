@@ -8,12 +8,17 @@ import '../services/api.dart';
 class UserRepository {
   Api _api = locator<Api>();
 
-  Future<CreateApiKeyResponse> postApiKey(
-      String url, String username, String password, String accessLevel, String comment) async {
+  Future<CreateApiKeyResponse> postApiKey(String url, String username,
+      String password, String accessLevel, String comment) async {
     _api.setUrl(url);
 
-    var response = await _api.post('/user/create_apikey',
-        fields: {'username': username, 'password': password, 'access_level': accessLevel, 'comment': comment});
+    var fields = Map.fromEntries([
+      MapEntry("username", username),
+      MapEntry("password", password),
+      MapEntry("access_level", accessLevel),
+      MapEntry("comment", comment),
+    ]);
+    var response = await _api.post('/user/create_apikey', fields: fields);
     return CreateApiKeyResponse.fromJson(json.decode(response.body));
   }
 

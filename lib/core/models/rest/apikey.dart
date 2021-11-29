@@ -13,9 +13,13 @@ class ApiKey {
   @JsonKey(required: true, name: 'access_level')
   final String accessLevel;
 
-  final String comment;
+  final String? comment;
 
-  ApiKey({this.key, this.created, this.accessLevel, this.comment});
+  ApiKey(
+      {required this.key,
+      required this.created,
+      required this.accessLevel,
+      this.comment});
 
   // JSON Init
   factory ApiKey.fromJson(Map<String, dynamic> json) => _$ApiKeyFromJson(json);

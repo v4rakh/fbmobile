@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import '../shared/app_colors.dart';
 
 class CenteredErrorRow extends StatelessWidget {
-  final Function retryCallback;
-  final String message;
+  final Function? retryCallback;
+  final String? message;
 
   CenteredErrorRow(this.message, {this.retryCallback});
 
@@ -20,7 +20,7 @@ class CenteredErrorRow extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: <Widget>[
-            Expanded(child: Center(child: Text(message, style: TextStyle(color: redColor)))),
+            Expanded(child: Center(child: Text(message!, style: TextStyle(color: redColor)))),
           ],
         ),
         (retryCallback != null
@@ -33,7 +33,7 @@ class CenteredErrorRow extends StatelessWidget {
                       icon: Icon(Icons.refresh),
                       color: primaryAccentColor,
                       onPressed: () {
-                        retryCallback();
+                        retryCallback!();
                       },
                     ))
                   ])

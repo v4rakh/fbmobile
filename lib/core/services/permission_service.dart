@@ -17,9 +17,9 @@ class PermissionService extends StoppableService {
   final DialogService _dialogService = locator<DialogService>();
   final StorageService _storageService = locator<StorageService>();
 
-  Timer _serviceCheckTimer;
+  Timer? _serviceCheckTimer;
 
-  PermissionStatus _permissionStatus;
+  PermissionStatus? _permissionStatus;
 
   bool _permanentlyIgnored = false;
   bool _devicePermissionDialogActive = false;
@@ -57,7 +57,8 @@ class PermissionService extends StoppableService {
       return;
     }
 
-    var ignoredDialog = await _storageService.hasStoragePermissionDialogIgnored();
+    var ignoredDialog =
+        await _storageService.hasStoragePermissionDialogIgnored();
 
     if (ignoredDialog) {
       _logger.d('Permanently ignored permission request, skipping');
@@ -79,7 +80,7 @@ class PermissionService extends StoppableService {
           buttonTitleAccept: translate('permission_service.dialog.grant'),
           buttonTitleDeny: translate('permission_service.dialog.ignore'));
 
-      if (!response.confirmed) {
+      if (!response.confirmed!) {
         await _storageService.storeStoragePermissionDialogIgnored();
       } else {
         _devicePermissionDialogActive = true;
@@ -104,8 +105,9 @@ class PermissionService extends StoppableService {
     super.start();
     await checkEnabledAndPermission();
 
-    _serviceCheckTimer =
-        Timer.periodic(Duration(milliseconds: Constants.mediaPermissionCheckInterval), (_serviceTimer) async {
+    _serviceCheckTimer = Timer.periodic(
+        Duration(milliseconds: Constants.mediaPermissionCheckInterval),
+        (_serviceTimer) async {
       if (!super.serviceStopped) {
         await checkEnabledAndPermission();
       } else {
@@ -124,7 +126,7 @@ class PermissionService extends StoppableService {
 
   void _removeServiceCheckTimer() {
     if (_serviceCheckTimer != null) {
-      _serviceCheckTimer.cancel();
+      _serviceCheckTimer!.cancel();
       _serviceCheckTimer = null;
       _logger.d('Removed service check timer');
     }

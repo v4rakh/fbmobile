@@ -7,11 +7,11 @@ import '../../locator.dart';
 
 class SwipeNavigation extends StatefulWidget {
   /// Widget to be augmented with gesture detection.
-  final Widget child;
+  final Widget? child;
 
   /// Creates a [SwipeNavigation] widget.
   const SwipeNavigation({
-    Key key,
+    Key? key,
     this.child,
   }) : super(key: key);
 
@@ -32,6 +32,7 @@ class _SwipeNavigationState extends State<SwipeNavigation> {
 
   @override
   Widget build(BuildContext context) {
-    return SimpleGestureDetector(onHorizontalSwipe: _onHorizontalSwipe, child: widget.child);
+    return SimpleGestureDetector(
+        onHorizontalSwipe: _onHorizontalSwipe, child: widget.child!);
   }
 }

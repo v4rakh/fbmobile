@@ -59,8 +59,8 @@ class ProfileView extends StatelessWidget {
                         translate('profile.show_config'),
                         style: TextStyle(color: buttonForegroundColor),
                       ),
-                      onPressed: () {
-                        return model.showConfig(url);
+                      onPressed: () async {
+                        await model.showConfig(url);
                       })),
               UIHelper.verticalSpaceMedium(),
               Padding(
@@ -72,7 +72,7 @@ class ProfileView extends StatelessWidget {
                         style: TextStyle(color: buttonForegroundColor),
                       ),
                       onPressed: () {
-                        return model.revealApiKey(apiKey);
+                        model.revealApiKey(apiKey);
                       })),
               UIHelper.verticalSpaceMedium(),
               Padding(
@@ -83,8 +83,8 @@ class ProfileView extends StatelessWidget {
                         translate('profile.logout'),
                         style: TextStyle(color: buttonForegroundColor),
                       ),
-                      onPressed: () {
-                        return model.logout();
+                      onPressed: () async {
+                        await model.logout();
                       })),
             ],
           );

@@ -11,7 +11,7 @@ class AnonymousTabBarView extends StatefulWidget {
 }
 
 class AnonymousTabBarState extends State<AnonymousTabBarView> with SingleTickerProviderStateMixin {
-  TabController _tabController;
+  TabController? _tabController;
   int _currentTabIndex = 0;
 
   List<Widget> _realPages = [LoginView()];
@@ -33,7 +33,7 @@ class AnonymousTabBarState extends State<AnonymousTabBarView> with SingleTickerP
     super.initState();
     _tabController = TabController(length: _realPages.length, vsync: this)
       ..addListener(() {
-        int selectedIndex = _tabController.index;
+        int selectedIndex = _tabController!.index;
         if (_currentTabIndex != selectedIndex) {
           if (!_hasInit[selectedIndex]) {
             _tabPages[selectedIndex] = _realPages[selectedIndex];
@@ -46,7 +46,7 @@ class AnonymousTabBarState extends State<AnonymousTabBarView> with SingleTickerP
 
   @override
   void dispose() {
-    _tabController.dispose();
+    _tabController!.dispose();
     super.dispose();
   }
 

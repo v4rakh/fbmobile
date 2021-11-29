@@ -27,12 +27,16 @@ class FileRepository {
     return parsedResponse.data;
   }
 
-  Future<void> postDelete(String id) async {
-    await _api.post('/file/delete', fields: {'ids[1]': id});
+  Future postDelete(String id) async {
+    var fields = Map.fromEntries([MapEntry("ids[1]", id)]);
+    var response = await _api.post('/file/delete', fields: fields);
+    return response;
   }
 
-  Future<UploadedResponse> postUpload(List<File> files, Map<String, String> additionalFiles) async {
-    var response = await _api.post('/file/upload', files: files, additionalFiles: additionalFiles);
+  Future<UploadedResponse> postUpload(
+      List<File>? files, Map<String, String>? additionalFiles) async {
+    var response = await _api.post('/file/upload',
+        files: files, additionalFiles: additionalFiles);
     return UploadedResponse.fromJson(json.decode(response.body));
   }
 
@@ -40,10 +44,12 @@ class FileRepository {
     Map<String, String> multiPasteIds = Map();
 
     ids.forEach((element) {
-      multiPasteIds.putIfAbsent("ids[${ids.indexOf(element) + 1}]", () => element);
+      multiPasteIds.putIfAbsent(
+          "ids[${ids.indexOf(element) + 1}]", () => element);
     });
 
-    var response = await _api.post('/file/create_multipaste', fields: multiPasteIds);
+    var response =
+        await _api.post('/file/create_multipaste', fields: multiPasteIds);
     return UploadedMultiResponse.fromJson(json.decode(response.body));
   }
 }

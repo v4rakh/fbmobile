@@ -5,7 +5,7 @@ class RestServiceException extends ServiceException {
   final int statusCode;
   final dynamic responseBody;
 
-  RestServiceException(this.statusCode, {this.responseBody, String message})
+  RestServiceException(this.statusCode, {this.responseBody, String? message})
       : super(code: ErrorCode.REST_ERROR, message: message);
 
   String toString() {

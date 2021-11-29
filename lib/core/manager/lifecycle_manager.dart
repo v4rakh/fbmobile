@@ -9,33 +9,37 @@ import '../util/logger.dart';
 
 /// Stop and start long running services
 class LifeCycleManager extends StatefulWidget {
-  final Widget child;
+  final Widget? child;
 
-  LifeCycleManager({Key key, this.child}) : super(key: key);
+  LifeCycleManager({Key? key, this.child}) : super(key: key);
 
   _LifeCycleManagerState createState() => _LifeCycleManagerState();
 }
 
-class _LifeCycleManagerState extends State<LifeCycleManager> with WidgetsBindingObserver {
+class _LifeCycleManagerState extends State<LifeCycleManager>
+    with WidgetsBindingObserver {
   final Logger logger = getLogger();
 
-  List<StoppableService> servicesToManage = [locator<SessionService>(), locator<PermissionService>()];
+  List<StoppableService> servicesToManage = [
+    locator<SessionService>(),
+    locator<PermissionService>()
+  ];
 
   @override
   Widget build(BuildContext context) {
-    return widget.child;
+    return widget.child!;
   }
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance!.addObserver(this);
   }
 
   @override
   void dispose() {
     super.dispose();
-    WidgetsBinding.instance.removeObserver(this);
+    WidgetsBinding.instance!.removeObserver(this);
   }
 
   @override

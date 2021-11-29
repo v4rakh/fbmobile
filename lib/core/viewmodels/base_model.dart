@@ -12,13 +12,13 @@ class BaseModel extends ChangeNotifier {
 
   bool _isDisposed = false;
 
-  Map<String, Object> _stateMap = {STATE_VIEW: ViewState.Idle, STATE_MESSAGE: null};
+  Map<String, Object?> _stateMap = {STATE_VIEW: ViewState.Idle, STATE_MESSAGE: null};
 
-  ViewState get state => _stateMap[STATE_VIEW];
+  ViewState? get state => _stateMap[STATE_VIEW] as ViewState?;
 
-  String get stateMessage => _stateMap[STATE_MESSAGE];
+  String? get stateMessage => _stateMap[STATE_MESSAGE] as String?;
 
-  void setStateValue(String key, Object stateValue) {
+  void setStateValue(String key, Object? stateValue) {
     if (_stateMap.containsKey(key)) {
       _stateMap.update(key, (value) => stateValue);
     } else {
@@ -44,7 +44,7 @@ class BaseModel extends ChangeNotifier {
     setStateValue(STATE_VIEW, stateView);
   }
 
-  void setStateMessage(String stateMessage) {
+  void setStateMessage(String? stateMessage) {
     setStateValue(STATE_MESSAGE, stateMessage);
   }
 

@@ -16,7 +16,11 @@ class Config {
   @JsonKey(name: "request_max_size", required: true)
   final num requestMaxSize;
 
-  Config({this.uploadMaxSize, this.maxFilesPerRequest, this.maxInputVars, this.requestMaxSize});
+  Config(
+      {required this.uploadMaxSize,
+      required this.maxFilesPerRequest,
+      required this.maxInputVars,
+      required this.requestMaxSize});
 
   // JSON Init
   factory Config.fromJson(Map<String, dynamic> json) => _$ConfigFromJson(json);

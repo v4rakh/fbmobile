@@ -1,5 +1,5 @@
 class DialogResponse {
-  final bool confirmed;
+  final bool? confirmed;
 
   DialogResponse({
     this.confirmed,

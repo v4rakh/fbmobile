@@ -13,7 +13,7 @@ class StorageService {
     return _store(_LAST_URL_KEY, url);
   }
 
-  Future<String> retrieveLastUrl() async {
+  Future<String?> retrieveLastUrl() async {
     return await _retrieve(_LAST_URL_KEY);
   }
 
@@ -27,7 +27,7 @@ class StorageService {
 
   Future<Session> retrieveSession() async {
     var retrieve = await _retrieve(_SESSION_KEY);
-    return Session.fromJson(json.decode(retrieve));
+    return Session.fromJson(json.decode(retrieve!));
   }
 
   Future<bool> hasSession() {
@@ -56,7 +56,7 @@ class StorageService {
     return prefs.remove(key);
   }
 
-  Future<String> _retrieve(String key) async {
+  Future<String?> _retrieve(String key) async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     return prefs.getString(key);
   }

@@ -12,10 +12,11 @@ class UploadedResponse {
   @JsonKey(required: true)
   final Uploaded data;
 
-  UploadedResponse({this.status, this.data});
+  UploadedResponse({required this.status, required this.data});
 
   // JSON Init
-  factory UploadedResponse.fromJson(Map<String, dynamic> json) => _$UploadedResponseFromJson(json);
+  factory UploadedResponse.fromJson(Map<String, dynamic> json) =>
+      _$UploadedResponseFromJson(json);
 
   // JSON Export
   Map<String, dynamic> toJson() => _$UploadedResponseToJson(this);

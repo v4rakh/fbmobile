@@ -11,12 +11,20 @@ class HistoryItem {
   final String filesize;
   final String hash;
   final String mimetype;
-  final String thumbnail;
+  final String? thumbnail;
 
-  HistoryItem({this.date, this.filename, this.filesize, this.hash, this.id, this.mimetype, this.thumbnail});
+  HistoryItem(
+      {required this.date,
+      required this.filename,
+      required this.filesize,
+      required this.hash,
+      required this.id,
+      required this.mimetype,
+      this.thumbnail});
 
   // JSON Init
-  factory HistoryItem.fromJson(Map<String, dynamic> json) => _$HistoryItemFromJson(json);
+  factory HistoryItem.fromJson(Map<String, dynamic> json) =>
+      _$HistoryItemFromJson(json);
 
   // JSON Export
   Map<String, dynamic> toJson() => _$HistoryItemToJson(this);

@@ -10,12 +10,13 @@ class RestError {
   final String errorId;
 
   RestError({
-    this.status,
-    this.message,
-    this.errorId,
+    required this.status,
+    required this.message,
+    required this.errorId,
   }); // JSON Init
 
-  factory RestError.fromJson(Map<String, dynamic> json) => _$RestErrorFromJson(json);
+  factory RestError.fromJson(Map<String, dynamic> json) =>
+      _$RestErrorFromJson(json);
 
   // JSON Export
   Map<String, dynamic> toJson() => _$RestErrorToJson(this);

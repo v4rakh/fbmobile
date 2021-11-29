@@ -14,9 +14,9 @@ class SessionService extends StoppableService {
   final StorageService _storageService = locator<StorageService>();
   final Api _api = locator<Api>();
 
-  StreamController<Session> sessionController = StreamController<Session>();
+  StreamController<Session?> sessionController = StreamController<Session?>();
 
-  void setApiConfig(String url, String apiKey) {
+  void setApiConfig(String url, String? apiKey) {
     _logger.d('Setting API config for session');
     _api.setUrl(url);
     _api.addApiKeyAuthorization(apiKey);

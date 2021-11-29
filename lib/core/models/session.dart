@@ -7,13 +7,14 @@ class Session {
   final String url;
   final String apiKey;
 
-  Session({this.url, this.apiKey});
+  Session({required this.url, required this.apiKey});
 
   Session.initial()
       : url = '',
         apiKey = '';
 
-  factory Session.fromJson(Map<String, dynamic> json) => _$SessionFromJson(json);
+  factory Session.fromJson(Map<String, dynamic> json) =>
+      _$SessionFromJson(json);
 
   Map<String, dynamic> toJson() => _$SessionToJson(this);
 }

@@ -28,13 +28,14 @@ class HistoryModel extends BaseModel {
   final LinkService _linkService = locator<LinkService>();
   final DialogService _dialogService = locator<DialogService>();
 
-  StreamSubscription _refreshTriggerSubscription;
+  late StreamSubscription _refreshTriggerSubscription;
 
   List<UploadedPaste> pastes = [];
-  String errorMessage;
+  String? errorMessage;
 
   void init() {
-    _refreshTriggerSubscription = _refreshService.refreshEventController.stream.listen((event) {
+    _refreshTriggerSubscription =
+        _refreshService.refreshEventController.stream.listen((event) {
       if (event == RefreshEvent.RefreshHistory) {
         _logger.d('History needs a refresh');
         getHistory();
@@ -48,13 +49,14 @@ class HistoryModel extends BaseModel {
     try {
       pastes.clear();
       History _history = await _fileService.getHistory();
-      if (_history.items != null) {
+      if (_history.items.isNotEmpty) {
         _history.items.forEach((key, value) {
           var millisecondsSinceEpoch = int.parse(value.date) * 1000;
           pastes.add(
             UploadedPaste(
                 id: key,
-                date: DateTime.fromMillisecondsSinceEpoch(millisecondsSinceEpoch),
+                date:
+                    DateTime.fromMillisecondsSinceEpoch(millisecondsSinceEpoch),
                 filename: value.filename,
                 filesize: int.parse(value.filesize),
                 hash: value.hash,
@@ -66,7 +68,7 @@ class HistoryModel extends BaseModel {
         });
       }
 
-      if (_history.multipasteItems != null) {
+      if (_history.multipasteItems.isNotEmpty) {
         _history.multipasteItems.forEach((key, multiPaste) {
           var millisecondsSinceEpoch = int.parse(multiPaste.date) * 1000;
           pastes.add(UploadedPaste(
@@ -77,7 +79,7 @@ class HistoryModel extends BaseModel {
         });
       }
 
-      pastes.sort((a, b) => a.date.compareTo(b.date));
+      pastes.sort((a, b) => a.date!.compareTo(b.date!));
       errorMessage = null;
     } catch (e) {
       if (e is RestServiceException) {
@@ -90,9 +92,11 @@ class HistoryModel extends BaseModel {
             e.responseBody is RestError &&
             e.responseBody.message != null) {
           if (e.statusCode == HttpStatus.badRequest) {
-            errorMessage = translate('api.bad_request', args: {'reason': e.responseBody.message});
+            errorMessage = translate('api.bad_request',
+                args: {'reason': e.responseBody.message});
           } else {
-            errorMessage = translate('api.general_rest_error_payload', args: {'message': e.responseBody.message});
+            errorMessage = translate('api.general_rest_error_payload',
+                args: {'message': e.responseBody.message});
           }
         } else {
           errorMessage = translate('api.general_rest_error');
@@ -115,11 +119,12 @@ class HistoryModel extends BaseModel {
   Future deletePaste(String id) async {
     DialogResponse res = await _dialogService.showConfirmationDialog(
         title: translate('history.delete_dialog.title'),
-        description: translate('history.delete_dialog.description', args: {'id': id}),
+        description:
+            translate('history.delete_dialog.description', args: {'id': id}),
         buttonTitleAccept: translate('history.delete_dialog.accept'),
         buttonTitleDeny: translate('history.delete_dialog.deny'));
 
-    if (!res.confirmed) {
+    if (!res.confirmed!) {
       return;
     }
 
@@ -139,7 +144,8 @@ class HistoryModel extends BaseModel {
             e.statusCode != HttpStatus.forbidden &&
             e.responseBody is RestError &&
             e.responseBody.message != null) {
-          errorMessage = translate('api.general_rest_error_payload', args: {'message': e.responseBody.message});
+          errorMessage = translate('api.general_rest_error_payload',
+              args: {'message': e.responseBody.message});
         } else {
           errorMessage = translate('api.general_rest_error');
         }
