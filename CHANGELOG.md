@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## 1.4.0+13 - UNRELEASED
+## 1.4.0+13
 * Increased target SDK to `30`
 * Upgraded to Dart `2.15.1`
 * Upgraded to use null-safety
