@@ -2,9 +2,10 @@
 
 ## 1.4.0+13 - UNRELEASED
 * Increased target SDK to `30`
-* Upgraded to Dart `2.14.4`
+* Upgraded to Dart `2.15.1`
 * Upgraded to use null-safety
 * Upgraded internal dependencies to latest versions
+* Replaced `share` with `share_plus`
 
 ## 1.3.3+12
 * Automatically switch to initial tab when coming from the share menu
