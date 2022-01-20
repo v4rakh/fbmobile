@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_translate/flutter_translate.dart';
 
 import '../ui/views/tabbar_container_view.dart';
@@ -28,7 +27,8 @@ class AppRouter {
         return MaterialPageRoute(
             builder: (_) => Scaffold(
                   body: Center(
-                    child: Text(translate('dev.no_route', args: {'route': settings.name})),
+                    child: Text(translate('dev.no_route',
+                        args: {'route': settings.name})),
                   ),
                 ));
     }

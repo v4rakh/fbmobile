@@ -196,7 +196,7 @@ class UploadView extends StatelessWidget {
                                       final String name = (isMultiPath
                                           ? model.paths!
                                               .map((e) => e.name)
-                                              .toList()[index]!
+                                              .toList()[index]
                                           : model.fileName ?? '...');
                                       final path = model.paths!.length > 0
                                           ? model.paths!

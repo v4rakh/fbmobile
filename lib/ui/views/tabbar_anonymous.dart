@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_translate/flutter_translate.dart';
 
 import '../shared/app_colors.dart';
@@ -10,7 +9,8 @@ class AnonymousTabBarView extends StatefulWidget {
   AnonymousTabBarState createState() => AnonymousTabBarState();
 }
 
-class AnonymousTabBarState extends State<AnonymousTabBarView> with SingleTickerProviderStateMixin {
+class AnonymousTabBarState extends State<AnonymousTabBarView>
+    with SingleTickerProviderStateMixin {
   TabController? _tabController;
   int _currentTabIndex = 0;
 
