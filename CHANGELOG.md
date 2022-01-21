@@ -1,6 +1,7 @@
 # CHANGELOG
 
-## 1.4.1+14 - UNRELEASED
+## 1.4.1+14
+* Fixed opening links
 
 ## 1.4.0+13
 * Increased target SDK to `30`
