@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 1.4.2+15 - UNRELEASED
+* ...
+
 ## 1.4.1+14
 * Fixed opening links
 
