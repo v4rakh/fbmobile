@@ -1,7 +1,7 @@
 # CHANGELOG
 
 ## 1.4.2+15 - UNRELEASED
-* ...
+* Minor cleanup
 
 ## 1.4.1+14
 * Fixed opening links
