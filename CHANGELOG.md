@@ -2,6 +2,7 @@
 
 ## 1.4.2+15 - UNRELEASED
 * Minor cleanup
+* Added external drone CI
 
 ## 1.4.1+14
 * Fixed opening links
