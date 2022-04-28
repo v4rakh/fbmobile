@@ -3,6 +3,9 @@
 ## 1.4.2+15 - UNRELEASED
 * Minor cleanup
 * Added external drone CI
+* Updated to Android embedding v2
+* Updated to Gradle 7
+* Upgraded internal dependencies to latest versions
 
 ## 1.4.1+14
 * Fixed opening links

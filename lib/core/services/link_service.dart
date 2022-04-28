@@ -11,14 +11,15 @@ class LinkService {
   final DialogService _dialogService = locator<DialogService>();
 
   Future open(String link) async {
-    if (await canLaunch(link)) {
-      await launch(link);
+    Uri uri = Uri.parse(link);
+
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri);
     } else {
       _logger.e('Could not launch link $link');
       _dialogService.showDialog(
           title: translate('link.dialog.title'),
-          description:
-              translate('link.dialog.description', args: {'link': link}));
+          description: translate('link.dialog.description', args: {'link': link}));
     }
   }
 }
