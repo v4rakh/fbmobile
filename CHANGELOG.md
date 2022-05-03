@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## 1.4.2+15 - UNRELEASED
+## 1.4.2+15
 * Minor cleanup
 * Added external drone CI
 * Updated to Android embedding v2
