@@ -3,7 +3,7 @@ name: default
 
 steps:
     -   name: build
-        image: cirrusci/flutter:stable
+        image: cirrusci/flutter:3.0.2
         commands:
             - flutter doctor
             - flutter pub get
