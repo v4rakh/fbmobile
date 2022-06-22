@@ -51,12 +51,11 @@ class UploadModel extends BaseModel {
   void init() {
     _pasteTextController.addListener(() {
       pasteTextTouched = pasteTextController.text.isNotEmpty;
-      setStateValue("PASTE_TEXT_TOUCHED", pasteTextTouched);
+      setStateBoolValue("PASTE_TEXT_TOUCHED", pasteTextTouched);
     });
 
     // For sharing images coming from outside the app while the app is in the memory
-    _intentDataStreamSubscription = ReceiveSharingIntent.getMediaStream()
-        .listen((List<SharedMediaFile> value) {
+    _intentDataStreamSubscription = ReceiveSharingIntent.getMediaStream().listen((List<SharedMediaFile> value) {
       if (value.length > 0) {
         setStateView(ViewState.Busy);
         paths = value.map((sharedFile) {
@@ -98,8 +97,7 @@ class UploadModel extends BaseModel {
     });
 
     // For sharing or opening urls/text coming from outside the app while the app is in the memory
-    _intentDataStreamSubscription =
-        ReceiveSharingIntent.getTextStream().listen((String value) {
+    _intentDataStreamSubscription = ReceiveSharingIntent.getTextStream().listen((String value) {
       if (value.isNotEmpty) {
         setStateView(ViewState.Busy);
         pasteTextController.text = value;
@@ -167,9 +165,7 @@ class UploadModel extends BaseModel {
         allowMultiple: true,
         withData: false,
         withReadStream: true,
-        allowedExtensions: (_extension?.isNotEmpty ?? false)
-            ? _extension?.replaceAll(' ', '').split(',')
-            : null,
+        allowedExtensions: (_extension?.isNotEmpty ?? false) ? _extension?.replaceAll(' ', '').split(',') : null,
       ))
           ?.files;
     } on PlatformException catch (e) {
@@ -204,25 +200,21 @@ class UploadModel extends BaseModel {
       Map<String, String>? additionalFiles;
 
       if (pasteTextController.text.isNotEmpty) {
-        additionalFiles = Map.from({
-          'paste-${(new DateTime.now().millisecondsSinceEpoch / 1000).round()}.txt':
-              pasteTextController.text
-        });
+        additionalFiles = Map.from(
+            {'paste-${(new DateTime.now().millisecondsSinceEpoch / 1000).round()}.txt': pasteTextController.text});
       }
 
       if (paths != null && paths!.length > 0) {
         files = paths!.map((e) => new File(e.path!)).toList();
       }
 
-      UploadedResponse response =
-          await _fileService.uploadPaste(files, additionalFiles);
+      UploadedResponse response = await _fileService.uploadPaste(files, additionalFiles);
       response.data.ids.forEach((element) {
         uploadedPasteIds.putIfAbsent(element, () => false);
       });
 
       if (createMulti && response.data.ids.length > 1) {
-        UploadedMultiResponse multiResponse =
-            await _fileService.uploadMultiPaste(response.data.ids);
+        UploadedMultiResponse multiResponse = await _fileService.uploadMultiPaste(response.data.ids);
         uploadedPasteIds.putIfAbsent(multiResponse.data.urlId, () => true);
       }
 
@@ -242,11 +234,9 @@ class UploadModel extends BaseModel {
             e.responseBody is RestError &&
             e.responseBody.message != null) {
           if (e.statusCode == HttpStatus.badRequest) {
-            errorMessage = translate('api.bad_request',
-                args: {'reason': e.responseBody.message});
+            errorMessage = translate('api.bad_request', args: {'reason': e.responseBody.message});
           } else {
-            errorMessage = translate('api.general_rest_error_payload',
-                args: {'message': e.responseBody.message});
+            errorMessage = translate('api.general_rest_error_payload', args: {'message': e.responseBody.message});
           }
         } else {
           errorMessage = translate('api.general_rest_error');

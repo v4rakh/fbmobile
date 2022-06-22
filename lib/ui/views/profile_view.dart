@@ -53,15 +53,26 @@ class ProfileView extends StatelessWidget {
               UIHelper.verticalSpaceMedium(),
               Padding(
                   padding: const EdgeInsets.only(left: 25.0, right: 25.0),
-                  child: ElevatedButton.icon(
-                      icon: Icon(Icons.settings, color: blueColor),
-                      label: Text(
-                        translate('profile.show_config'),
-                        style: TextStyle(color: buttonForegroundColor),
-                      ),
-                      onPressed: () async {
-                        await model.showConfig(url);
-                      })),
+                  child: model.configLoading
+                      ? Center(
+                          child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            CircularProgressIndicator(),
+                            Text(translate('profile.show_config_loading'),
+                                style: TextStyle(color: buttonBackgroundColor))
+                          ],
+                        ))
+                      : ElevatedButton.icon(
+                          icon: Icon(Icons.settings, color: blueColor),
+                          label: Text(
+                            translate('profile.show_config'),
+                            style: TextStyle(color: buttonForegroundColor),
+                          ),
+                          onPressed: () async {
+                            await model.showConfig(url);
+                          })),
               UIHelper.verticalSpaceMedium(),
               Padding(
                   padding: const EdgeInsets.only(left: 25.0, right: 25.0),

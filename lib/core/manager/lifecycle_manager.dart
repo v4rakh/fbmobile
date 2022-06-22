@@ -16,14 +16,10 @@ class LifeCycleManager extends StatefulWidget {
   _LifeCycleManagerState createState() => _LifeCycleManagerState();
 }
 
-class _LifeCycleManagerState extends State<LifeCycleManager>
-    with WidgetsBindingObserver {
+class _LifeCycleManagerState extends State<LifeCycleManager> with WidgetsBindingObserver {
   final Logger logger = getLogger();
 
-  List<StoppableService> servicesToManage = [
-    locator<SessionService>(),
-    locator<PermissionService>()
-  ];
+  List<StoppableService> servicesToManage = [locator<SessionService>(), locator<PermissionService>()];
 
   @override
   Widget build(BuildContext context) {
@@ -33,13 +29,13 @@ class _LifeCycleManagerState extends State<LifeCycleManager>
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance!.addObserver(this);
+    WidgetsBinding.instance.addObserver(this);
   }
 
   @override
   void dispose() {
     super.dispose();
-    WidgetsBinding.instance!.removeObserver(this);
+    WidgetsBinding.instance.removeObserver(this);
   }
 
   @override

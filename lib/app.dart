@@ -26,23 +26,21 @@ class MyApp extends StatelessWidget {
         state: LocalizationProvider.of(context).state,
         child: StreamProvider<SwipeEvent?>(
             initialData: null,
-            create: (context) =>
-                locator<SwipeService>().swipeEventController.stream,
+            create: (context) => locator<SwipeService>().swipeEventController.stream,
             child: StreamProvider<RefreshEvent?>(
                 initialData: null,
-                create: (context) =>
-                    locator<RefreshService>().refreshEventController.stream,
+                create: (context) => locator<RefreshService>().refreshEventController.stream,
                 child: StreamProvider<Session?>(
                   initialData: Session.initial(),
-                  create: (context) =>
-                      locator<SessionService>().sessionController.stream,
+                  create: (context) => locator<SessionService>().sessionController.stream,
                   child: LifeCycleManager(
                       child: MaterialApp(
+                    debugShowCheckedModeBanner: false,
                     title: translate('app.title'),
                     builder: (context, child) => Navigator(
                       key: locator<DialogService>().dialogNavigationKey,
-                      onGenerateRoute: (settings) => MaterialPageRoute(
-                          builder: (context) => DialogManager(child: child)),
+                      onGenerateRoute: (settings) =>
+                          MaterialPageRoute(builder: (context) => DialogManager(child: child)),
                     ),
                     theme: ThemeData(
                         brightness: Brightness.light,

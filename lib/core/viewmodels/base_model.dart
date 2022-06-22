@@ -18,7 +18,37 @@ class BaseModel extends ChangeNotifier {
 
   String? get stateMessage => _stateMap[STATE_MESSAGE] as String?;
 
-  void setStateValue(String key, Object? stateValue) {
+  bool getStateValueAsBoolean(String key) {
+    if (_stateMap.containsKey(key) && _stateMap[key] is bool) {
+      return _stateMap[key] as bool;
+    }
+
+    return false;
+  }
+
+  String? getStateValueAsString(String key) {
+    if (_stateMap.containsKey(key) && _stateMap[key] is String) {
+      return _stateMap[key] as String;
+    }
+
+    return null;
+  }
+
+  int? getStateValueAsInt(String key) {
+    if (_stateMap.containsKey(key) && _stateMap[key] is int) {
+      return _stateMap[key] as int;
+    }
+
+    return null;
+  }
+
+  void setStateBoolValue(String key, bool stateValue) => _setStateValue(key, stateValue);
+
+  void setStateIntValue(String key, int? stateValue) => _setStateValue(key, stateValue);
+
+  void setStateStringValue(String key, String? stateValue) => _setStateValue(key, stateValue);
+
+  void _setStateValue(String key, Object? stateValue) {
     if (_stateMap.containsKey(key)) {
       _stateMap.update(key, (value) => stateValue);
     } else {
@@ -41,11 +71,11 @@ class BaseModel extends ChangeNotifier {
   }
 
   void setStateView(ViewState stateView) {
-    setStateValue(STATE_VIEW, stateView);
+    _setStateValue(STATE_VIEW, stateView);
   }
 
   void setStateMessage(String? stateMessage) {
-    setStateValue(STATE_MESSAGE, stateMessage);
+    _setStateValue(STATE_MESSAGE, stateMessage);
   }
 
   @override

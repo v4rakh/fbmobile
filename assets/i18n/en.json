@@ -105,6 +105,7 @@
         "instance": "Instance",
         "connection": "{url}",
         "show_config": "Show configuration",
+        "show_config_loading": "Loading configuration...",
         "shown_config": {
             "title": "Configuration",
             "description": "Upload max size: {uploadMaxSize}\n\nMax files per request: {maxFilesPerRequest}\n\nMax inputs vars: {maxInputVars}\n\nRequest max size: {requestMaxSize}",

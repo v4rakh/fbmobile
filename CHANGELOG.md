@@ -1,7 +1,9 @@
 # CHANGELOG
 
 ## 1.4.3+16 - UNRELEASED
-* ...
+* Increased target SDK to `33`
+* Increased dart to `>= 2.17.3`
+* Indicate configuration loading in profile view
 
 ## 1.4.2+15
 * Minor cleanup

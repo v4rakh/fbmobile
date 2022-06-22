@@ -19,8 +19,7 @@ class AuthenticatedTabBarView extends StatefulWidget {
   AuthenticatedTabBarState createState() => AuthenticatedTabBarState();
 }
 
-class AuthenticatedTabBarState extends State<AuthenticatedTabBarView>
-    with SingleTickerProviderStateMixin {
+class AuthenticatedTabBarState extends State<AuthenticatedTabBarView> with SingleTickerProviderStateMixin {
   final Logger _logger = getLogger();
   final SwipeService _swipeService = locator<SwipeService>();
 
@@ -51,8 +50,7 @@ class AuthenticatedTabBarState extends State<AuthenticatedTabBarView>
         }
       });
 
-    _swipeEventSubscription =
-        _swipeService.swipeEventController.stream.listen((SwipeEvent event) {
+    _swipeEventSubscription = _swipeService.swipeEventController.stream.listen((SwipeEvent event) {
       _logger.d('Received a swipe event for the authenticated tab bar: $event');
 
       int targetIndex = _currentTabIndex;
@@ -72,8 +70,7 @@ class AuthenticatedTabBarState extends State<AuthenticatedTabBarView>
         targetIndex = _tabPages.length - 1;
       }
 
-      _logger.d(
-          "Changing to tab '$targetIndex' because of a swipe event '$event'");
+      _logger.d("Changing to tab '$targetIndex' because of a swipe event '$event'");
       _tabController!.animateTo(targetIndex);
     });
   }
@@ -91,12 +88,9 @@ class AuthenticatedTabBarState extends State<AuthenticatedTabBarView>
     double yourWidth = width / 3;
     double yourHeight = 55;
 
-    Color colorTabItem0 =
-        _currentTabIndex == 0 ? blueColor : primaryAccentColor;
-    Color colorTabItem1 =
-        _currentTabIndex == 1 ? blueColor : primaryAccentColor;
-    Color colorTabItem2 =
-        _currentTabIndex == 2 ? blueColor : primaryAccentColor;
+    Color colorTabItem0 = _currentTabIndex == 0 ? blueColor : primaryAccentColor;
+    Color colorTabItem1 = _currentTabIndex == 1 ? blueColor : primaryAccentColor;
+    Color colorTabItem2 = _currentTabIndex == 2 ? blueColor : primaryAccentColor;
 
     List<Widget> _tabsButton = [
       Container(
@@ -105,13 +99,10 @@ class AuthenticatedTabBarState extends State<AuthenticatedTabBarView>
         alignment: Alignment.center,
         child: Tab(
           icon: Icon(
-            _currentTabIndex == 0
-                ? Icons.upload_outlined
-                : Icons.upload_rounded,
+            _currentTabIndex == 0 ? Icons.upload_outlined : Icons.upload_rounded,
             color: colorTabItem0,
           ),
-          child: Text(translate('tabs.upload'),
-              style: TextStyle(color: colorTabItem0)),
+          child: Text(translate('tabs.upload'), style: TextStyle(color: colorTabItem0)),
         ),
       ),
       Container(
@@ -120,13 +111,10 @@ class AuthenticatedTabBarState extends State<AuthenticatedTabBarView>
         alignment: Alignment.center,
         child: Tab(
           icon: Icon(
-            _currentTabIndex == 1
-                ? Icons.history_outlined
-                : Icons.history_rounded,
+            _currentTabIndex == 1 ? Icons.history_outlined : Icons.history_rounded,
             color: colorTabItem1,
           ),
-          child: Text(translate('tabs.history'),
-              style: TextStyle(color: colorTabItem1)),
+          child: Text(translate('tabs.history'), style: TextStyle(color: colorTabItem1)),
         ),
       ),
       Container(
@@ -135,13 +123,10 @@ class AuthenticatedTabBarState extends State<AuthenticatedTabBarView>
         alignment: Alignment.center,
         child: Tab(
           icon: Icon(
-            _currentTabIndex == 2
-                ? Icons.person_outlined
-                : Icons.person_rounded,
+            _currentTabIndex == 2 ? Icons.person_outlined : Icons.person_rounded,
             color: colorTabItem2,
           ),
-          child: Text(translate('tabs.profile'),
-              style: TextStyle(color: colorTabItem2)),
+          child: Text(translate('tabs.profile'), style: TextStyle(color: colorTabItem2)),
         ),
       ),
     ];

@@ -32,8 +32,11 @@ Start by installing dependencies and generating entities!
 ### Working versions for SDK
 
 ```
-Flutter version 2.10.5
-Dart version 2.16.2
+• Flutter version 3.0.2
+• Framework revision cd41fdd495
+• Engine revision f15f824b57
+• Dart version 2.17.3
+• DevTools version 2.12.2
 ```
 
 ## Dependencies
