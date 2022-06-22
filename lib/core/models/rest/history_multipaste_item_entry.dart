@@ -9,8 +9,7 @@ class HistoryMultipasteItemEntry {
   HistoryMultipasteItemEntry({required this.id});
 
   // JSON Init
-  factory HistoryMultipasteItemEntry.fromJson(Map<String, dynamic> json) =>
-      _$HistoryMultipasteItemEntryFromJson(json);
+  factory HistoryMultipasteItemEntry.fromJson(Map<String, dynamic> json) => _$HistoryMultipasteItemEntryFromJson(json);
 
   // JSON Export
   Map<String, dynamic> toJson() => _$HistoryMultipasteItemEntryToJson(this);

@@ -12,10 +12,9 @@ class UserService {
   final FileService _fileService = locator<FileService>();
   final UserRepository _userRepository = locator<UserRepository>();
 
-  Future<CreateApiKeyResponse> createApiKey(String url, String username,
-      String password, String accessLevel, String comment) async {
-    return await _userRepository.postApiKey(
-        url, username, password, accessLevel, comment);
+  Future<CreateApiKeyResponse> createApiKey(
+      String url, String username, String password, String accessLevel, String comment) async {
+    return await _userRepository.postApiKey(url, username, password, accessLevel, comment);
   }
 
   Future<ApiKeysResponse> getApiKeys() async {
@@ -27,8 +26,7 @@ class UserService {
     try {
       await _fileService.getHistory();
     } on ServiceException catch (e) {
-      throw new ServiceException(
-          code: ErrorCode.INVALID_API_KEY, message: e.message);
+      throw new ServiceException(code: ErrorCode.INVALID_API_KEY, message: e.message);
     }
   }
 }

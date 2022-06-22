@@ -27,28 +27,20 @@ class DialogService {
         title: title,
         description: description,
         buttonTitleAccept:
-            buttonTitleAccept == null || buttonTitleAccept.isEmpty
-                ? translate('dialog.confirm')
-                : buttonTitleAccept));
+            buttonTitleAccept == null || buttonTitleAccept.isEmpty ? translate('dialog.confirm') : buttonTitleAccept));
     return _dialogCompleter!.future;
   }
 
   Future<DialogResponse> showConfirmationDialog(
-      {String? title,
-      String? description,
-      String? buttonTitleAccept,
-      String? buttonTitleDeny}) {
+      {String? title, String? description, String? buttonTitleAccept, String? buttonTitleDeny}) {
     _dialogCompleter = Completer<DialogResponse>();
     _showDialogListener(DialogRequest(
         title: title,
         description: description,
         buttonTitleAccept:
-            buttonTitleAccept == null || buttonTitleAccept.isEmpty
-                ? translate('dialog.confirm')
-                : buttonTitleAccept,
-        buttonTitleDeny: buttonTitleDeny == null || buttonTitleDeny.isEmpty
-            ? translate('dialog.cancel')
-            : buttonTitleDeny));
+            buttonTitleAccept == null || buttonTitleAccept.isEmpty ? translate('dialog.confirm') : buttonTitleAccept,
+        buttonTitleDeny:
+            buttonTitleDeny == null || buttonTitleDeny.isEmpty ? translate('dialog.cancel') : buttonTitleDeny));
     return _dialogCompleter!.future;
   }
 

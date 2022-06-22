@@ -57,8 +57,7 @@ class PermissionService extends StoppableService {
       return;
     }
 
-    var ignoredDialog =
-        await _storageService.hasStoragePermissionDialogIgnored();
+    var ignoredDialog = await _storageService.hasStoragePermissionDialogIgnored();
 
     if (ignoredDialog) {
       _logger.d('Permanently ignored permission request, skipping');
@@ -105,9 +104,8 @@ class PermissionService extends StoppableService {
     super.start();
     await checkEnabledAndPermission();
 
-    _serviceCheckTimer = Timer.periodic(
-        Duration(milliseconds: Constants.mediaPermissionCheckInterval),
-        (_serviceTimer) async {
+    _serviceCheckTimer =
+        Timer.periodic(Duration(milliseconds: Constants.mediaPermissionCheckInterval), (_serviceTimer) async {
       if (!super.serviceStopped) {
         await checkEnabledAndPermission();
       } else {

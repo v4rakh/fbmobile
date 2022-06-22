@@ -12,8 +12,7 @@ class ApiKeys {
   ApiKeys({required this.apikeys});
 
   // JSON Init
-  factory ApiKeys.fromJson(Map<String, dynamic> json) =>
-      _$ApiKeysFromJson(json);
+  factory ApiKeys.fromJson(Map<String, dynamic> json) => _$ApiKeysFromJson(json);
 
   // JSON Export
   Map<String, dynamic> toJson() => _$ApiKeysToJson(this);

@@ -9,8 +9,7 @@ class TabBarContainerView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Session? currentSession = Provider.of<Session?>(context);
-    bool isAuthenticated =
-        currentSession != null ? currentSession.apiKey.isNotEmpty : false;
+    bool isAuthenticated = currentSession != null ? currentSession.apiKey.isNotEmpty : false;
 
     if (isAuthenticated) {
       return AuthenticatedTabBarView();

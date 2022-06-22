@@ -32,7 +32,6 @@ class _SwipeNavigationState extends State<SwipeNavigation> {
 
   @override
   Widget build(BuildContext context) {
-    return SimpleGestureDetector(
-        onHorizontalSwipe: _onHorizontalSwipe, child: widget.child!);
+    return SimpleGestureDetector(onHorizontalSwipe: _onHorizontalSwipe, child: widget.child!);
   }
 }

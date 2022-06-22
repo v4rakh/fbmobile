@@ -9,8 +9,7 @@ class AnonymousTabBarView extends StatefulWidget {
   AnonymousTabBarState createState() => AnonymousTabBarState();
 }
 
-class AnonymousTabBarState extends State<AnonymousTabBarView>
-    with SingleTickerProviderStateMixin {
+class AnonymousTabBarState extends State<AnonymousTabBarView> with SingleTickerProviderStateMixin {
   TabController? _tabController;
   int _currentTabIndex = 0;
 

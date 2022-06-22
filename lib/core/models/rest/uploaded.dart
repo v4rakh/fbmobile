@@ -13,8 +13,7 @@ class Uploaded {
   Uploaded({required this.ids, required this.urls});
 
   // JSON Init
-  factory Uploaded.fromJson(Map<String, dynamic> json) =>
-      _$UploadedFromJson(json);
+  factory Uploaded.fromJson(Map<String, dynamic> json) => _$UploadedFromJson(json);
 
   // JSON Export
   Map<String, dynamic> toJson() => _$UploadedToJson(this);
