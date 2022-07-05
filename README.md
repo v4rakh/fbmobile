@@ -1,6 +1,6 @@
 # README
 
-A mobile flutter app for [FileBin](https://github.com/Bluewind/filebin).
+A mobile flutter app for [FileBin](https://git.server-speed.net/users/flo/filebin/).
 
 Available on the [Play Store](https://play.google.com/store/apps/details?id=de.varakh.fbmobile).
 
