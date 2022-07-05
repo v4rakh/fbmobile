@@ -4,6 +4,7 @@
 * Increased target SDK to `33`
 * Increased dart to `>= 2.17.3`
 * Indicate configuration loading in profile view
+* Switched linked git repository away from GitHub
 
 ## 1.4.2+15
 * Minor cleanup
