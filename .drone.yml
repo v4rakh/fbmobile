@@ -1,13 +1,14 @@
 kind: pipeline
+type: docker
 name: default
 
 steps:
     -   name: build
-        image: cirrusci/flutter:3.0.2
+        image: cirrusci/flutter:3.0.5
         commands:
             - flutter doctor
             - flutter pub get
-            - flutter pub upgrade
+            - flutter pub outdated
             - flutter packages pub run build_runner build --delete-conflicting-outputs
             - flutter analyze --no-pub --no-current-package lib/
             - flutter build apk --debug
