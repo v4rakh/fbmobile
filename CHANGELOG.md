@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## 1.5.0+16 - UNRELEASED
+## 1.5.0+16
 * Switched to Material You defaulting to blue swatch colors respecting dark mode
 * Switched to Material You navigation bar and removed unsupported swipe navigation
 * Increased target SDK to `33`
