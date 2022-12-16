@@ -10,7 +10,6 @@ import '../shared/app_colors.dart';
 import '../shared/text_styles.dart';
 import '../shared/ui_helpers.dart';
 import '../widgets/my_appbar.dart';
-import '../widgets/swipe_navigation.dart';
 import 'base_view.dart';
 
 class ProfileView extends StatelessWidget {
@@ -19,10 +18,8 @@ class ProfileView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BaseView<ProfileModel>(
-        builder: (context, model, child) => Scaffold(
-            appBar: MyAppBar(title: Text(translate('titles.profile'))),
-            backgroundColor: backgroundColor,
-            body: SwipeNavigation(child: _render(model, context))));
+        builder: (context, model, child) =>
+            Scaffold(appBar: MyAppBar(title: Text(translate('titles.profile'))), body: _render(model, context)));
   }
 
   Widget _render(ProfileModel model, BuildContext context) {
@@ -60,15 +57,13 @@ class ProfileView extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             CircularProgressIndicator(),
-                            Text(translate('profile.show_config_loading'),
-                                style: TextStyle(color: buttonBackgroundColor))
+                            Text(translate('profile.show_config_loading')),
                           ],
                         ))
                       : ElevatedButton.icon(
                           icon: Icon(Icons.settings, color: blueColor),
                           label: Text(
                             translate('profile.show_config'),
-                            style: TextStyle(color: buttonForegroundColor),
                           ),
                           onPressed: () async {
                             await model.showConfig(url);
@@ -80,7 +75,6 @@ class ProfileView extends StatelessWidget {
                       icon: Icon(Icons.lock, color: orangeColor),
                       label: Text(
                         translate('profile.reveal_api_key'),
-                        style: TextStyle(color: buttonForegroundColor),
                       ),
                       onPressed: () {
                         model.revealApiKey(apiKey);
@@ -92,7 +86,6 @@ class ProfileView extends StatelessWidget {
                       icon: Icon(Icons.exit_to_app, color: redColor),
                       label: Text(
                         translate('profile.logout'),
-                        style: TextStyle(color: buttonForegroundColor),
                       ),
                       onPressed: () async {
                         await model.logout();

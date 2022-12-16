@@ -1,10 +1,5 @@
 import 'package:flutter/material.dart';
 
-const Color backgroundColor = whiteColor;
-
-/// Colors
-const Color primaryBackgroundColor = whiteColor;
-
 const Map<int, Color> colors = {
   50: Color.fromRGBO(63, 69, 75, .1),
   100: Color.fromRGBO(63, 69, 75, .2),
@@ -19,8 +14,6 @@ const Map<int, Color> colors = {
 };
 const MaterialColor myColor = MaterialColor(0xFF3F454B, colors);
 const Color primaryAccentColor = myColor;
-const Color buttonBackgroundColor = primaryAccentColor;
-const Color buttonForegroundColor = whiteColor;
 
 const Color blueColor = Colors.blue;
 const Color whiteColor = Colors.white;

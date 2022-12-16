@@ -36,7 +36,6 @@ class LoginView extends StatelessWidget {
       onModelReady: (model) => model.init(),
       builder: (context, model, child) => Scaffold(
         appBar: MyAppBar(title: Text(translate('titles.login'))),
-        backgroundColor: backgroundColor,
         body: model.state == ViewState.Busy
             ? Center(child: CircularProgressIndicator())
             : ListView(
@@ -56,7 +55,7 @@ class LoginView extends StatelessWidget {
                           style: subHeaderStyle,
                         ),
                         InkWell(
-                          child: Icon(Icons.help, color: buttonBackgroundColor),
+                          child: Icon(Icons.help),
                           onTap: () {
                             _dialogService.showDialog(
                                 title: translate('login.compatibility_dialog.title'),
@@ -85,7 +84,7 @@ class LoginView extends StatelessWidget {
                           apiKeyController: model.apiKeyController),
                   UIHelper.verticalSpaceMedium(),
                   ElevatedButton(
-                    child: Text(translate('login.button'), style: TextStyle(color: buttonForegroundColor)),
+                    child: Text(translate('login.button')),
                     onPressed: () async {
                       var loginSuccess = await model.login();
                       if (loginSuccess) {
