@@ -1,7 +1,8 @@
 # CHANGELOG
 
 ## 1.5.1+17
-* ...
+* Fixed white background button in AppBar when light theme enabled
+* Cleaned up login screen and added icon
 
 ## 1.5.0+16
 * Switched to Material You defaulting to blue swatch colors respecting dark mode

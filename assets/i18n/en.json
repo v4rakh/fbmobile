@@ -18,12 +18,6 @@
         "about": "About",
         "upload": "Upload"
     },
-    "tabs": {
-        "login": "Login",
-        "history": "History",
-        "profile": "Profile",
-        "upload": "New"
-    },
     "upload": {
         "and_or": "and/or",
         "open_file_explorer": "Select file(s)...",
@@ -45,7 +39,6 @@
         "start_services": "Starting services..."
     },
     "login": {
-        "help": "Login",
         "compatibility_dialog": {
             "title": "How to login?",
             "body": "A FileBin instance >= 3.5.0 is required. Enter valid user and password or switch to API key login by clicking on the icons right next to this help icon."

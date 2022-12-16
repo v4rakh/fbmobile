@@ -6,7 +6,6 @@ import '../../core/services/dialog_service.dart';
 import '../../core/services/navigation_service.dart';
 import '../../core/viewmodels/login_model.dart';
 import '../../locator.dart';
-import '../../ui/shared/text_styles.dart';
 import '../../ui/views/home_view.dart';
 import '../../ui/widgets/my_appbar.dart';
 import '../shared/app_colors.dart';
@@ -50,10 +49,6 @@ class LoginView extends StatelessWidget {
                           crossAxisAlignment: WrapCrossAlignment.center,
                           alignment: WrapAlignment.center,
                           children: <Widget>[
-                        Text(
-                          translate('login.help'),
-                          style: subHeaderStyle,
-                        ),
                         InkWell(
                           child: Icon(Icons.help),
                           onTap: () {
@@ -83,8 +78,9 @@ class LoginView extends StatelessWidget {
                           uriController: model.uriController,
                           apiKeyController: model.apiKeyController),
                   UIHelper.verticalSpaceMedium(),
-                  ElevatedButton(
-                    child: Text(translate('login.button')),
+                  ElevatedButton.icon(
+                    icon: Icon(Icons.login, color: blueColor),
+                    label: Text(translate('login.button')),
                     onPressed: () async {
                       var loginSuccess = await model.login();
                       if (loginSuccess) {
