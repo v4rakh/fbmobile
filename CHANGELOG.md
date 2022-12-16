@@ -4,7 +4,7 @@
 * Switched to Material You defaulting to blue swatch colors respecting dark mode
 * Switched to Material You navigation bar and removed unsupported swipe navigation
 * Increased target SDK to `33`
-* Increased dart to `>= 2.18.6`
+* Increased dart to `>= 2.18.5`
 * Indicate configuration loading in profile view
 * Switched linked git repository away from GitHub
 * Updated internal dependencies
