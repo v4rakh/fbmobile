@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 1.5.2+18
+* ...
+
 ## 1.5.1+17
 * Fixed white background button in AppBar when light theme enabled
 * Cleaned up login screen and added icon
