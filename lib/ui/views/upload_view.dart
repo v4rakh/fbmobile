@@ -9,7 +9,6 @@ import '../../core/viewmodels/upload_model.dart';
 import '../shared/app_colors.dart';
 import '../widgets/centered_error_row.dart';
 import '../widgets/my_appbar.dart';
-import '../widgets/swipe_navigation.dart';
 import 'base_view.dart';
 
 class UploadView extends StatelessWidget {
@@ -19,10 +18,8 @@ class UploadView extends StatelessWidget {
   Widget build(BuildContext context) {
     return BaseView<UploadModel>(
         onModelReady: (model) => model.init(),
-        builder: (context, model, child) => Scaffold(
-            appBar: MyAppBar(title: Text(translate('titles.upload'))),
-            backgroundColor: backgroundColor,
-            body: SwipeNavigation(child: _render(model, context))));
+        builder: (context, model, child) =>
+            Scaffold(appBar: MyAppBar(title: Text(translate('titles.upload'))), body: _render(model, context)));
   }
 
   bool _isUploadButtonEnabled(UploadModel model) {
@@ -55,7 +52,6 @@ class UploadView extends StatelessWidget {
                             decoration: InputDecoration(
                               prefixIcon: Icon(
                                 Icons.text_snippet,
-                                color: buttonBackgroundColor,
                               ),
                               suffixIcon: IconButton(
                                 onPressed: () => model.pasteTextController.clear(),
@@ -83,7 +79,6 @@ class UploadView extends StatelessWidget {
                                 onPressed: () => model.openFileExplorer(),
                                 label: Text(
                                   translate('upload.open_file_explorer'),
-                                  style: TextStyle(color: buttonForegroundColor),
                                 )),
                             ElevatedButton.icon(
                                 icon: Icon(Icons.cancel, color: orangeColor),
@@ -92,7 +87,6 @@ class UploadView extends StatelessWidget {
                                     : null,
                                 label: Text(
                                   translate('upload.clear_temporary_files'),
-                                  style: TextStyle(color: buttonForegroundColor),
                                 )),
                           ],
                         )),
@@ -141,7 +135,6 @@ class UploadView extends StatelessWidget {
                                   icon: Icon(Icons.upload_rounded, color: greenColor),
                                   label: Text(
                                     translate('upload.upload'),
-                                    style: TextStyle(color: buttonForegroundColor),
                                   )),
                             ])),
                     model.errorMessage != null && model.errorMessage!.isNotEmpty

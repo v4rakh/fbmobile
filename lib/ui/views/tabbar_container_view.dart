@@ -1,9 +1,9 @@
+import 'package:fbmobile/ui/views/login_view.dart';
+import 'package:fbmobile/ui/views/navbar_authenticated.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/models/session.dart';
-import 'tabbar_anonymous.dart';
-import 'tabbar_authenticated.dart';
 
 class TabBarContainerView extends StatelessWidget {
   @override
@@ -12,9 +12,11 @@ class TabBarContainerView extends StatelessWidget {
     bool isAuthenticated = currentSession != null ? currentSession.apiKey.isNotEmpty : false;
 
     if (isAuthenticated) {
-      return AuthenticatedTabBarView();
+      return AuthenticatedNavBarView();
     }
 
-    return AnonymousTabBarView();
+    return Container(
+      child: LoginView(),
+    );
   }
 }

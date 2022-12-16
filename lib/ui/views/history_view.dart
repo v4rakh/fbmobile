@@ -13,7 +13,6 @@ import '../../core/viewmodels/history_model.dart';
 import '../../ui/widgets/centered_error_row.dart';
 import '../shared/app_colors.dart';
 import '../widgets/my_appbar.dart';
-import '../widgets/swipe_navigation.dart';
 import 'base_view.dart';
 
 class HistoryView extends StatelessWidget {
@@ -26,10 +25,8 @@ class HistoryView extends StatelessWidget {
         model.init();
         return model.getHistory();
       },
-      builder: (context, model, child) => Scaffold(
-          appBar: MyAppBar(title: Text(translate('titles.history'))),
-          backgroundColor: backgroundColor,
-          body: SwipeNavigation(child: _render(model, context))),
+      builder: (context, model, child) =>
+          Scaffold(appBar: MyAppBar(title: Text(translate('titles.history'))), body: _render(model, context)),
     );
   }
 

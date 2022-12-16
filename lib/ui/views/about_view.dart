@@ -6,7 +6,6 @@ import '../../core/enums/viewstate.dart';
 import '../../core/viewmodels/about_model.dart';
 import '../../ui/shared/text_styles.dart';
 import '../../ui/shared/ui_helpers.dart';
-import '../shared/app_colors.dart';
 import '../widgets/my_appbar.dart';
 import 'base_view.dart';
 
@@ -31,7 +30,6 @@ class AboutView extends StatelessWidget {
             title: Text(translate('titles.about')),
             enableAbout: false,
           ),
-          backgroundColor: backgroundColor,
           body: model.state == ViewState.Busy
               ? Center(child: CircularProgressIndicator())
               : Container(
