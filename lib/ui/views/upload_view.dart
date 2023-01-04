@@ -14,6 +14,8 @@ import 'base_view.dart';
 class UploadView extends StatelessWidget {
   static const routeName = '/upload';
 
+  const UploadView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return BaseView<UploadModel>(
@@ -23,19 +25,19 @@ class UploadView extends StatelessWidget {
   }
 
   bool _isUploadButtonEnabled(UploadModel model) {
-    return model.pasteTextTouched || (model.paths != null && model.paths!.length > 0);
+    return model.pasteTextTouched || (model.paths != null && model.paths!.isNotEmpty);
   }
 
   Widget _render(UploadModel model, BuildContext context) {
     var url = Provider.of<Session>(context).url;
 
-    return model.state == ViewState.Busy
+    return model.state == ViewState.busy
         ? Center(
             child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                CircularProgressIndicator(),
+                const CircularProgressIndicator(),
                 (model.stateMessage != null && model.stateMessage!.isNotEmpty ? Text(model.stateMessage!) : Container())
               ]))
         : ListView(children: <Widget>[
@@ -50,15 +52,15 @@ class UploadView extends StatelessWidget {
                             minLines: 1,
                             maxLines: 7,
                             decoration: InputDecoration(
-                              prefixIcon: Icon(
+                              prefixIcon: const Icon(
                                 Icons.text_snippet,
                               ),
                               suffixIcon: IconButton(
                                 onPressed: () => model.pasteTextController.clear(),
-                                icon: Icon(Icons.clear),
+                                icon: const Icon(Icons.clear),
                               ),
                               hintText: translate('upload.text_to_be_pasted'),
-                              contentPadding: EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 10.0),
+                              contentPadding: const EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 10.0),
                               border: OutlineInputBorder(borderRadius: BorderRadius.circular(32.0)),
                             ),
                             controller: model.pasteTextController)),
@@ -75,14 +77,14 @@ class UploadView extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             ElevatedButton.icon(
-                                icon: Icon(Icons.file_copy_sharp, color: blueColor),
+                                icon: const Icon(Icons.file_copy_sharp, color: blueColor),
                                 onPressed: () => model.openFileExplorer(),
                                 label: Text(
                                   translate('upload.open_file_explorer'),
                                 )),
                             ElevatedButton.icon(
-                                icon: Icon(Icons.cancel, color: orangeColor),
-                                onPressed: model.paths != null && model.paths!.length > 0
+                                icon: const Icon(Icons.cancel, color: orangeColor),
+                                onPressed: model.paths != null && model.paths!.isNotEmpty
                                     ? () => model.clearCachedFiles()
                                     : null,
                                 label: Text(
@@ -126,13 +128,13 @@ class UploadView extends StatelessWidget {
                                                   },
                                                 ),
                                                 content: Text(translate('upload.uploaded')),
-                                                duration: Duration(seconds: 10),
+                                                duration: const Duration(seconds: 10),
                                               );
                                               ScaffoldMessenger.of(context).showSnackBar(snackBar);
                                             });
                                           }
                                         },
-                                  icon: Icon(Icons.upload_rounded, color: greenColor),
+                                  icon: const Icon(Icons.upload_rounded, color: greenColor),
                                   label: Text(
                                     translate('upload.upload'),
                                   )),
@@ -144,9 +146,9 @@ class UploadView extends StatelessWidget {
                         : Container(),
                     Builder(
                       builder: (BuildContext context) => model.loadingPath
-                          ? Padding(
-                              padding: const EdgeInsets.only(bottom: 10.0),
-                              child: const CircularProgressIndicator(),
+                          ? const Padding(
+                              padding: EdgeInsets.only(bottom: 10.0),
+                              child: CircularProgressIndicator(),
                             )
                           : model.paths != null
                               ? Container(
@@ -159,7 +161,7 @@ class UploadView extends StatelessWidget {
                                       final String name = (isMultiPath
                                           ? model.paths!.map((e) => e.name).toList()[index]
                                           : model.fileName ?? '...');
-                                      final path = model.paths!.length > 0
+                                      final path = model.paths!.isNotEmpty
                                           ? model.paths!.map((e) => e.path).toList()[index].toString()
                                           : '';
 

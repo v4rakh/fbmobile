@@ -6,7 +6,7 @@ import '../models/rest/create_apikey_response.dart';
 import '../services/api.dart';
 
 class UserRepository {
-  Api _api = locator<Api>();
+  final Api _api = locator<Api>();
 
   Future<CreateApiKeyResponse> postApiKey(
       String url, String username, String password, String accessLevel, String comment) async {

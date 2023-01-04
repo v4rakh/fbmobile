@@ -4,8 +4,9 @@ class ServiceException implements Exception {
   final ErrorCode code;
   final String? message;
 
-  ServiceException({this.code = ErrorCode.GENERAL_ERROR, this.message = ''});
+  ServiceException({this.code = ErrorCode.generalError, this.message = ''});
 
+  @override
   String toString() {
     return "$code: $message";
   }

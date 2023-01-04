@@ -5,18 +5,18 @@ import '../../core/util/logger.dart';
 import '../enums/viewstate.dart';
 
 class BaseModel extends ChangeNotifier {
-  static const String STATE_VIEW = 'viewState';
-  static const String STATE_MESSAGE = 'viewMessage';
+  static const String stateViewKey = 'viewState';
+  static const String stateMessageKey = 'viewMessage';
 
   final Logger _logger = getLogger();
 
   bool _isDisposed = false;
 
-  Map<String, Object?> _stateMap = {STATE_VIEW: ViewState.Idle, STATE_MESSAGE: null};
+  final Map<String, Object?> _stateMap = {stateViewKey: ViewState.idle, stateMessageKey: null};
 
-  ViewState? get state => _stateMap[STATE_VIEW] as ViewState?;
+  ViewState? get state => _stateMap[stateViewKey] as ViewState?;
 
-  String? get stateMessage => _stateMap[STATE_MESSAGE] as String?;
+  String? get stateMessage => _stateMap[stateMessageKey] as String?;
 
   bool getStateValueAsBoolean(String key) {
     if (_stateMap.containsKey(key) && _stateMap[key] is bool) {
@@ -71,11 +71,11 @@ class BaseModel extends ChangeNotifier {
   }
 
   void setStateView(ViewState stateView) {
-    _setStateValue(STATE_VIEW, stateView);
+    _setStateValue(stateViewKey, stateView);
   }
 
   void setStateMessage(String? stateMessage) {
-    _setStateValue(STATE_MESSAGE, stateMessage);
+    _setStateValue(stateMessageKey, stateMessage);
   }
 
   @override

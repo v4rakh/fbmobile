@@ -1,1 +1,1 @@
-enum RefreshEvent { RefreshHistory }
+enum RefreshEvent { refreshHistory }

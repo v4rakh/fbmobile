@@ -31,7 +31,7 @@ class SessionService extends StoppableService {
   Future<bool> login(String url, String apiKey) async {
     setApiConfig(url, apiKey);
 
-    var session = new Session(url: url, apiKey: apiKey);
+    var session = Session(url: url, apiKey: apiKey);
     sessionController.add(session);
     await _storageService.storeSession(session);
     _logger.d('Session created');

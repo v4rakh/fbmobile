@@ -24,8 +24,8 @@ class Api implements ApiErrorConverter {
   String _url = "";
   String _apiKey = "";
 
-  Map<String, String> _headers = {"Content-Type": _applicationJson, "Accept": _applicationJson};
-  Duration _timeout = Duration(seconds: Constants.apiRequestTimeoutLimit);
+  final Map<String, String> _headers = {"Content-Type": _applicationJson, "Accept": _applicationJson};
+  Duration _timeout = const Duration(seconds: Constants.apiRequestTimeoutLimit);
 
   Future<http.Response> fetch<T>(String route) async {
     try {
@@ -35,9 +35,9 @@ class Api implements ApiErrorConverter {
       handleRestErrors(response);
       return response;
     } on TimeoutException {
-      throw ServiceException(code: ErrorCode.SOCKET_TIMEOUT, message: _errorTimeout);
+      throw ServiceException(code: ErrorCode.socketTimeout, message: _errorTimeout);
     } on SocketException {
-      throw ServiceException(code: ErrorCode.SOCKET_ERROR, message: _errorNoConnection);
+      throw ServiceException(code: ErrorCode.socketError, message: _errorNoConnection);
     }
   }
 
@@ -58,12 +58,12 @@ class Api implements ApiErrorConverter {
       }
 
       if (files != null && files.isNotEmpty) {
-        files.forEach((element) async {
+        for (var element in files) {
           request.files.add(await http.MultipartFile.fromPath('file[${files.indexOf(element) + 1}]', element.path));
-        });
+        }
       }
 
-      if (additionalFiles != null && additionalFiles.length > 0) {
+      if (additionalFiles != null && additionalFiles.isNotEmpty) {
         List<String> keys = additionalFiles.keys.toList();
         additionalFiles.forEach((key, value) {
           var index = files != null ? files.length + keys.indexOf(key) + 1 : keys.indexOf(key) + 1;
@@ -77,9 +77,9 @@ class Api implements ApiErrorConverter {
       handleRestErrors(response);
       return response;
     } on TimeoutException {
-      throw ServiceException(code: ErrorCode.SOCKET_TIMEOUT, message: _errorTimeout);
+      throw ServiceException(code: ErrorCode.socketTimeout, message: _errorTimeout);
     } on SocketException {
-      throw ServiceException(code: ErrorCode.SOCKET_ERROR, message: _errorNoConnection);
+      throw ServiceException(code: ErrorCode.socketError, message: _errorNoConnection);
     }
   }
 
@@ -114,11 +114,11 @@ class Api implements ApiErrorConverter {
         if (ContentType.json.primaryType == responseContentType.primaryType &&
             ContentType.json.subType == responseContentType.subType) {
           var parsedBody = convert(response);
-          throw new RestServiceException(response.statusCode, responseBody: parsedBody);
+          throw RestServiceException(response.statusCode, responseBody: parsedBody);
         }
       }
 
-      throw new RestServiceException(response.statusCode);
+      throw RestServiceException(response.statusCode);
     }
   }
 

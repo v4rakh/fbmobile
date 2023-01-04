@@ -15,6 +15,8 @@ import 'base_view.dart';
 class ProfileView extends StatelessWidget {
   static const routeName = '/profile';
 
+  const ProfileView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return BaseView<ProfileModel>(
@@ -26,8 +28,8 @@ class ProfileView extends StatelessWidget {
     var url = Provider.of<Session>(context).url;
     var apiKey = Provider.of<Session>(context).apiKey;
 
-    return model.state == ViewState.Busy
-        ? Center(child: CircularProgressIndicator())
+    return model.state == ViewState.busy
+        ? const Center(child: CircularProgressIndicator())
         : ListView(
             children: <Widget>[
               UIHelper.verticalSpaceMedium(),
@@ -45,7 +47,7 @@ class ProfileView extends StatelessWidget {
                       child: Linkify(
                     onOpen: (link) => model.openLink(link.url),
                     text: translate('profile.connection', args: {'url': url}),
-                    options: LinkifyOptions(humanize: false),
+                    options: const LinkifyOptions(humanize: false),
                   ))),
               UIHelper.verticalSpaceMedium(),
               Padding(
@@ -56,12 +58,12 @@ class ProfileView extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            CircularProgressIndicator(),
+                            const CircularProgressIndicator(),
                             Text(translate('profile.show_config_loading')),
                           ],
                         ))
                       : ElevatedButton.icon(
-                          icon: Icon(Icons.settings, color: blueColor),
+                          icon: const Icon(Icons.settings, color: blueColor),
                           label: Text(
                             translate('profile.show_config'),
                           ),
@@ -72,7 +74,7 @@ class ProfileView extends StatelessWidget {
               Padding(
                   padding: const EdgeInsets.only(left: 25.0, right: 25.0),
                   child: ElevatedButton.icon(
-                      icon: Icon(Icons.lock, color: orangeColor),
+                      icon: const Icon(Icons.lock, color: orangeColor),
                       label: Text(
                         translate('profile.reveal_api_key'),
                       ),
@@ -83,7 +85,7 @@ class ProfileView extends StatelessWidget {
               Padding(
                   padding: const EdgeInsets.only(left: 25.0, right: 25.0),
                   child: ElevatedButton.icon(
-                      icon: Icon(Icons.exit_to_app, color: redColor),
+                      icon: const Icon(Icons.exit_to_app, color: redColor),
                       label: Text(
                         translate('profile.logout'),
                       ),

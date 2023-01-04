@@ -11,8 +11,9 @@ class LoginCredentialsHeaders extends StatelessWidget {
 
   final String? validationMessage;
 
-  LoginCredentialsHeaders(
-      {required this.uriController,
+  const LoginCredentialsHeaders(
+      {super.key,
+      required this.uriController,
       required this.usernameController,
       required this.passwordController,
       this.validationMessage});
@@ -20,12 +21,12 @@ class LoginCredentialsHeaders extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(children: <Widget>[
-      this.validationMessage != null ? Text(validationMessage!, style: TextStyle(color: redColor)) : Container(),
-      LoginTextField(uriController, translate('login.url_placeholder'), Icon(Icons.link),
+      validationMessage != null ? Text(validationMessage!, style: const TextStyle(color: redColor)) : Container(),
+      LoginTextField(uriController, translate('login.url_placeholder'), const Icon(Icons.link),
           keyboardType: TextInputType.url),
-      LoginTextField(usernameController, translate('login.username_placeholder'), Icon(Icons.person),
+      LoginTextField(usernameController, translate('login.username_placeholder'), const Icon(Icons.person),
           keyboardType: TextInputType.name),
-      LoginTextField(passwordController, translate('login.password_placeholder'), Icon(Icons.vpn_key),
+      LoginTextField(passwordController, translate('login.password_placeholder'), const Icon(Icons.vpn_key),
           obscureText: true),
     ]);
   }

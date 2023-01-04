@@ -20,10 +20,10 @@ class AboutModel extends BaseModel {
   }
 
   Future<void> _initPackageInfo() async {
-    setStateView(ViewState.Busy);
+    setStateView(ViewState.busy);
     final PackageInfo info = await PackageInfo.fromPlatform();
     packageInfo = info;
-    setStateView(ViewState.Idle);
+    setStateView(ViewState.idle);
   }
 
   void openLink(String link) {

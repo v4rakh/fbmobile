@@ -64,9 +64,9 @@ class ProfileModel extends BaseModel {
         } else {
           errorMessage = translate('api.general_rest_error');
         }
-      } else if (e is ServiceException && e.code == ErrorCode.SOCKET_ERROR) {
+      } else if (e is ServiceException && e.code == ErrorCode.socketError) {
         errorMessage = translate('api.socket_error');
-      } else if (e is ServiceException && e.code == ErrorCode.SOCKET_TIMEOUT) {
+      } else if (e is ServiceException && e.code == ErrorCode.socketTimeout) {
         errorMessage = translate('api.socket_timeout');
       } else {
         errorMessage = translate('app.unknown_error');
@@ -74,7 +74,7 @@ class ProfileModel extends BaseModel {
         _sessionService.logout();
         setStateBoolValue(_configurationButtonLoading, false);
         _logger.e('An unknown error occurred', e);
-        throw e;
+        rethrow;
       }
     }
 

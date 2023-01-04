@@ -5,45 +5,45 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/session.dart';
 
 class StorageService {
-  static const _SESSION_KEY = 'session';
-  static const _LAST_URL_KEY = 'last_url';
-  static const _STORAGE_PERMISSION_DIALOG_IGNORED = 'storage_permission_ignored';
+  static const _sessionKey = 'session';
+  static const _lastUrlKey = 'last_url';
+  static const _storagePermissionDialogIgnoredKey = 'storage_permission_ignored';
 
   Future<bool> storeLastUrl(String url) {
-    return _store(_LAST_URL_KEY, url);
+    return _store(_lastUrlKey, url);
   }
 
   Future<String?> retrieveLastUrl() async {
-    return await _retrieve(_LAST_URL_KEY);
+    return await _retrieve(_lastUrlKey);
   }
 
   Future<bool> hasLastUrl() async {
-    return await _exists(_LAST_URL_KEY);
+    return await _exists(_lastUrlKey);
   }
 
   Future<bool> storeSession(Session session) {
-    return _store(_SESSION_KEY, json.encode(session));
+    return _store(_sessionKey, json.encode(session));
   }
 
   Future<Session> retrieveSession() async {
-    var retrieve = await _retrieve(_SESSION_KEY);
+    var retrieve = await _retrieve(_sessionKey);
     return Session.fromJson(json.decode(retrieve!));
   }
 
   Future<bool> hasSession() {
-    return _exists(_SESSION_KEY);
+    return _exists(_sessionKey);
   }
 
   Future<bool> removeSession() {
-    return _remove(_SESSION_KEY);
+    return _remove(_sessionKey);
   }
 
   Future<bool> storeStoragePermissionDialogIgnored() {
-    return _store(_STORAGE_PERMISSION_DIALOG_IGNORED, true.toString());
+    return _store(_storagePermissionDialogIgnoredKey, true.toString());
   }
 
   Future<bool> hasStoragePermissionDialogIgnored() {
-    return _exists(_STORAGE_PERMISSION_DIALOG_IGNORED);
+    return _exists(_storagePermissionDialogIgnoredKey);
   }
 
   Future<bool> _exists(String key) async {

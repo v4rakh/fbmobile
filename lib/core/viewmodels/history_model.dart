@@ -35,7 +35,7 @@ class HistoryModel extends BaseModel {
 
   void init() {
     _refreshTriggerSubscription = _refreshService.refreshEventController.stream.listen((event) {
-      if (event == RefreshEvent.RefreshHistory) {
+      if (event == RefreshEvent.refreshHistory) {
         _logger.d('History needs a refresh');
         getHistory();
       }
@@ -43,13 +43,13 @@ class HistoryModel extends BaseModel {
   }
 
   Future getHistory() async {
-    setStateView(ViewState.Busy);
+    setStateView(ViewState.busy);
 
     try {
       pastes.clear();
-      History _history = await _fileService.getHistory();
-      if (_history.items.isNotEmpty) {
-        _history.items.forEach((key, value) {
+      History history = await _fileService.getHistory();
+      if (history.items.isNotEmpty) {
+        history.items.forEach((key, value) {
           var millisecondsSinceEpoch = int.parse(value.date) * 1000;
           pastes.add(
             UploadedPaste(
@@ -66,8 +66,8 @@ class HistoryModel extends BaseModel {
         });
       }
 
-      if (_history.multipasteItems.isNotEmpty) {
-        _history.multipasteItems.forEach((key, multiPaste) {
+      if (history.multipasteItems.isNotEmpty) {
+        history.multipasteItems.forEach((key, multiPaste) {
           var millisecondsSinceEpoch = int.parse(multiPaste.date) * 1000;
           pastes.add(UploadedPaste(
               id: key,
@@ -97,19 +97,19 @@ class HistoryModel extends BaseModel {
         } else {
           errorMessage = translate('api.general_rest_error');
         }
-      } else if (e is ServiceException && e.code == ErrorCode.SOCKET_ERROR) {
+      } else if (e is ServiceException && e.code == ErrorCode.socketError) {
         errorMessage = translate('api.socket_error');
-      } else if (e is ServiceException && e.code == ErrorCode.SOCKET_TIMEOUT) {
+      } else if (e is ServiceException && e.code == ErrorCode.socketTimeout) {
         errorMessage = translate('api.socket_timeout');
       } else {
         errorMessage = translate('app.unknown_error');
-        setStateView(ViewState.Idle);
+        setStateView(ViewState.idle);
         _logger.e('An unknown error occurred', e);
-        throw e;
+        rethrow;
       }
     }
 
-    setStateView(ViewState.Idle);
+    setStateView(ViewState.idle);
   }
 
   Future deletePaste(String id) async {
@@ -123,7 +123,7 @@ class HistoryModel extends BaseModel {
       return;
     }
 
-    setStateView(ViewState.Busy);
+    setStateView(ViewState.busy);
 
     try {
       await _fileService.deletePaste(id);
@@ -143,19 +143,19 @@ class HistoryModel extends BaseModel {
         } else {
           errorMessage = translate('api.general_rest_error');
         }
-      } else if (e is ServiceException && e.code == ErrorCode.SOCKET_ERROR) {
+      } else if (e is ServiceException && e.code == ErrorCode.socketError) {
         errorMessage = translate('api.socket_error');
-      } else if (e is ServiceException && e.code == ErrorCode.SOCKET_TIMEOUT) {
+      } else if (e is ServiceException && e.code == ErrorCode.socketTimeout) {
         errorMessage = translate('api.socket_timeout');
       } else {
         errorMessage = translate('app.unknown_error');
-        setStateView(ViewState.Idle);
+        setStateView(ViewState.idle);
         _logger.e('An unknown error occurred', e);
-        throw e;
+        rethrow;
       }
     }
 
-    setStateView(ViewState.Idle);
+    setStateView(ViewState.idle);
   }
 
   void openLink(String link) {

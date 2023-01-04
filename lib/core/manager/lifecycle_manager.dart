@@ -11,8 +11,9 @@ import '../util/logger.dart';
 class LifeCycleManager extends StatefulWidget {
   final Widget? child;
 
-  LifeCycleManager({Key? key, this.child}) : super(key: key);
+  const LifeCycleManager({Key? key, this.child}) : super(key: key);
 
+  @override
   _LifeCycleManagerState createState() => _LifeCycleManagerState();
 }
 
@@ -43,12 +44,12 @@ class _LifeCycleManagerState extends State<LifeCycleManager> with WidgetsBinding
     logger.d('LifeCycle event ${state.toString()}');
     super.didChangeAppLifecycleState(state);
 
-    servicesToManage.forEach((service) {
+    for (var service in servicesToManage) {
       if (state == AppLifecycleState.resumed) {
         service.start();
       } else {
         service.stop();
       }
-    });
+    }
   }
 }

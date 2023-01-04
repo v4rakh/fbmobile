@@ -31,7 +31,7 @@ class UploadModel extends BaseModel {
   final LinkService _linkService = locator<LinkService>();
   final RefreshService _refreshService = locator<RefreshService>();
 
-  TextEditingController _pasteTextController = TextEditingController();
+  final TextEditingController _pasteTextController = TextEditingController();
   bool pasteTextTouched = false;
 
   late StreamSubscription _intentDataStreamSubscription;
@@ -53,8 +53,8 @@ class UploadModel extends BaseModel {
 
     // For sharing images coming from outside the app while the app is in the memory
     _intentDataStreamSubscription = ReceiveSharingIntent.getMediaStream().listen((List<SharedMediaFile> value) {
-      if (value.length > 0) {
-        setStateView(ViewState.Busy);
+      if (value.isNotEmpty) {
+        setStateView(ViewState.busy);
         paths = value.map((sharedFile) {
           return PlatformFile.fromMap({
             'path': sharedFile.path,
@@ -63,7 +63,7 @@ class UploadModel extends BaseModel {
             'bytes': null
           });
         }).toList();
-        setStateView(ViewState.Idle);
+        setStateView(ViewState.idle);
       }
     }, onError: (err) {
       _errorIntentHandle(err);
@@ -71,8 +71,8 @@ class UploadModel extends BaseModel {
 
     // For sharing images coming from outside the app while the app is closed
     ReceiveSharingIntent.getInitialMedia().then((List<SharedMediaFile> value) {
-      if (value.length > 0) {
-        setStateView(ViewState.Busy);
+      if (value.isNotEmpty) {
+        setStateView(ViewState.busy);
         paths = value.map((sharedFile) {
           return PlatformFile.fromMap({
             'path': sharedFile.path,
@@ -81,7 +81,7 @@ class UploadModel extends BaseModel {
             'bytes': null
           });
         }).toList();
-        setStateView(ViewState.Idle);
+        setStateView(ViewState.idle);
       }
     }, onError: (err) {
       _errorIntentHandle(err);
@@ -90,9 +90,9 @@ class UploadModel extends BaseModel {
     // For sharing or opening urls/text coming from outside the app while the app is in the memory
     _intentDataStreamSubscription = ReceiveSharingIntent.getTextStream().listen((String value) {
       if (value.isNotEmpty) {
-        setStateView(ViewState.Busy);
+        setStateView(ViewState.busy);
         pasteTextController.text = value;
-        setStateView(ViewState.Idle);
+        setStateView(ViewState.idle);
       }
     }, onError: (err) {
       _errorIntentHandle(err);
@@ -101,9 +101,9 @@ class UploadModel extends BaseModel {
     // For sharing or opening urls/text coming from outside the app while the app is closed
     ReceiveSharingIntent.getInitialText().then((String? value) {
       if (value != null && value.isNotEmpty) {
-        setStateView(ViewState.Busy);
+        setStateView(ViewState.busy);
         pasteTextController.text = value;
-        setStateView(ViewState.Idle);
+        setStateView(ViewState.idle);
       }
     }, onError: (err) {
       _errorIntentHandle(err);
@@ -111,14 +111,14 @@ class UploadModel extends BaseModel {
   }
 
   void _errorIntentHandle(err) {
-    setStateView(ViewState.Busy);
+    setStateView(ViewState.busy);
     errorMessage = translate('upload.retrieval_intent');
     _logger.e('Error while retrieving shared data: $err');
-    setStateView(ViewState.Idle);
+    setStateView(ViewState.idle);
   }
 
   String? generatePasteLinks(Map<String, bool>? uploads, String url) {
-    if (uploads != null && uploads.length > 0) {
+    if (uploads != null && uploads.isNotEmpty) {
       var links = '';
 
       uploads.forEach((id, isMulti) {
@@ -134,13 +134,13 @@ class UploadModel extends BaseModel {
   }
 
   void toggleCreateMulti() {
-    setStateView(ViewState.Busy);
+    setStateView(ViewState.busy);
     createMulti = !createMulti;
-    setStateView(ViewState.Idle);
+    setStateView(ViewState.idle);
   }
 
   void openFileExplorer() async {
-    setStateView(ViewState.Busy);
+    setStateView(ViewState.busy);
     setStateMessage(translate('upload.file_explorer_open'));
     loadingPath = true;
 
@@ -163,40 +163,40 @@ class UploadModel extends BaseModel {
     fileName = paths != null ? paths!.map((e) => e.name).toString() : '...';
 
     setStateMessage(null);
-    setStateView(ViewState.Idle);
+    setStateView(ViewState.idle);
   }
 
   void clearCachedFiles() async {
-    setStateView(ViewState.Busy);
+    setStateView(ViewState.busy);
     await FilePicker.platform.clearTemporaryFiles();
     paths = null;
     fileName = null;
     errorMessage = null;
-    setStateView(ViewState.Idle);
+    setStateView(ViewState.idle);
   }
 
   Future<Map<String, bool>?> upload() async {
-    setStateView(ViewState.Busy);
+    setStateView(ViewState.busy);
     setStateMessage(translate('upload.uploading_now'));
 
-    Map<String, bool> uploadedPasteIds = new Map();
+    Map<String, bool> uploadedPasteIds = {};
     try {
       List<File>? files;
       Map<String, String>? additionalFiles;
 
       if (pasteTextController.text.isNotEmpty) {
-        additionalFiles = Map.from(
-            {'paste-${(new DateTime.now().millisecondsSinceEpoch / 1000).round()}.txt': pasteTextController.text});
+        additionalFiles =
+            Map.from({'paste-${(DateTime.now().millisecondsSinceEpoch / 1000).round()}.txt': pasteTextController.text});
       }
 
-      if (paths != null && paths!.length > 0) {
-        files = paths!.map((e) => new File(e.path!)).toList();
+      if (paths != null && paths!.isNotEmpty) {
+        files = paths!.map((e) => File(e.path!)).toList();
       }
 
       UploadedResponse response = await _fileService.uploadPaste(files, additionalFiles);
-      response.data.ids.forEach((element) {
+      for (var element in response.data.ids) {
         uploadedPasteIds.putIfAbsent(element, () => false);
-      });
+      }
 
       if (createMulti && response.data.ids.length > 1) {
         UploadedMultiResponse multiResponse = await _fileService.uploadMultiPaste(response.data.ids);
@@ -205,7 +205,7 @@ class UploadModel extends BaseModel {
 
       clearCachedFiles();
       _pasteTextController.clear();
-      _refreshService.addEvent(RefreshEvent.RefreshHistory);
+      _refreshService.addEvent(RefreshEvent.refreshHistory);
       errorMessage = null;
       return uploadedPasteIds;
     } catch (e) {
@@ -226,21 +226,21 @@ class UploadModel extends BaseModel {
         } else {
           errorMessage = translate('api.general_rest_error');
         }
-      } else if (e is ServiceException && e.code == ErrorCode.SOCKET_ERROR) {
+      } else if (e is ServiceException && e.code == ErrorCode.socketError) {
         errorMessage = translate('api.socket_error');
-      } else if (e is ServiceException && e.code == ErrorCode.SOCKET_TIMEOUT) {
+      } else if (e is ServiceException && e.code == ErrorCode.socketTimeout) {
         errorMessage = translate('api.socket_timeout');
       } else {
         errorMessage = translate('app.unknown_error');
         setStateMessage(null);
-        setStateView(ViewState.Idle);
+        setStateView(ViewState.idle);
         _logger.e('An unknown error occurred', e);
-        throw e;
+        rethrow;
       }
     }
 
     setStateMessage(null);
-    setStateView(ViewState.Idle);
+    setStateView(ViewState.idle);
     return null;
   }
 

@@ -8,6 +8,8 @@ import '../shared/app_colors.dart';
 import 'history_view.dart';
 
 class AuthenticatedNavBarView extends StatefulWidget {
+  const AuthenticatedNavBarView({super.key});
+
   @override
   AuthenticatedNavBarState createState() => AuthenticatedNavBarState();
 }
@@ -52,17 +54,17 @@ class AuthenticatedNavBarState extends State<AuthenticatedNavBarView> with Singl
         Container(
           color: myColor,
           alignment: Alignment.center,
-          child: UploadView(),
+          child: const UploadView(),
         ),
         Container(
           color: myColor,
           alignment: Alignment.center,
-          child: HistoryView(),
+          child: const HistoryView(),
         ),
         Container(
           color: myColor,
           alignment: Alignment.center,
-          child: ProfileView(),
+          child: const ProfileView(),
         ),
       ][_currentTabIndex],
     );
