@@ -7,7 +7,7 @@ import '../datamodels/dialog_request.dart';
 import '../datamodels/dialog_response.dart';
 
 class DialogService {
-  GlobalKey<NavigatorState> _dialogNavigationKey = GlobalKey<NavigatorState>();
+  final GlobalKey<NavigatorState> _dialogNavigationKey = GlobalKey<NavigatorState>();
   late Function(DialogRequest) _showDialogListener;
   Completer<DialogResponse>? _dialogCompleter;
 

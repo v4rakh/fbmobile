@@ -12,6 +12,8 @@ import 'base_view.dart';
 class AboutView extends StatelessWidget {
   static const routeName = '/about';
 
+  const AboutView({super.key});
+
   @override
   Widget build(BuildContext context) {
     final logo = Hero(
@@ -30,13 +32,13 @@ class AboutView extends StatelessWidget {
             title: Text(translate('titles.about')),
             enableAbout: false,
           ),
-          body: model.state == ViewState.Busy
-              ? Center(child: CircularProgressIndicator())
+          body: model.state == ViewState.busy
+              ? const Center(child: CircularProgressIndicator())
               : Container(
-                  padding: EdgeInsets.all(0),
+                  padding: const EdgeInsets.all(0),
                   child: ListView(
                     shrinkWrap: true,
-                    padding: EdgeInsets.only(left: 10.0, right: 10.0, bottom: 10, top: 10),
+                    padding: const EdgeInsets.only(left: 10.0, right: 10.0, bottom: 10, top: 10),
                     children: <Widget>[
                       UIHelper.verticalSpaceMedium(),
                       Center(child: logo),
@@ -75,7 +77,7 @@ class AboutView extends StatelessWidget {
                       Center(
                         child: Linkify(
                           text: translate('about.website'),
-                          options: LinkifyOptions(humanize: false),
+                          options: const LinkifyOptions(humanize: false),
                           onOpen: (link) => model.openLink(link.url),
                         ),
                       )

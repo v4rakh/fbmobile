@@ -12,16 +12,16 @@ class StartUpViewModel extends BaseModel {
   final NavigationService _navigationService = locator<NavigationService>();
 
   Future handleStartUpLogic() async {
-    setStateView(ViewState.Busy);
+    setStateView(ViewState.busy);
     setStateMessage(translate('startup.init'));
-    await Future.delayed(Duration(milliseconds: 150));
+    await Future.delayed(const Duration(milliseconds: 150));
 
     setStateMessage(translate('startup.start_services'));
     await _sessionService.start();
-    await Future.delayed(Duration(milliseconds: 150));
+    await Future.delayed(const Duration(milliseconds: 150));
 
     _navigationService.navigateAndReplaceTo(HomeView.routeName);
 
-    setStateView(ViewState.Idle);
+    setStateView(ViewState.idle);
   }
 }

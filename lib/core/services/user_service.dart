@@ -26,7 +26,7 @@ class UserService {
     try {
       await _fileService.getHistory();
     } on ServiceException catch (e) {
-      throw new ServiceException(code: ErrorCode.INVALID_API_KEY, message: e.message);
+      throw ServiceException(code: ErrorCode.invalidApiKey, message: e.message);
     }
   }
 }

@@ -105,11 +105,11 @@ class PermissionService extends StoppableService {
     await checkEnabledAndPermission();
 
     _serviceCheckTimer =
-        Timer.periodic(Duration(milliseconds: Constants.mediaPermissionCheckInterval), (_serviceTimer) async {
+        Timer.periodic(const Duration(milliseconds: Constants.mediaPermissionCheckInterval), (serviceTimer) async {
       if (!super.serviceStopped) {
         await checkEnabledAndPermission();
       } else {
-        _serviceTimer.cancel();
+        serviceTimer.cancel();
       }
     });
     _logger.d('PermissionService started');

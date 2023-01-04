@@ -14,15 +14,15 @@ class AppRouter {
   static Route<dynamic> generateRoute(RouteSettings settings) {
     switch (settings.name) {
       case StartUpView.routeName:
-        return MaterialPageRoute(builder: (_) => StartUpView());
+        return MaterialPageRoute(builder: (_) => const StartUpView());
       case AboutView.routeName:
-        return MaterialPageRoute(builder: (_) => AboutView());
+        return MaterialPageRoute(builder: (_) => const AboutView());
       case HomeView.routeName:
-        return MaterialPageRoute(builder: (_) => TabBarContainerView());
+        return MaterialPageRoute(builder: (_) => const TabBarContainerView());
       case LoginView.routeName:
         return MaterialPageRoute(builder: (_) => LoginView());
       case ProfileView.routeName:
-        return MaterialPageRoute(builder: (_) => ProfileView());
+        return MaterialPageRoute(builder: (_) => const ProfileView());
       default:
         return MaterialPageRoute(
             builder: (_) => Scaffold(

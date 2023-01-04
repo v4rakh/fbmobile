@@ -5,14 +5,14 @@ import '../../locator.dart';
 import '../../ui/views/about_view.dart';
 
 class AboutIconButton extends StatelessWidget {
-  AboutIconButton();
+  AboutIconButton({super.key});
 
   final NavigationService _navigationService = locator<NavigationService>();
 
   @override
   Widget build(BuildContext context) {
     return IconButton(
-        icon: Icon(Icons.help),
+        icon: const Icon(Icons.help),
         onPressed: () {
           _navigationService.navigateTo(AboutView.routeName);
         });

@@ -6,7 +6,7 @@ class CenteredErrorRow extends StatelessWidget {
   final Function? retryCallback;
   final String? message;
 
-  CenteredErrorRow(this.message, {this.retryCallback});
+  const CenteredErrorRow(this.message, {super.key, this.retryCallback});
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +20,7 @@ class CenteredErrorRow extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: <Widget>[
-            Expanded(child: Center(child: Text(message!, style: TextStyle(color: redColor)))),
+            Expanded(child: Center(child: Text(message!, style: const TextStyle(color: redColor)))),
           ],
         ),
         (retryCallback != null
@@ -30,7 +30,7 @@ class CenteredErrorRow extends StatelessWidget {
                 children: <Widget>[
                     Center(
                         child: IconButton(
-                      icon: Icon(Icons.refresh),
+                      icon: const Icon(Icons.refresh),
                       color: primaryAccentColor,
                       onPressed: () {
                         retryCallback!();

@@ -21,7 +21,7 @@ class MyApp extends StatelessWidget {
   static final _defaultLightColorScheme = ColorScheme.fromSwatch(primarySwatch: myColor, brightness: Brightness.light);
   static final _defaultDarkColorScheme = ColorScheme.fromSwatch(primarySwatch: myColor, brightness: Brightness.dark);
 
-  MyApp() {
+  MyApp({super.key}) {
     initializeDateFormatting('en');
   }
 
@@ -52,7 +52,7 @@ class MyApp extends StatelessWidget {
                   darkTheme: ThemeData(useMaterial3: true, colorScheme: darkColorScheme ?? _defaultDarkColorScheme),
                   onGenerateRoute: AppRouter.generateRoute,
                   navigatorKey: locator<NavigationService>().navigationKey,
-                  home: StartUpView(),
+                  home: const StartUpView(),
                   supportedLocales: localizationDelegate.supportedLocales,
                   locale: localizationDelegate.currentLocale,
                 );

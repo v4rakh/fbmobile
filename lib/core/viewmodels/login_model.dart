@@ -20,12 +20,12 @@ import '../util/logger.dart';
 import 'base_model.dart';
 
 class LoginModel extends BaseModel {
-  TextEditingController _uriController = new TextEditingController();
+  TextEditingController _uriController = TextEditingController();
 
-  final TextEditingController _userNameController = new TextEditingController();
-  final TextEditingController _passwordController = new TextEditingController();
+  final TextEditingController _userNameController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
 
-  final TextEditingController _apiKeyController = new TextEditingController();
+  final TextEditingController _apiKeyController = TextEditingController();
 
   TextEditingController get uriController => _uriController;
 
@@ -44,23 +44,23 @@ class LoginModel extends BaseModel {
   String? errorMessage;
 
   void toggleLoginMethod() {
-    setStateView(ViewState.Busy);
+    setStateView(ViewState.busy);
     useCredentialsLogin = !useCredentialsLogin;
-    setStateView(ViewState.Idle);
+    setStateView(ViewState.idle);
   }
 
   void init() async {
     bool hasLastUrl = await _storageService.hasLastUrl();
 
     if (hasLastUrl) {
-      setStateView(ViewState.Busy);
+      setStateView(ViewState.busy);
       var s = await (_storageService.retrieveLastUrl() as FutureOr<String>);
 
       if (s.isNotEmpty) {
-        _uriController = new TextEditingController(text: s);
+        _uriController = TextEditingController(text: s);
       }
 
-      setStateView(ViewState.Idle);
+      setStateView(ViewState.idle);
     }
   }
 
@@ -70,45 +70,45 @@ class LoginModel extends BaseModel {
     var password = passwordController.text;
     var apiKey = apiKeyController.text;
 
-    setStateView(ViewState.Busy);
+    setStateView(ViewState.busy);
     url = trim(url);
     username = trim(username);
 
     if (url.isEmpty) {
       errorMessage = translate('login.errors.empty_url');
-      setStateView(ViewState.Idle);
+      setStateView(ViewState.idle);
       return false;
     }
 
     if (!url.contains("https://") && !url.contains("http://")) {
       errorMessage = translate('login.errors.no_protocol');
-      setStateView(ViewState.Idle);
+      setStateView(ViewState.idle);
       return false;
     }
 
     bool validUri = Uri.parse(url).isAbsolute;
     if (!validUri || !isURL(url)) {
       errorMessage = translate('login.errors.invalid_url');
-      setStateView(ViewState.Idle);
+      setStateView(ViewState.idle);
       return false;
     }
 
     if (useCredentialsLogin) {
       if (username.isEmpty) {
         errorMessage = translate('login.errors.empty_username');
-        setStateView(ViewState.Idle);
+        setStateView(ViewState.idle);
         return false;
       }
 
       if (password.isEmpty) {
         errorMessage = translate('login.errors.empty_password');
-        setStateView(ViewState.Idle);
+        setStateView(ViewState.idle);
         return false;
       }
     } else {
       if (apiKey.isEmpty) {
         errorMessage = translate('login.errors.empty_apikey');
-        setStateView(ViewState.Idle);
+        setStateView(ViewState.idle);
         return false;
       }
     }
@@ -117,14 +117,13 @@ class LoginModel extends BaseModel {
     try {
       if (useCredentialsLogin) {
         CreateApiKeyResponse apiKeyResponse = await _userService.createApiKey(
-            url, username, password, 'apikey', 'fbmobile-${new DateTime.now().millisecondsSinceEpoch}');
+            url, username, password, 'apikey', 'fbmobile-${DateTime.now().millisecondsSinceEpoch}');
 
         var newKey = apiKeyResponse.data['new_key'];
         if (newKey != null) {
           success = await _sessionService.login(url, newKey);
         } else {
-          throw new ServiceException(
-              code: ErrorCode.INVALID_API_KEY, message: translate('login.errors.invalid_api_key'));
+          throw ServiceException(code: ErrorCode.invalidApiKey, message: translate('login.errors.invalid_api_key'));
         }
       } else {
         _sessionService.setApiConfig(url, apiKey);
@@ -146,25 +145,25 @@ class LoginModel extends BaseModel {
         } else {
           errorMessage = translate('api.general_rest_error');
         }
-      } else if (e is ServiceException && e.code == ErrorCode.INVALID_API_KEY) {
+      } else if (e is ServiceException && e.code == ErrorCode.invalidApiKey) {
         errorMessage = translate('login.errors.invalid_api_key');
-      } else if (e is ServiceException && e.code == ErrorCode.SOCKET_ERROR) {
+      } else if (e is ServiceException && e.code == ErrorCode.socketError) {
         errorMessage = translate('api.socket_error');
-      } else if (e is ServiceException && e.code == ErrorCode.SOCKET_TIMEOUT) {
+      } else if (e is ServiceException && e.code == ErrorCode.socketTimeout) {
         errorMessage = translate('api.socket_timeout');
       } else {
         errorMessage = translate('app.unknown_error');
         _sessionService.logout();
-        setStateView(ViewState.Idle);
+        setStateView(ViewState.idle);
         _logger.e('An unknown error occurred', e);
-        throw e;
+        rethrow;
       }
 
       if (errorMessage!.isNotEmpty) {
         _sessionService.logout();
       }
 
-      setStateView(ViewState.Idle);
+      setStateView(ViewState.idle);
       return success;
     }
 

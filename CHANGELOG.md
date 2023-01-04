@@ -1,7 +1,7 @@
 # CHANGELOG
 
 ## 1.5.2+18
-* ...
+* Added proper linting to project
 
 ## 1.5.1+17
 * Fixed white background button in AppBar when light theme enabled

@@ -20,6 +20,8 @@ class LoginView extends StatelessWidget {
   final NavigationService _navigationService = locator<NavigationService>();
   final DialogService _dialogService = locator<DialogService>();
 
+  LoginView({super.key});
+
   @override
   Widget build(BuildContext context) {
     final logo = Hero(
@@ -35,11 +37,11 @@ class LoginView extends StatelessWidget {
       onModelReady: (model) => model.init(),
       builder: (context, model, child) => Scaffold(
         appBar: MyAppBar(title: Text(translate('titles.login'))),
-        body: model.state == ViewState.Busy
-            ? Center(child: CircularProgressIndicator())
+        body: model.state == ViewState.busy
+            ? const Center(child: CircularProgressIndicator())
             : ListView(
                 shrinkWrap: true,
-                padding: EdgeInsets.only(left: 10.0, right: 10.0),
+                padding: const EdgeInsets.only(left: 10.0, right: 10.0),
                 children: <Widget>[
                   UIHelper.verticalSpaceMedium(),
                   Center(child: logo),
@@ -50,7 +52,7 @@ class LoginView extends StatelessWidget {
                           alignment: WrapAlignment.center,
                           children: <Widget>[
                         InkWell(
-                          child: Icon(Icons.help),
+                          child: const Icon(Icons.help),
                           onTap: () {
                             _dialogService.showDialog(
                                 title: translate('login.compatibility_dialog.title'),
@@ -79,7 +81,7 @@ class LoginView extends StatelessWidget {
                           apiKeyController: model.apiKeyController),
                   UIHelper.verticalSpaceMedium(),
                   ElevatedButton.icon(
-                    icon: Icon(Icons.login, color: blueColor),
+                    icon: const Icon(Icons.login, color: blueColor),
                     label: Text(translate('login.button')),
                     onPressed: () async {
                       var loginSuccess = await model.login();

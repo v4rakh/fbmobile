@@ -11,7 +11,7 @@ import '../models/rest/uploaded_response.dart';
 import '../services/api.dart';
 
 class FileRepository {
-  Api _api = locator<Api>();
+  final Api _api = locator<Api>();
 
   Future<History> getHistory() async {
     var response = await _api.post('/file/history');
@@ -39,11 +39,11 @@ class FileRepository {
   }
 
   Future<UploadedMultiResponse> postCreateMultiPaste(List<String> ids) async {
-    Map<String, String> multiPasteIds = Map();
+    Map<String, String> multiPasteIds = {};
 
-    ids.forEach((element) {
+    for (var element in ids) {
       multiPasteIds.putIfAbsent("ids[${ids.indexOf(element) + 1}]", () => element);
-    });
+    }
 
     var response = await _api.post('/file/create_multipaste', fields: multiPasteIds);
     return UploadedMultiResponse.fromJson(json.decode(response.body));
