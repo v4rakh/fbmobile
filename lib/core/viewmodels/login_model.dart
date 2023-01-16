@@ -117,13 +117,19 @@ class LoginModel extends BaseModel {
     try {
       if (useCredentialsLogin) {
         CreateApiKeyResponse apiKeyResponse = await _userService.createApiKey(
-            url, username, password, 'apikey', 'fbmobile-${DateTime.now().millisecondsSinceEpoch}');
+            url,
+            username,
+            password,
+            'apikey',
+            'fbmobile-${DateTime.now().millisecondsSinceEpoch}');
 
         var newKey = apiKeyResponse.data['new_key'];
         if (newKey != null) {
           success = await _sessionService.login(url, newKey);
         } else {
-          throw ServiceException(code: ErrorCode.invalidApiKey, message: translate('login.errors.invalid_api_key'));
+          throw ServiceException(
+              code: ErrorCode.invalidApiKey,
+              message: translate('login.errors.invalid_api_key'));
         }
       } else {
         _sessionService.setApiConfig(url, apiKey);
@@ -135,13 +141,15 @@ class LoginModel extends BaseModel {
       if (e is RestServiceException) {
         if (e.statusCode == HttpStatus.unauthorized) {
           errorMessage = translate('login.errors.wrong_credentials');
-        } else if (e.statusCode != HttpStatus.unauthorized && e.statusCode == HttpStatus.forbidden) {
+        } else if (e.statusCode != HttpStatus.unauthorized &&
+            e.statusCode == HttpStatus.forbidden) {
           errorMessage = translate('login.errors.forbidden');
         } else if (e.statusCode == HttpStatus.notFound) {
           errorMessage = translate('api.incompatible_error_not_found');
         }
         if (e.statusCode == HttpStatus.badRequest) {
-          errorMessage = translate('api.bad_request', args: {'reason': e.responseBody.message});
+          errorMessage = translate('api.bad_request',
+              args: {'reason': e.responseBody.message});
         } else {
           errorMessage = translate('api.general_rest_error');
         }

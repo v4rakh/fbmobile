@@ -1,6 +1,10 @@
 # CHANGELOG
 
-## 1.5.2+18
+## 1.6.0+18
+* Fixed input colors in login view when using dark theme
+* Added removal of individual files selected for upload
+* Added size for individual files selected for upload
+* Replaced intent sharing library with `flutter_sharing_intent`
 * Added proper linting to project
 
 ## 1.5.1+17

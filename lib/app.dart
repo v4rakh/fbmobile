@@ -18,8 +18,10 @@ import 'ui/shared/app_colors.dart';
 import 'ui/views/startup_view.dart';
 
 class MyApp extends StatelessWidget {
-  static final _defaultLightColorScheme = ColorScheme.fromSwatch(primarySwatch: myColor, brightness: Brightness.light);
-  static final _defaultDarkColorScheme = ColorScheme.fromSwatch(primarySwatch: myColor, brightness: Brightness.dark);
+  static final _defaultLightColorScheme = ColorScheme.fromSwatch(
+      primarySwatch: myColor, brightness: Brightness.light);
+  static final _defaultDarkColorScheme = ColorScheme.fromSwatch(
+      primarySwatch: myColor, brightness: Brightness.dark);
 
   MyApp({super.key}) {
     initializeDateFormatting('en');
@@ -33,23 +35,30 @@ class MyApp extends StatelessWidget {
         state: LocalizationProvider.of(context).state,
         child: StreamProvider<RefreshEvent?>(
             initialData: null,
-            create: (context) => locator<RefreshService>().refreshEventController.stream,
+            create: (context) =>
+                locator<RefreshService>().refreshEventController.stream,
             child: StreamProvider<Session?>(
               initialData: Session.initial(),
-              create: (context) => locator<SessionService>().sessionController.stream,
-              child: LifeCycleManager(child: DynamicColorBuilder(builder: (lightColorScheme, darkColorScheme) {
+              create: (context) =>
+                  locator<SessionService>().sessionController.stream,
+              child: LifeCycleManager(child: DynamicColorBuilder(
+                  builder: (lightColorScheme, darkColorScheme) {
                 return MaterialApp(
                   debugShowCheckedModeBanner: false,
                   title: translate('app.title'),
                   builder: (context, child) => Navigator(
                     key: locator<DialogService>().dialogNavigationKey,
-                    onGenerateRoute: (settings) => MaterialPageRoute(builder: (context) => DialogManager(child: child)),
+                    onGenerateRoute: (settings) => MaterialPageRoute(
+                        builder: (context) => DialogManager(child: child)),
                   ),
                   theme: ThemeData(
                       useMaterial3: true,
                       brightness: Brightness.light,
-                      colorScheme: lightColorScheme ?? _defaultLightColorScheme),
-                  darkTheme: ThemeData(useMaterial3: true, colorScheme: darkColorScheme ?? _defaultDarkColorScheme),
+                      colorScheme:
+                          lightColorScheme ?? _defaultLightColorScheme),
+                  darkTheme: ThemeData(
+                      useMaterial3: true,
+                      colorScheme: darkColorScheme ?? _defaultDarkColorScheme),
                   onGenerateRoute: AppRouter.generateRoute,
                   navigatorKey: locator<NavigationService>().navigationKey,
                   home: const StartUpView(),

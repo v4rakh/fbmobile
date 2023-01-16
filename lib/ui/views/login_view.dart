@@ -55,13 +55,18 @@ class LoginView extends StatelessWidget {
                           child: const Icon(Icons.help),
                           onTap: () {
                             _dialogService.showDialog(
-                                title: translate('login.compatibility_dialog.title'),
-                                description: translate('login.compatibility_dialog.body'));
+                                title: translate(
+                                    'login.compatibility_dialog.title'),
+                                description: translate(
+                                    'login.compatibility_dialog.body'));
                           },
                         ),
                         InkWell(
-                          child:
-                              Icon(model.useCredentialsLogin ? Icons.person_outline : Icons.vpn_key, color: blueColor),
+                          child: Icon(
+                              model.useCredentialsLogin
+                                  ? Icons.person_outline
+                                  : Icons.vpn_key,
+                              color: blueColor),
                           onTap: () {
                             model.toggleLoginMethod();
                           },
@@ -86,7 +91,8 @@ class LoginView extends StatelessWidget {
                     onPressed: () async {
                       var loginSuccess = await model.login();
                       if (loginSuccess) {
-                        _navigationService.navigateAndReplaceTo(HomeView.routeName);
+                        _navigationService
+                            .navigateAndReplaceTo(HomeView.routeName);
                       }
                     },
                   )

@@ -31,7 +31,9 @@ class _BaseViewState<T extends BaseModel> extends State<BaseView<T>> {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider<T?>(create: (context) => model, child: Consumer<T>(builder: widget.builder!));
+    return ChangeNotifierProvider<T?>(
+        create: (context) => model,
+        child: Consumer<T>(builder: widget.builder!));
   }
 
   @override

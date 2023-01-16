@@ -38,7 +38,8 @@ class AboutView extends StatelessWidget {
                   padding: const EdgeInsets.all(0),
                   child: ListView(
                     shrinkWrap: true,
-                    padding: const EdgeInsets.only(left: 10.0, right: 10.0, bottom: 10, top: 10),
+                    padding: const EdgeInsets.only(
+                        left: 10.0, right: 10.0, bottom: 10, top: 10),
                     children: <Widget>[
                       UIHelper.verticalSpaceMedium(),
                       Center(child: logo),

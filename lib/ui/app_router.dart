@@ -27,7 +27,8 @@ class AppRouter {
         return MaterialPageRoute(
             builder: (_) => Scaffold(
                   body: Center(
-                    child: Text(translate('dev.no_route', args: {'route': settings.name})),
+                    child: Text(translate('dev.no_route',
+                        args: {'route': settings.name})),
                   ),
                 ));
     }

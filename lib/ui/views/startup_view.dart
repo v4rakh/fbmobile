@@ -13,7 +13,7 @@ class StartUpView extends StatelessWidget {
   Widget build(BuildContext context) {
     return ViewModelBuilder<StartUpViewModel>.reactive(
         viewModelBuilder: () => StartUpViewModel(),
-        onModelReady: (model) => model.handleStartUpLogic(),
+        onViewModelReady: (model) => model.handleStartUpLogic(),
         builder: (context, model, child) => Scaffold(
             body: model.state == ViewState.busy
                 ? Center(
@@ -22,7 +22,9 @@ class StartUpView extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                         const CircularProgressIndicator(),
-                        (model.stateMessage!.isNotEmpty ? Text(model.stateMessage!) : Container())
+                        (model.stateMessage!.isNotEmpty
+                            ? Text(model.stateMessage!)
+                            : Container())
                       ]))
                 : Container()));
   }

@@ -15,7 +15,8 @@ class HistoryMultipasteItem {
   HistoryMultipasteItem(this.items, {required this.date, required this.urlId});
 
   // JSON Init
-  factory HistoryMultipasteItem.fromJson(Map<String, dynamic> json) => _$HistoryMultipasteItemFromJson(json);
+  factory HistoryMultipasteItem.fromJson(Map<String, dynamic> json) =>
+      _$HistoryMultipasteItemFromJson(json);
 
   // JSON Export
   Map<String, dynamic> toJson() => _$HistoryMultipasteItemToJson(this);

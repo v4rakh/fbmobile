@@ -12,9 +12,10 @@ class UserService {
   final FileService _fileService = locator<FileService>();
   final UserRepository _userRepository = locator<UserRepository>();
 
-  Future<CreateApiKeyResponse> createApiKey(
-      String url, String username, String password, String accessLevel, String comment) async {
-    return await _userRepository.postApiKey(url, username, password, accessLevel, comment);
+  Future<CreateApiKeyResponse> createApiKey(String url, String username,
+      String password, String accessLevel, String comment) async {
+    return await _userRepository.postApiKey(
+        url, username, password, accessLevel, comment);
   }
 
   Future<ApiKeysResponse> getApiKeys() async {

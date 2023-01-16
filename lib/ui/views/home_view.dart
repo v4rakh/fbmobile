@@ -16,7 +16,9 @@ class HomeView extends StatelessWidget {
     return BaseView<HomeModel>(
       builder: (context, model, child) => Scaffold(
           appBar: MyAppBar(title: Text(translate('app.title'))),
-          body: model.state == ViewState.busy ? const Center(child: CircularProgressIndicator()) : Container()),
+          body: model.state == ViewState.busy
+              ? const Center(child: CircularProgressIndicator())
+              : Container()),
     );
   }
 }

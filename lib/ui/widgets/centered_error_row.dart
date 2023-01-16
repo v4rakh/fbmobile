@@ -20,7 +20,10 @@ class CenteredErrorRow extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: <Widget>[
-            Expanded(child: Center(child: Text(message!, style: const TextStyle(color: redColor)))),
+            Expanded(
+                child: Center(
+                    child: Text(message!,
+                        style: const TextStyle(color: redColor)))),
           ],
         ),
         (retryCallback != null
