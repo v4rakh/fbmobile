@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 1.6.1+19 - UNRELEASED
+* ...
+
 ## 1.6.0+18
 * Fixed input colors in login view when using dark theme
 * Added removal of individual files selected for upload
