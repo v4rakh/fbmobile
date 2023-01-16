@@ -13,7 +13,7 @@ class StartUpView extends StatelessWidget {
   Widget build(BuildContext context) {
     return ViewModelBuilder<StartUpViewModel>.reactive(
         viewModelBuilder: () => StartUpViewModel(),
-        onModelReady: (model) => model.handleStartUpLogic(),
+        onViewModelReady: (model) => model.handleStartUpLogic(),
         builder: (context, model, child) => Scaffold(
             body: model.state == ViewState.busy
                 ? Center(
