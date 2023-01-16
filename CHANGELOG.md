@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## 1.5.2+18
+## 1.6.0+18
 * Fixed input colors in login view when using dark theme
 * Added removal of individual files selected for upload
 * Added size for individual files selected for upload
