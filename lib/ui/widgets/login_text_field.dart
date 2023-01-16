@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../shared/app_colors.dart';
-
 class LoginTextField extends StatelessWidget {
   final TextEditingController controller;
   final String placeHolder;
@@ -19,7 +17,6 @@ class LoginTextField extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 10.0),
       height: 50.0,
       alignment: Alignment.centerLeft,
-      decoration: BoxDecoration(color: whiteColor, borderRadius: BorderRadius.circular(10.0)),
       child: TextFormField(
           keyboardType: keyboardType,
           obscureText: obscureText,

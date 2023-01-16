@@ -4,10 +4,11 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_sharing_intent/flutter_sharing_intent.dart';
+import 'package:flutter_sharing_intent/model/sharing_file.dart';
 import 'package:flutter_translate/flutter_translate.dart';
 import 'package:logger/logger.dart';
 import 'package:path/path.dart';
-import 'package:receive_sharing_intent/receive_sharing_intent.dart';
 
 import '../../locator.dart';
 import '../enums/error_code.dart';
@@ -45,6 +46,41 @@ class UploadModel extends BaseModel {
 
   TextEditingController get pasteTextController => _pasteTextController;
 
+  void _parseIntentFiles(List<SharedFile> files) {
+    if (files.isNotEmpty) {
+      setStateView(ViewState.busy);
+
+      paths = files.map((sharedFile) {
+        _logger.d("Shared file name: ${basename(sharedFile.value ?? '')}");
+        _logger.d("Shared file path: ${sharedFile.value}");
+        _logger.d(
+            "Shared file size: ${File(sharedFile.value ?? '').lengthSync()}");
+        _logger.d("Shared file type: ${sharedFile.type}");
+        return PlatformFile.fromMap({
+          'path': sharedFile.value,
+          'name': basename(sharedFile.value!),
+          'size': File(sharedFile.value!).lengthSync(),
+          'bytes': null
+        });
+      }).toList();
+
+      setStateView(ViewState.idle);
+    }
+  }
+
+  void deleteIntentFile(String path) {
+    setStateView(ViewState.busy);
+    _logger.d("Removing path '$path' from $paths");
+
+    paths?.removeWhere((element) => element.path == path);
+
+    int length = paths!.length;
+    if (length == 0) {
+      paths = null;
+    }
+    setStateView(ViewState.idle);
+  }
+
   void init() {
     _pasteTextController.addListener(() {
       pasteTextTouched = pasteTextController.text.isNotEmpty;
@@ -52,61 +88,21 @@ class UploadModel extends BaseModel {
     });
 
     // For sharing images coming from outside the app while the app is in the memory
-    _intentDataStreamSubscription = ReceiveSharingIntent.getMediaStream().listen((List<SharedMediaFile> value) {
-      if (value.isNotEmpty) {
-        setStateView(ViewState.busy);
-        paths = value.map((sharedFile) {
-          return PlatformFile.fromMap({
-            'path': sharedFile.path,
-            'name': basename(sharedFile.path),
-            'size': File(sharedFile.path).lengthSync(),
-            'bytes': null
-          });
-        }).toList();
-        setStateView(ViewState.idle);
-      }
+    _intentDataStreamSubscription = FlutterSharingIntent.instance
+        .getMediaStream()
+        .listen((List<SharedFile> value) {
+      _logger.d("Retrieved ${value.length} files from intent");
+      _parseIntentFiles(value);
     }, onError: (err) {
       _errorIntentHandle(err);
     });
 
     // For sharing images coming from outside the app while the app is closed
-    ReceiveSharingIntent.getInitialMedia().then((List<SharedMediaFile> value) {
-      if (value.isNotEmpty) {
-        setStateView(ViewState.busy);
-        paths = value.map((sharedFile) {
-          return PlatformFile.fromMap({
-            'path': sharedFile.path,
-            'name': basename(sharedFile.path),
-            'size': File(sharedFile.path).lengthSync(),
-            'bytes': null
-          });
-        }).toList();
-        setStateView(ViewState.idle);
-      }
-    }, onError: (err) {
-      _errorIntentHandle(err);
-    });
-
-    // For sharing or opening urls/text coming from outside the app while the app is in the memory
-    _intentDataStreamSubscription = ReceiveSharingIntent.getTextStream().listen((String value) {
-      if (value.isNotEmpty) {
-        setStateView(ViewState.busy);
-        pasteTextController.text = value;
-        setStateView(ViewState.idle);
-      }
-    }, onError: (err) {
-      _errorIntentHandle(err);
-    });
-
-    // For sharing or opening urls/text coming from outside the app while the app is closed
-    ReceiveSharingIntent.getInitialText().then((String? value) {
-      if (value != null && value.isNotEmpty) {
-        setStateView(ViewState.busy);
-        pasteTextController.text = value;
-        setStateView(ViewState.idle);
-      }
-    }, onError: (err) {
-      _errorIntentHandle(err);
+    FlutterSharingIntent.instance
+        .getInitialSharing()
+        .then((List<SharedFile> value) {
+      _logger.d("Retrieved ${value.length} files from inactive intent");
+      _parseIntentFiles(value);
     });
   }
 
@@ -150,7 +146,9 @@ class UploadModel extends BaseModel {
         allowMultiple: true,
         withData: false,
         withReadStream: true,
-        allowedExtensions: (_extension?.isNotEmpty ?? false) ? _extension?.replaceAll(' ', '').split(',') : null,
+        allowedExtensions: (_extension?.isNotEmpty ?? false)
+            ? _extension?.replaceAll(' ', '').split(',')
+            : null,
       ))
           ?.files;
     } on PlatformException catch (e) {
@@ -185,21 +183,25 @@ class UploadModel extends BaseModel {
       Map<String, String>? additionalFiles;
 
       if (pasteTextController.text.isNotEmpty) {
-        additionalFiles =
-            Map.from({'paste-${(DateTime.now().millisecondsSinceEpoch / 1000).round()}.txt': pasteTextController.text});
+        additionalFiles = Map.from({
+          'paste-${(DateTime.now().millisecondsSinceEpoch / 1000).round()}.txt':
+              pasteTextController.text
+        });
       }
 
       if (paths != null && paths!.isNotEmpty) {
         files = paths!.map((e) => File(e.path!)).toList();
       }
 
-      UploadedResponse response = await _fileService.uploadPaste(files, additionalFiles);
+      UploadedResponse response =
+          await _fileService.uploadPaste(files, additionalFiles);
       for (var element in response.data.ids) {
         uploadedPasteIds.putIfAbsent(element, () => false);
       }
 
       if (createMulti && response.data.ids.length > 1) {
-        UploadedMultiResponse multiResponse = await _fileService.uploadMultiPaste(response.data.ids);
+        UploadedMultiResponse multiResponse =
+            await _fileService.uploadMultiPaste(response.data.ids);
         uploadedPasteIds.putIfAbsent(multiResponse.data.urlId, () => true);
       }
 
@@ -219,9 +221,11 @@ class UploadModel extends BaseModel {
             e.responseBody is RestError &&
             e.responseBody.message != null) {
           if (e.statusCode == HttpStatus.badRequest) {
-            errorMessage = translate('api.bad_request', args: {'reason': e.responseBody.message});
+            errorMessage = translate('api.bad_request',
+                args: {'reason': e.responseBody.message});
           } else {
-            errorMessage = translate('api.general_rest_error_payload', args: {'message': e.responseBody.message});
+            errorMessage = translate('api.general_rest_error_payload',
+                args: {'message': e.responseBody.message});
           }
         } else {
           errorMessage = translate('api.general_rest_error');
@@ -252,6 +256,8 @@ class UploadModel extends BaseModel {
   void dispose() {
     _pasteTextController.dispose();
     _intentDataStreamSubscription.cancel();
+    FlutterSharingIntent.instance.reset();
+    paths = null;
     super.dispose();
   }
 }

@@ -80,6 +80,7 @@ class BaseModel extends ChangeNotifier {
 
   @override
   void dispose() {
+    _logger.d("Calling dispose");
     super.dispose();
     _isDisposed = true;
   }
