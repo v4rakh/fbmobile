@@ -12,7 +12,10 @@ class BaseModel extends ChangeNotifier {
 
   bool _isDisposed = false;
 
-  final Map<String, Object?> _stateMap = {stateViewKey: ViewState.idle, stateMessageKey: null};
+  final Map<String, Object?> _stateMap = {
+    stateViewKey: ViewState.idle,
+    stateMessageKey: null
+  };
 
   ViewState? get state => _stateMap[stateViewKey] as ViewState?;
 
@@ -42,11 +45,14 @@ class BaseModel extends ChangeNotifier {
     return null;
   }
 
-  void setStateBoolValue(String key, bool stateValue) => _setStateValue(key, stateValue);
+  void setStateBoolValue(String key, bool stateValue) =>
+      _setStateValue(key, stateValue);
 
-  void setStateIntValue(String key, int? stateValue) => _setStateValue(key, stateValue);
+  void setStateIntValue(String key, int? stateValue) =>
+      _setStateValue(key, stateValue);
 
-  void setStateStringValue(String key, String? stateValue) => _setStateValue(key, stateValue);
+  void setStateStringValue(String key, String? stateValue) =>
+      _setStateValue(key, stateValue);
 
   void _setStateValue(String key, Object? stateValue) {
     if (_stateMap.containsKey(key)) {
@@ -57,7 +63,8 @@ class BaseModel extends ChangeNotifier {
 
     if (!_isDisposed) {
       notifyListeners();
-      _logger.d("Notified state value update '($key, ${stateValue.toString()})'");
+      _logger
+          .d("Notified state value update '($key, ${stateValue.toString()})'");
     }
   }
 

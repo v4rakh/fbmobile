@@ -27,8 +27,9 @@ class HistoryView extends StatelessWidget {
         model.init();
         return model.getHistory();
       },
-      builder: (context, model, child) =>
-          Scaffold(appBar: MyAppBar(title: Text(translate('titles.history'))), body: _render(model, context)),
+      builder: (context, model, child) => Scaffold(
+          appBar: MyAppBar(title: Text(translate('titles.history'))),
+          body: _render(model, context)),
     );
   }
 
@@ -41,7 +42,8 @@ class HistoryView extends StatelessWidget {
             ? Container(
                 padding: const EdgeInsets.all(0),
                 child: RefreshIndicator(
-                    onRefresh: () async => await model.getHistory(), child: _renderItems(model, url, context)))
+                    onRefresh: () async => await model.getHistory(),
+                    child: _renderItems(model, url, context)))
             : Container(
                 padding: const EdgeInsets.all(25),
                 child: CenteredErrorRow(
@@ -61,7 +63,8 @@ class HistoryView extends StatelessWidget {
         var openInBrowserButton = _renderOpenInBrowser(model, fullPasteUrl);
 
         var dateWidget = ListTile(
-          title: Text(FormatterUtil.formatEpoch(paste.date!.millisecondsSinceEpoch)),
+          title: Text(
+              FormatterUtil.formatEpoch(paste.date!.millisecondsSinceEpoch)),
           subtitle: Text(translate('history.date')),
         );
 
@@ -73,7 +76,8 @@ class HistoryView extends StatelessWidget {
         var copyWidget = ListTile(
             title: Text(translate('history.copy_link.description')),
             trailing: IconButton(
-                icon: const Icon(Icons.copy, color: blueColor, textDirection: TextDirection.ltr),
+                icon: const Icon(Icons.copy,
+                    color: blueColor, textDirection: TextDirection.ltr),
                 onPressed: () {
                   FlutterClipboard.copy(fullPasteUrl).then((value) {
                     final snackBar = SnackBar(
@@ -164,12 +168,14 @@ class HistoryView extends StatelessWidget {
             trailing: Wrap(children: [
               openInBrowserButton,
               IconButton(
-                  icon: const Icon(Icons.share, color: blueColor, textDirection: TextDirection.ltr),
+                  icon: const Icon(Icons.share,
+                      color: blueColor, textDirection: TextDirection.ltr),
                   onPressed: () async {
                     await Share.share(fullPasteUrl);
                   })
             ]),
-            subtitle: Text(!paste.isMulti! ? paste.filename! : '', style: const TextStyle(fontStyle: FontStyle.italic)),
+            subtitle: Text(!paste.isMulti! ? paste.filename! : '',
+                style: const TextStyle(fontStyle: FontStyle.italic)),
           ),
         ));
       }
@@ -190,7 +196,8 @@ class HistoryView extends StatelessWidget {
 
   Widget _renderOpenInBrowser(HistoryModel model, String url) {
     return IconButton(
-        icon: const Icon(Icons.open_in_new, color: blueColor, textDirection: TextDirection.ltr),
+        icon: const Icon(Icons.open_in_new,
+            color: blueColor, textDirection: TextDirection.ltr),
         onPressed: () {
           return model.openLink(url);
         });

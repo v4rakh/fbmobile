@@ -34,7 +34,8 @@ class HistoryModel extends BaseModel {
   String? errorMessage;
 
   void init() {
-    _refreshTriggerSubscription = _refreshService.refreshEventController.stream.listen((event) {
+    _refreshTriggerSubscription =
+        _refreshService.refreshEventController.stream.listen((event) {
       if (event == RefreshEvent.refreshHistory) {
         _logger.d('History needs a refresh');
         getHistory();
@@ -54,7 +55,8 @@ class HistoryModel extends BaseModel {
           pastes.add(
             UploadedPaste(
                 id: key,
-                date: DateTime.fromMillisecondsSinceEpoch(millisecondsSinceEpoch),
+                date:
+                    DateTime.fromMillisecondsSinceEpoch(millisecondsSinceEpoch),
                 filename: value.filename,
                 filesize: int.parse(value.filesize),
                 hash: value.hash,
@@ -90,9 +92,11 @@ class HistoryModel extends BaseModel {
             e.responseBody is RestError &&
             e.responseBody.message != null) {
           if (e.statusCode == HttpStatus.badRequest) {
-            errorMessage = translate('api.bad_request', args: {'reason': e.responseBody.message});
+            errorMessage = translate('api.bad_request',
+                args: {'reason': e.responseBody.message});
           } else {
-            errorMessage = translate('api.general_rest_error_payload', args: {'message': e.responseBody.message});
+            errorMessage = translate('api.general_rest_error_payload',
+                args: {'message': e.responseBody.message});
           }
         } else {
           errorMessage = translate('api.general_rest_error');
@@ -115,7 +119,8 @@ class HistoryModel extends BaseModel {
   Future deletePaste(String id) async {
     DialogResponse res = await _dialogService.showConfirmationDialog(
         title: translate('history.delete_dialog.title'),
-        description: translate('history.delete_dialog.description', args: {'id': id}),
+        description:
+            translate('history.delete_dialog.description', args: {'id': id}),
         buttonTitleAccept: translate('history.delete_dialog.accept'),
         buttonTitleDeny: translate('history.delete_dialog.deny'));
 
@@ -139,7 +144,8 @@ class HistoryModel extends BaseModel {
             e.statusCode != HttpStatus.forbidden &&
             e.responseBody is RestError &&
             e.responseBody.message != null) {
-          errorMessage = translate('api.general_rest_error_payload', args: {'message': e.responseBody.message});
+          errorMessage = translate('api.general_rest_error_payload',
+              args: {'message': e.responseBody.message});
         } else {
           errorMessage = translate('api.general_rest_error');
         }

@@ -8,8 +8,8 @@ import '../services/api.dart';
 class UserRepository {
   final Api _api = locator<Api>();
 
-  Future<CreateApiKeyResponse> postApiKey(
-      String url, String username, String password, String accessLevel, String comment) async {
+  Future<CreateApiKeyResponse> postApiKey(String url, String username,
+      String password, String accessLevel, String comment) async {
     _api.setUrl(url);
 
     var fields = Map.fromEntries([

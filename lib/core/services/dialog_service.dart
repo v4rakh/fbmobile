@@ -7,7 +7,8 @@ import '../datamodels/dialog_request.dart';
 import '../datamodels/dialog_response.dart';
 
 class DialogService {
-  final GlobalKey<NavigatorState> _dialogNavigationKey = GlobalKey<NavigatorState>();
+  final GlobalKey<NavigatorState> _dialogNavigationKey =
+      GlobalKey<NavigatorState>();
   late Function(DialogRequest) _showDialogListener;
   Completer<DialogResponse>? _dialogCompleter;
 
@@ -27,20 +28,28 @@ class DialogService {
         title: title,
         description: description,
         buttonTitleAccept:
-            buttonTitleAccept == null || buttonTitleAccept.isEmpty ? translate('dialog.confirm') : buttonTitleAccept));
+            buttonTitleAccept == null || buttonTitleAccept.isEmpty
+                ? translate('dialog.confirm')
+                : buttonTitleAccept));
     return _dialogCompleter!.future;
   }
 
   Future<DialogResponse> showConfirmationDialog(
-      {String? title, String? description, String? buttonTitleAccept, String? buttonTitleDeny}) {
+      {String? title,
+      String? description,
+      String? buttonTitleAccept,
+      String? buttonTitleDeny}) {
     _dialogCompleter = Completer<DialogResponse>();
     _showDialogListener(DialogRequest(
         title: title,
         description: description,
         buttonTitleAccept:
-            buttonTitleAccept == null || buttonTitleAccept.isEmpty ? translate('dialog.confirm') : buttonTitleAccept,
-        buttonTitleDeny:
-            buttonTitleDeny == null || buttonTitleDeny.isEmpty ? translate('dialog.cancel') : buttonTitleDeny));
+            buttonTitleAccept == null || buttonTitleAccept.isEmpty
+                ? translate('dialog.confirm')
+                : buttonTitleAccept,
+        buttonTitleDeny: buttonTitleDeny == null || buttonTitleDeny.isEmpty
+            ? translate('dialog.cancel')
+            : buttonTitleDeny));
     return _dialogCompleter!.future;
   }
 

@@ -11,7 +11,8 @@ void main() async {
   setupLogger(Level.info);
   setupLocator();
 
-  var delegate = await LocalizationDelegate.create(fallbackLocale: 'en', supportedLocales: ['en', 'en_US']);
+  var delegate = await LocalizationDelegate.create(
+      fallbackLocale: 'en', supportedLocales: ['en', 'en_US']);
 
   WidgetsFlutterBinding.ensureInitialized();
   runApp(LocalizedApp(delegate, MyApp()));

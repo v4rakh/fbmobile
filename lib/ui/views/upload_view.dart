@@ -196,9 +196,9 @@ class UploadView extends StatelessWidget {
                                           : model.fileName ?? '...');
                                       final size = model.paths!.isNotEmpty
                                           ? model.paths!
-                                          .map((e) => e.size)
-                                          .toList()[index]
-                                          .toString()
+                                              .map((e) => e.size)
+                                              .toList()[index]
+                                              .toString()
                                           : '';
                                       final path = model.paths!.isNotEmpty
                                           ? model.paths!

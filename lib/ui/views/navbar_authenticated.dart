@@ -14,7 +14,8 @@ class AuthenticatedNavBarView extends StatefulWidget {
   AuthenticatedNavBarState createState() => AuthenticatedNavBarState();
 }
 
-class AuthenticatedNavBarState extends State<AuthenticatedNavBarView> with SingleTickerProviderStateMixin {
+class AuthenticatedNavBarState extends State<AuthenticatedNavBarView>
+    with SingleTickerProviderStateMixin {
   final Logger _logger = getLogger();
   int _currentTabIndex = 0;
 

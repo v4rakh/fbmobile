@@ -26,7 +26,8 @@ class UploadedPaste {
       this.items});
 
   // JSON Init
-  factory UploadedPaste.fromJson(Map<String, dynamic> json) => _$UploadedPasteFromJson(json);
+  factory UploadedPaste.fromJson(Map<String, dynamic> json) =>
+      _$UploadedPasteFromJson(json);
 
   // JSON Export
   Map<String, dynamic> toJson() => _$UploadedPasteToJson(this);

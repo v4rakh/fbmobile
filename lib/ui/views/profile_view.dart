@@ -20,8 +20,9 @@ class ProfileView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BaseView<ProfileModel>(
-        builder: (context, model, child) =>
-            Scaffold(appBar: MyAppBar(title: Text(translate('titles.profile'))), body: _render(model, context)));
+        builder: (context, model, child) => Scaffold(
+            appBar: MyAppBar(title: Text(translate('titles.profile'))),
+            body: _render(model, context)));
   }
 
   Widget _render(ProfileModel model, BuildContext context) {

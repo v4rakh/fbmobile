@@ -31,7 +31,8 @@ class _DialogManagerState extends State<DialogManager> {
   void _showDialog(DialogRequest request) {
     List<Widget> actions = <Widget>[];
 
-    if (request.buttonTitleDeny != null && request.buttonTitleDeny!.isNotEmpty) {
+    if (request.buttonTitleDeny != null &&
+        request.buttonTitleDeny!.isNotEmpty) {
       Widget denyBtn = TextButton(
         child: Text(request.buttonTitleDeny!),
         onPressed: () {
