@@ -1,7 +1,7 @@
 # CHANGELOG
 
 ## 1.6.1+19 - UNRELEASED
-* ...
+* Updated internal dependencies
 
 ## 1.6.0+18
 * Fixed input colors in login view when using dark theme
