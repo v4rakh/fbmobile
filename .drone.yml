@@ -1,7 +1,7 @@
 ---
 kind: pipeline
 type: docker
-name: default
+name: build
 
 steps:
     -   name: build
@@ -13,8 +13,4 @@ steps:
             - flutter packages pub run build_runner build --delete-conflicting-outputs
             - flutter analyze --no-pub --no-current-package lib/
             - flutter build apk --debug
----
-kind: signature
-hmac: 7ba2190c5571b585b6cf4d9a60a6af28446b31538628bcd193411dca0343a7b8
 
-...
