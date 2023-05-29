@@ -20,5 +20,5 @@ steps:
             - flutter analyze --no-pub --no-current-package lib/
             - flutter build apk --debug
 
-node:
-    size: small
+#node:
+#    size: small
