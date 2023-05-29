@@ -2,6 +2,9 @@
 kind: pipeline
 type: docker
 name: build
+platform: amd64
+node:
+    size: big
 
 trigger:
     event:
