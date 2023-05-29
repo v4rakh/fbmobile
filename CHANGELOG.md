@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## 1.6.1+19 - UNRELEASED
+## 1.6.1+19
 * Updated internal dependencies
 
 ## 1.6.0+18
