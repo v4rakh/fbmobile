@@ -19,6 +19,3 @@ steps:
             - flutter packages pub run build_runner build --delete-conflicting-outputs
             - flutter analyze --no-pub --no-current-package lib/
             - flutter build apk --debug
-
-node:
-    size: big
