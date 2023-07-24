@@ -11,6 +11,11 @@ platform :android do
       sh("#{ENV['PWD']}/fastlane/buildAndroidProduction.sh")
     end
 
+    desc "Build Production fdroid"
+    lane :build_production_froid do
+      sh("#{ENV['PWD']}/fastlane/buildAndroidProductionFdroid.sh")
+    end
+
   desc "Build"
   lane :build do
     sh("#{ENV['PWD']}/fastlane/buildAndroid.sh")

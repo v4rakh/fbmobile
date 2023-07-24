@@ -2,7 +2,8 @@
 
 A mobile flutter app for [FileBin](https://git.server-speed.net/users/flo/filebin/).
 
-Available on the [Play Store](https://play.google.com/store/apps/details?id=de.varakh.fbmobile).
+Available on the [Play Store](https://play.google.com/store/apps/details?id=de.varakh.fbmobile) and 
+[IzzyOnDroid](https://apt.izzysoft.de/fdroid/index/apk/de.varakh.fbmobile/).
 
 The main git repository is hosted at **[https://git.myservermanager.com/varakh/fbmobile](https://git.myservermanager.com/varakh/fbmobile)**.
 Other repositories are mirrors and pull requests, issues, and planning are managed there.
@@ -94,7 +95,7 @@ profiles. They're stored in a separate git repository and are encrypted.
 
 You need access to the git repository in which those private files reside. 
 
-#### Usage
+#### Usage / doing the actual release
 
 Go into the platform directory you want to build for, e.g. `ios/` or `android/` and then look into the
 `Fastlane` file which lanes are present. Run a lane via `fastlane <platform> <lane>`, e.g. use the
@@ -123,6 +124,9 @@ bundle exec fastlane android beta
 
 # deploy (push to app store)
 bundle exec fastlane android deploy
+
+# deploy (build signed fdroid large bundle [no target and abi split])
+bundle exec fastlane android build_production_froid
 ```
 
 ##### iOS
