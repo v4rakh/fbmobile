@@ -8,8 +8,8 @@
         "automerge": false
     },
     "ignorePaths": [
-        "*/android/**",
-        "*/ios/**"
+        "android/**",
+        "ios/**"
     ],
     "ignoreDeps": [
         "intl"
