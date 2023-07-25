@@ -24,7 +24,7 @@ dependencies:
         sdk: flutter
     flutter_translate: 4.0.4
     provider: 6.0.5
-    stacked: 3.3.0
+    stacked: 3.4.1
     get_it: 7.6.0
     logger: 1.4.0
     shared_preferences: 2.1.1
