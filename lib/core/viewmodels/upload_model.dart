@@ -152,9 +152,9 @@ class UploadModel extends BaseModel {
       ))
           ?.files;
     } on PlatformException catch (e) {
-      _logger.e('Unsupported operation', e);
+      _logger.e('Unsupported operation', error: e);
     } catch (ex) {
-      _logger.e('An unknown error occurred', ex);
+      _logger.e('An unknown error occurred', error: ex);
     }
 
     loadingPath = false;
@@ -238,7 +238,7 @@ class UploadModel extends BaseModel {
         errorMessage = translate('app.unknown_error');
         setStateMessage(null);
         setStateView(ViewState.idle);
-        _logger.e('An unknown error occurred', e);
+        _logger.e('An unknown error occurred', error: e);
         rethrow;
       }
     }
