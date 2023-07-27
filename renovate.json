@@ -10,8 +10,5 @@
     "ignorePaths": [
         "android/**",
         "ios/**"
-    ],
-    "ignoreDeps": [
-        "intl"
     ]
 }
