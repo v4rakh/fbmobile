@@ -1,12 +1,8 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
     "extends": [
-        "config:recommended"
+        "config:recommended", ":rebaseStalePrs", ":ignoreUnstable", "group:monorepos", "group:recommended"
     ],
-    "automerge": false,
-    "major": {
-        "automerge": false
-    },
     "ignorePaths": [
         "android/**",
         "ios/**"
