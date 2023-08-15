@@ -3,6 +3,7 @@
     "extends": [
         "config:recommended", ":rebaseStalePrs", ":ignoreUnstable", "group:monorepos", "group:recommended"
     ],
+    "prConcurrentLimit": 0,
     "ignorePaths": [
         "android/**",
         "ios/**"
