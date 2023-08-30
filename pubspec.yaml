@@ -19,7 +19,7 @@ environment:
 dependencies:
     flutter:
         sdk: flutter
-    cupertino_icons: 1.0.5
+    cupertino_icons: 1.0.6
     flutter_localizations:
         sdk: flutter
     flutter_translate: 4.0.4
@@ -27,11 +27,11 @@ dependencies:
     stacked: 3.4.1
     get_it: 7.6.0
     logger: 2.0.1
-    shared_preferences: 2.2.0
+    shared_preferences: 2.2.1
     http: 1.1.0
     validators: 3.0.0
     flutter_linkify: 6.0.0
-    url_launcher: 6.1.12
+    url_launcher: 6.1.13
     expandable: 5.0.1
     share_plus: ^7.1.0
     file_picker: 5.3.4
