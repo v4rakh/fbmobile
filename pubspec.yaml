@@ -26,7 +26,7 @@ dependencies:
     provider: 6.0.5
     stacked: 3.4.1
     get_it: 7.6.2
-    logger: 2.0.1
+    logger: 2.0.2
     shared_preferences: 2.2.1
     http: 1.1.0
     validators: 3.0.0
