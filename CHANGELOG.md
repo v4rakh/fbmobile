@@ -1,7 +1,8 @@
 # CHANGELOG
 
 ## 1.6.2+20 - UNRELEASED
-* ...
+* Updated internal dependencies
+* Move progress indicator of _Show Configuration_ into button
 
 ## 1.6.1+19
 * Updated internal dependencies
