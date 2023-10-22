@@ -39,7 +39,7 @@ dependencies:
     permission_handler: 11.0.1
     package_info_plus: 4.1.0
     json_annotation: 4.8.1
-    dynamic_color: 1.6.7
+    dynamic_color: 1.6.8
     intl: 0.18.1
     path: 1.8.3
     flutter_sharing_intent: 1.1.0
