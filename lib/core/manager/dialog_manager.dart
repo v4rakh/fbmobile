@@ -8,7 +8,7 @@ import '../services/dialog_service.dart';
 class DialogManager extends StatefulWidget {
   final Widget? child;
 
-  const DialogManager({Key? key, this.child}) : super(key: key);
+  const DialogManager({super.key, this.child});
 
   @override
   _DialogManagerState createState() => _DialogManagerState();

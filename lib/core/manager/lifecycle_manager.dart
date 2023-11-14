@@ -11,7 +11,7 @@ import '../util/logger.dart';
 class LifeCycleManager extends StatefulWidget {
   final Widget? child;
 
-  const LifeCycleManager({Key? key, this.child}) : super(key: key);
+  const LifeCycleManager({super.key, this.child});
 
   @override
   _LifeCycleManagerState createState() => _LifeCycleManagerState();

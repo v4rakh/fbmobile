@@ -5,8 +5,8 @@ class RestServiceException extends ServiceException {
   final int statusCode;
   final dynamic responseBody;
 
-  RestServiceException(this.statusCode, {this.responseBody, String? message})
-      : super(code: ErrorCode.restError, message: message);
+  RestServiceException(this.statusCode, {this.responseBody, super.message = null})
+      : super(code: ErrorCode.restError);
 
   @override
   String toString() {
