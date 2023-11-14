@@ -7,12 +7,11 @@ class MyAppBar extends AppBar {
   static final List<Widget> aboutDisabledWidgets = [];
 
   MyAppBar(
-      {Key? key,
+      {super.key,
       required Widget title,
       List<Widget>? actionWidgets,
       bool enableAbout = true})
       : super(
-            key: key,
             title: Row(children: <Widget>[title]),
             actions: _renderIconButtons(actionWidgets, enableAbout));
 
