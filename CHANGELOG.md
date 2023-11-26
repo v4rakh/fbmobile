@@ -2,7 +2,10 @@
 
 ## 1.6.2+20 - UNRELEASED
 * Updated internal dependencies
-* Move progress indicator of _Show Configuration_ into button
+* Moved progress indicator of _Show Configuration_ into the underlying button
+* Bumped Android minSdk to `30` (Android 11)
+* Fixed permission service not handling Android SDK 33 correctly
+* Fixed permission service not being started during application start
 
 ## 1.6.1+19
 * Updated internal dependencies

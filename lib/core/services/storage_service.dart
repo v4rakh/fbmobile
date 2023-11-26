@@ -7,8 +7,6 @@ import '../models/session.dart';
 class StorageService {
   static const _sessionKey = 'session';
   static const _lastUrlKey = 'last_url';
-  static const _storagePermissionDialogIgnoredKey =
-      'storage_permission_ignored';
 
   Future<bool> storeLastUrl(String url) {
     return _store(_lastUrlKey, url);
@@ -37,14 +35,6 @@ class StorageService {
 
   Future<bool> removeSession() {
     return _remove(_sessionKey);
-  }
-
-  Future<bool> storeStoragePermissionDialogIgnored() {
-    return _store(_storagePermissionDialogIgnoredKey, true.toString());
-  }
-
-  Future<bool> hasStoragePermissionDialogIgnored() {
-    return _exists(_storagePermissionDialogIgnoredKey);
   }
 
   Future<bool> _exists(String key) async {
