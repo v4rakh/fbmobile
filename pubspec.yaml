@@ -28,7 +28,7 @@ dependencies:
     get_it: 7.6.4
     logger: 2.0.2+1
     shared_preferences: 2.2.2
-    http: 1.1.0
+    http: 1.1.2
     validators: 3.0.0
     flutter_linkify: 6.0.0
     url_launcher: 6.2.1
