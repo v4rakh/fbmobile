@@ -1,9 +1,13 @@
 # CHANGELOG
 
-## 1.6.2+20 - UNRELEASED
+## 1.6.3+21 - UNRELEASED
+* ...
+
+## 1.6.2+20
 * Updated internal dependencies
 * Moved progress indicator of _Show Configuration_ into the underlying button
 * Bumped Android minSdk to `30` (Android 11)
+* Bumped Android targetSdk to `34` (Android 14)
 * Fixed permission service not handling Android SDK 33 correctly
 * Fixed permission service not being started during application start
 
