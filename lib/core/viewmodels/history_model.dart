@@ -108,7 +108,7 @@ class HistoryModel extends BaseModel {
       } else {
         errorMessage = translate('app.unknown_error');
         setStateView(ViewState.idle);
-        _logger.e('An unknown error occurred', e);
+        _logger.e('An unknown error occurred', error: e);
         rethrow;
       }
     }
@@ -156,7 +156,7 @@ class HistoryModel extends BaseModel {
       } else {
         errorMessage = translate('app.unknown_error');
         setStateView(ViewState.idle);
-        _logger.e('An unknown error occurred', e);
+        _logger.e('An unknown error occurred', error: e);
         rethrow;
       }
     }

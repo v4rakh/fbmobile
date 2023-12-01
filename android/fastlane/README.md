@@ -31,6 +31,14 @@ Build Debug
 
 Build Production
 
+### android build_production_fdroid
+
+```sh
+[bundle exec] fastlane android build_production_fdroid
+```
+
+Build Production fdroid
+
 ### android build
 
 ```sh

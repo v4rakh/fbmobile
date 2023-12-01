@@ -2,7 +2,8 @@
 
 A mobile flutter app for [FileBin](https://git.server-speed.net/users/flo/filebin/).
 
-Available on the [Play Store](https://play.google.com/store/apps/details?id=de.varakh.fbmobile).
+Available on the [Play Store](https://play.google.com/store/apps/details?id=de.varakh.fbmobile) and 
+[IzzyOnDroid](https://apt.izzysoft.de/fdroid/index/apk/de.varakh.fbmobile/).
 
 The main git repository is hosted at **[https://git.myservermanager.com/varakh/fbmobile](https://git.myservermanager.com/varakh/fbmobile)**.
 Other repositories are mirrors and pull requests, issues, and planning are managed there.
@@ -94,7 +95,7 @@ profiles. They're stored in a separate git repository and are encrypted.
 
 You need access to the git repository in which those private files reside. 
 
-#### Usage
+#### Usage / doing the actual release
 
 Go into the platform directory you want to build for, e.g. `ios/` or `android/` and then look into the
 `Fastlane` file which lanes are present. Run a lane via `fastlane <platform> <lane>`, e.g. use the
@@ -104,12 +105,36 @@ following to build for Android `fastlane android build`.
 
 ##### Android
 
-Use `fastlane android beta` to build and upload a new beta version to the Play Store.
+It's recommended you set up `fastlane` via `bundler` (you need this to be installed on your machine).
+
+Go into the `android/` sub-directory of the project
+
+```shell
+bundle config set --local path 'vendor/bundle'
+bundle install
+
+# update fastlane when needed
+bundle update fastlane
+
+# build only
+bundle exec fastlane android build
+
+# deploy (push BETA to app store)
+bundle exec fastlane android beta
+
+# deploy (push to app store)
+bundle exec fastlane android deploy
+
+# deploy (build signed fdroid large bundle [no target and abi split])
+bundle exec fastlane android build_production_fdroid
+```
 
 ##### iOS
 
 For iOS you need to execute `fastlane ios build` before uploading to testflight with
 `fastlane ios beta`.
+
+Probably do the same Ruby/fastlane setup as mentioned under the _Android_ section.
 
 ### Release manually (not recommended)
 

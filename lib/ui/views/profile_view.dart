@@ -53,24 +53,26 @@ class ProfileView extends StatelessWidget {
               UIHelper.verticalSpaceMedium(),
               Padding(
                   padding: const EdgeInsets.only(left: 25.0, right: 25.0),
-                  child: model.configLoading
-                      ? Center(
-                          child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            const CircularProgressIndicator(),
-                            Text(translate('profile.show_config_loading')),
-                          ],
-                        ))
-                      : ElevatedButton.icon(
-                          icon: const Icon(Icons.settings, color: blueColor),
-                          label: Text(
-                            translate('profile.show_config'),
-                          ),
-                          onPressed: () async {
-                            await model.showConfig(url);
-                          })),
+                  child: ElevatedButton.icon(
+                      icon: model.configLoading
+                          ? Container(
+                              width: 24,
+                              height: 24,
+                              padding: const EdgeInsets.all(2.0),
+                              child: const CircularProgressIndicator(
+                                color: blueColor,
+                                strokeWidth: 3,
+                              ),
+                            )
+                          : const Icon(Icons.settings, color: blueColor),
+                      label: Text(
+                        model.configLoading
+                            ? translate('profile.show_config_loading')
+                            : translate('profile.show_config'),
+                      ),
+                      onPressed: () async {
+                        await model.showConfig(url);
+                      })),
               UIHelper.verticalSpaceMedium(),
               Padding(
                   padding: const EdgeInsets.only(left: 25.0, right: 25.0),
