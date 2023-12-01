@@ -126,7 +126,7 @@ bundle exec fastlane android beta
 bundle exec fastlane android deploy
 
 # deploy (build signed fdroid large bundle [no target and abi split])
-bundle exec fastlane android build_production_froid
+bundle exec fastlane android build_production_fdroid
 ```
 
 ##### iOS

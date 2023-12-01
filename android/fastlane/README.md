@@ -31,10 +31,10 @@ Build Debug
 
 Build Production
 
-### android build_production_froid
+### android build_production_fdroid
 
 ```sh
-[bundle exec] fastlane android build_production_froid
+[bundle exec] fastlane android build_production_fdroid
 ```
 
 Build Production fdroid
