@@ -31,7 +31,7 @@ dependencies:
     http: 1.1.2
     validators: 3.0.0
     flutter_linkify: 6.0.0
-    url_launcher: 6.2.1
+    url_launcher: 6.2.2
     expandable: 5.0.1
     share_plus: 7.2.1
     file_picker: 6.1.1
