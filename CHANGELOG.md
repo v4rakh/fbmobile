@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 1.6.3+21
+* Fixed not receiving share requests from other applications
+
 ## 1.6.2+20
 * Updated internal dependencies
 * Moved progress indicator of _Show Configuration_ into the underlying button
