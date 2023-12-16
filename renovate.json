@@ -4,6 +4,9 @@
         "config:recommended", ":rebaseStalePrs", ":ignoreUnstable", "group:monorepos", "group:recommended"
     ],
     "prConcurrentLimit": 0,
+    "schedule": [
+        "monthly"
+    ],
     "ignorePaths": [
         "android/**",
         "ios/**"
