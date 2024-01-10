@@ -25,13 +25,13 @@ dependencies:
     flutter_translate: 4.0.4
     provider: 6.1.1
     stacked: 3.4.1+1
-    get_it: 7.6.4
+    get_it: 7.6.6
     logger: 2.0.2+1
     shared_preferences: 2.2.2
     http: 1.1.2
     validators: 3.0.0
     flutter_linkify: 6.0.0
-    url_launcher: 6.2.2
+    url_launcher: 6.2.3
     expandable: 5.0.1
     share_plus: 7.2.1
     file_picker: 6.1.1
