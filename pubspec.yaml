@@ -23,7 +23,7 @@ dependencies:
     flutter_localizations:
         sdk: flutter
     flutter_translate: 4.0.4
-    provider: 6.1.1
+    provider: 6.1.2
     stacked: 3.4.2
     get_it: 7.6.7
     logger: 2.0.2+1
