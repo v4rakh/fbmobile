@@ -1,11 +1,15 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
     "extends": [
-        "config:recommended", ":rebaseStalePrs", ":ignoreUnstable", "group:monorepos", "group:recommended"
+        "config:recommended",
+        ":rebaseStalePrs",
+        ":ignoreUnstable",
+        "group:monorepos",
+        "group:recommended"
     ],
     "prConcurrentLimit": 0,
     "schedule": [
-        "every weekend"
+        "monthly"
     ],
     "ignorePaths": [
         "android/**",
