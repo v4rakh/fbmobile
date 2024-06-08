@@ -19,4 +19,20 @@
         "intl",
         "path"
     ],
+    "packageRules": [
+        {
+            "matchUpdateTypes": [
+                "minor"
+            ],
+            "groupName": "all minor dependencies",
+            "groupSlug": "all-minor-deps"
+        },
+        {
+            "matchUpdateTypes": [
+                "patch"
+            ],
+            "groupName": "all patch dependencies",
+            "groupSlug": "all-patch-deps"
+        }
+    ]
 }
