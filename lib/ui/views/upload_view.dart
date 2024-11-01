@@ -151,8 +151,10 @@ class UploadView extends StatelessWidget {
                                                 duration:
                                                     const Duration(seconds: 10),
                                               );
-                                              ScaffoldMessenger.of(context)
-                                                  .showSnackBar(snackBar);
+                                              if (context.mounted) {
+                                                ScaffoldMessenger.of(context)
+                                                    .showSnackBar(snackBar);
+                                              }
                                             });
                                           }
                                         },
