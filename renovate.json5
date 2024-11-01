@@ -1,7 +1,11 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
     "extends": [
-        "config:recommended", ":rebaseStalePrs", ":ignoreUnstable", "group:monorepos", "group:recommended"
+        "config:recommended",
+        ":rebaseStalePrs",
+        ":ignoreUnstable",
+        "group:monorepos",
+        "group:recommended"
     ],
     "prConcurrentLimit": 0,
     "schedule": [
@@ -12,7 +16,8 @@
         "ios/**"
     ],
     "ignoreDeps": [
-        "intl"
+        "intl",
+        "path"
     ],
     "packageRules": [
         {

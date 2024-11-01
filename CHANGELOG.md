@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 1.6.4+22 - 2024/11/01
+* Dependency updates
+* Internal build updates
+
 ## 1.6.3+21
 * Fixed not receiving share requests from other applications
 

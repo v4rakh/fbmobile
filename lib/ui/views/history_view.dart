@@ -91,7 +91,9 @@ class HistoryView extends StatelessWidget {
                       content: Text(translate('history.copy_link.copied')),
                       duration: const Duration(seconds: 10),
                     );
-                    ScaffoldMessenger.of(context).showSnackBar(snackBar);
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(snackBar);
+                    }
                   });
                 }));
 

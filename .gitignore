@@ -1,6 +1,7 @@
 # Miscellaneous
 *.class
 *.lock
+!Gemfile.lock
 !pubspec.lock
 *.log
 *.pyc
