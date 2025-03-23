@@ -11,7 +11,7 @@
     "separateMultipleMinor": false,
     "separateMinorPatch": true,
     "baseBranches": [
-        "develop"
+        "master"
     ],
     "extends": [
         "config:recommended",
