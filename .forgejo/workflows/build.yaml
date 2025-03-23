@@ -3,7 +3,7 @@ jobs:
     build:
         runs-on: docker
         container:
-            image: ghcr.io/cirruslabs/flutter:3.24.4
+            image: ghcr.io/cirruslabs/flutter:3.29.2
         steps:
             -   name: Prepare requirements
                 run: |
