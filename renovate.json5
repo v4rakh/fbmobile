@@ -19,9 +19,13 @@
         ":ignoreUnstable",
         "group:monorepos",
         "group:recommended",
-        "schedule:monthly",
+        "schedule:weekends",
+        "schedule:automergeWeekends",
         "local>msm/renovate-presets//presets/docker-ignore.json",
-        "local>msm/renovate-presets//presets/github-actions-ignore.json"
+        "local>msm/renovate-presets//presets/github-actions-ignore.json",
+        "local>msm/renovate-presets//presets/pub-patch-group-automerge.json",
+        "local>msm/renovate-presets//presets/pub-minor-group.json",
+        "local>msm/renovate-presets//presets/pub-major.json"
     ],
     "ignorePaths": [
         "android/**",
@@ -30,65 +34,5 @@
     "ignoreDeps": [
         "intl",
         "path"
-    ],
-    "packageRules": [
-        {
-            "matchManagers": [
-                "pub"
-            ],
-            "matchUpdateTypes": [
-                "patch"
-            ],
-            "automerge": false,
-            "addLabels": [
-                "renovate",
-                "patch",
-                "pub"
-            ],
-            "prBodyNotes": [
-                "This is a patch update, auto-merge is disabled."
-            ],
-            "commitMessagePrefix": "chore(deps): ",
-            "groupName": "pub: update all patch dependencies",
-            "groupSlug": "pub-all-patch"
-        },
-        {
-            "matchManagers": [
-                "pub"
-            ],
-            "matchUpdateTypes": [
-                "minor"
-            ],
-            "automerge": false,
-            "addLabels": [
-                "renovate",
-                "minor",
-                "pub"
-            ],
-            "prBodyNotes": [
-                "This is a minor update, auto-merge is disabled."
-            ],
-            "commitMessagePrefix": "feat(deps): ",
-            "groupName": "pub: update all minor dependencies",
-            "groupSlug": "pub-all-minor"
-        },
-        {
-            "matchManagers": [
-                "pub"
-            ],
-            "matchUpdateTypes": [
-                "major"
-            ],
-            "automerge": false,
-            "addLabels": [
-                "renovate",
-                "major",
-                "pub"
-            ],
-            "prBodyNotes": [
-                "This is a major update and requires careful review."
-            ],
-            "commitMessagePrefix": "feat(deps)!: "
-        }
     ]
 }
