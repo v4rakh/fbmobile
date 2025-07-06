@@ -5,9 +5,8 @@ A mobile flutter app for [FileBin](https://git.server-speed.net/users/flo/filebi
 Available on the [Play Store](https://play.google.com/store/apps/details?id=de.varakh.fbmobile) and
 [IzzyOnDroid](https://apt.izzysoft.de/fdroid/index/apk/de.varakh.fbmobile/).
 
-The main git repository is hosted at *
-*[https://git.myservermanager.com/varakh/fbmobile](https://git.myservermanager.com/varakh/fbmobile)
-**.
+The main git repository is hosted
+at [https://git.myservermanager.com/varakh/fbmobile](https://git.myservermanager.com/varakh/fbmobile).
 Other repositories are mirrors and pull requests, issues, and planning are managed there.
 
 Contributions are very welcome, please see [Development & contribution](#development--contribution).

@@ -1,7 +1,19 @@
 # CHANGELOG
 
 ## 1.6.5+23 - UNRELEASED
-* ...
+
+### 🧪 Dependencies
+
+* Bumped Android `targetSdk` to `35` (Android 15)
+* Update pub: update all patch dependencies (patch) ([#140](https://git.myservermanager.com/varakh/fbmobile/pulls/140))
+* Update pub: update all minor dependencies (minor) ([#141](https://git.myservermanager.com/varakh/fbmobile/pulls/141))
+* Update dependency file_picker to v9 ([#143](https://git.myservermanager.com/varakh/fbmobile/pulls/143))
+
+### ⚙️ Miscellaneous Tasks
+
+* Move to master only approach to avoid merge backs, document this workflow
+* Add different schedule for renovate
+* Add git cliff for changelog generation
 
 ## 1.6.4+22 - 2024/11/01
 * Dependency updates
