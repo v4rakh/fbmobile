@@ -111,7 +111,7 @@ class Api implements ApiErrorConverter {
     _timeout = timeout;
   }
 
-  void addApiKeyAuthorization(apiKey) {
+  void addApiKeyAuthorization(String apiKey) {
     _apiKey = apiKey;
   }
 

@@ -19,7 +19,7 @@ class SessionService extends StoppableService {
   void setApiConfig(String url, String? apiKey) {
     _logger.d('Setting API config for session');
     _api.setUrl(url);
-    _api.addApiKeyAuthorization(apiKey);
+    _api.addApiKeyAuthorization(apiKey!);
   }
 
   void unsetApiConfig() {

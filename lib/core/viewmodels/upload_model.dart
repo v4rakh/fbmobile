@@ -106,7 +106,7 @@ class UploadModel extends BaseModel {
     });
   }
 
-  void _errorIntentHandle(err) {
+  void _errorIntentHandle(dynamic err) {
     setStateView(ViewState.busy);
     errorMessage = translate('upload.retrieval_intent');
     _logger.e('Error while retrieving shared data: $err');

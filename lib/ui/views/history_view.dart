@@ -173,7 +173,9 @@ class HistoryView extends StatelessWidget {
                   icon: const Icon(Icons.share,
                       color: blueColor, textDirection: TextDirection.ltr),
                   onPressed: () async {
-                    await Share.share(fullPasteUrl);
+                    SharePlus.instance.share(
+                        ShareParams(text: fullPasteUrl)
+                    );
                   })
             ]),
             subtitle: Text(!paste.isMulti! ? paste.filename! : '',
