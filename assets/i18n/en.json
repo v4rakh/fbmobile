@@ -92,7 +92,7 @@
         "faq_headline": "F.A.Q",
         "faq": "- How do I login?\nInsert your instance URL and valid credentials you also use in the web interface of FileBin.\n\n- Why is storage permission required?\nIt's not required, but highly advised to grant it. Otherwise sharing files with the app won't work correctly and you might think that sharing has no effect.\n\n- When I am logged out, sharing files via share with the app won't list all files I selected after I login.\nPlease login before you start using the app. Account information are persisted. You only need to do it once.",
         "contact_us": "Feedback? Issues?",
-        "website": "https://git.server-speed.net/users/flo/filebin and https://git.myservermanager.com/varakh/fbmobile"
+        "website": "https://github.com/Bluewind/filebin and https://git.myservermanager.com/varakh/fbmobile"
     },
     "profile": {
         "instance": "Instance",
