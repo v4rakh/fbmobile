@@ -1,8 +1,10 @@
 # CHANGELOG
 
-## 1.6.6+24 - UNRELEASED
+## 1.6.6+3000 - UNRELEASED
 
-* ...
+### 🚀 Features
+* Update upstream FileBin link
+* Bump `versionCode` to `3000` to align with Play Store and other Android stores
 
 ## 1.6.5+23 - 2025/07/06
 
