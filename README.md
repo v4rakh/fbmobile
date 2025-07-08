@@ -49,7 +49,7 @@ This project is a starting point for a Flutter application.
         ```
 
 * Set up [flutter SDK](https://flutter.dev/docs/get-started/install), you probably want this also on
-  your `PATH` like `ANDROID_HOME`
+  your `PATH` like `ANDROID_HOME` (pick the version listed in the pipeline image, the `flake.nix`, or in `pubspec.yaml`).
 
     ```
     export PATH="$HOME/.flutter_sdk/bin/:$PATH"
@@ -268,3 +268,13 @@ Dependency updates are handled by Renovate using the `renovate.json5` file. The 
 `master`.
 
 Updates undergo manual review.
+
+### SDK updates
+
+Updates to Flutter need to be reflected in
+
+- `pubspec.yaml`: `environment.flutter`
+- `.forgejo/workflows/build.yaml`: container reference
+- `flake.nix`
+
+The easiest way to get the same version is to look up what the flake returns, then align the rest accordingly.
