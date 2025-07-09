@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 1.6.7+25 - UNRELEASED
+* ...
+
 ## 1.6.6+24 - 2025/07/09
 
 > Targets custom stores only to allow updates on IzzyOnDroid.
