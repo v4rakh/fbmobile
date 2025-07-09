@@ -1,6 +1,6 @@
 {
   description = "Android FHS";
-  inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-25.05";
+  inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
   inputs.systems.url = "github:nix-systems/default";
   inputs.flake-utils = {
     url = "github:numtide/flake-utils";
@@ -25,6 +25,7 @@
           buildToolsVersions = [ "35.0.0" ];
           cmakeVersions = [ "3.22.1" ];
           includeNDK = true;
+          ndkVersions = [ "27.0.12077973" ];
           platformVersions = [ "35" "34" "31" ];
         };
         androidSdk = androidComposition.androidsdk;

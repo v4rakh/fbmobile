@@ -1,7 +1,6 @@
 # Miscellaneous
 *.class
 *.lock
-!Gemfile.lock
 !pubspec.lock
 *.log
 *.pyc
@@ -43,8 +42,6 @@ flutter_export_environment.sh
 **/android/**/gradle-wrapper.jar
 **/android/.gradle
 **/android/captures/
-**/android/gradlew
-**/android/gradlew.bat
 **/android/local.properties
 **/android/**/GeneratedPluginRegistrant.java
 **/android/**/gen/

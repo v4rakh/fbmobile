@@ -23,6 +23,14 @@ For _fastlane_ installation instructions, see [Installing _fastlane_](https://do
 
 Build Debug
 
+### android build
+
+```sh
+[bundle exec] fastlane android build
+```
+
+Build Appbundle
+
 ### android build_production
 
 ```sh
@@ -37,15 +45,7 @@ Build Production
 [bundle exec] fastlane android build_production_fdroid
 ```
 
-Build Production fdroid
-
-### android build
-
-```sh
-[bundle exec] fastlane android build
-```
-
-Build
+Build Production FDroid
 
 ### android alpha
 

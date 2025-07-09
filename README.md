@@ -271,10 +271,12 @@ Updates undergo manual review.
 
 ### SDK updates
 
+The easiest way to get the same version is to look up what the flake returns, then align the rest accordingly.
+
 Updates to Flutter need to be reflected in
 
 - `pubspec.yaml`: `environment.flutter`
 - `.forgejo/workflows/build.yaml`: container reference
 - `flake.nix`
 
-The easiest way to get the same version is to look up what the flake returns, then align the rest accordingly.
+Make sure to adapt the NDK version to match the one in `flake.nix` and `android/gradle.properties`.

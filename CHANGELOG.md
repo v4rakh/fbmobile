@@ -1,10 +1,15 @@
 # CHANGELOG
 
-## 1.6.6+3000 - UNRELEASED
+## 1.6.6+24 - UNRELEASED
 
 ### 🚀 Features
-* Update upstream FileBin link
-* Bump `versionCode` to `3000` to align with Play Store and other Android stores
+* Update upstream FileBin link (changed due to AI Crawlers)
+
+### 🐛 Bug Fixes
+* Circumvent version code bug (https://github.com/flutter/flutter/issues/169790) by upgrading Flutter to 3.32.5 and apply manual version code per ABI android build scripts
+
+### ⚙️ Miscellaneous Tasks
+* Bump version code to 24
 
 ## 1.6.5+23 - 2025/07/06
 

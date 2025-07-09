@@ -30,8 +30,7 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     compileSdkVersion 35
-
-    ndkVersion "28.1.13356709"
+    ndkVersion "${ndkVersion}"
 
     namespace "de.varakh.fbmobile"
 
@@ -40,9 +39,10 @@ android {
     }
 
     defaultConfig {
-        applicationId "de.varakh.fbmobile"
         minSdkVersion 30
         targetSdkVersion 35
+        
+        applicationId "de.varakh.fbmobile"
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -72,7 +72,19 @@ flutter {
 }
 
 dependencies {
-    testImplementation 'junit:junit:4.12'
-    androidTestImplementation 'androidx.test:runner:1.1.1'
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.1.1'
+    testImplementation "junit:junit:${junitVersion}"
+    androidTestImplementation "androidx.test:runner:${androidxTestRunnerVersion}"
+    androidTestImplementation "androidx.test.espresso:espresso-core:${androidxTestEspressoCoreVersion}"
+}
+
+// FIXME remove once Flutter fixed the versionCode for different ABIs upstream (for +24 it should be 1024 (armeabi-v7a), 2024 (arm64-v8a), 3024 (x86_64), ...)
+ext.abiCodes = ["armeabi-v7a": 1, "arm64-v8a": 2, "x86_64": 4]
+import com.android.build.OutputFile
+android.applicationVariants.all { variant ->
+  variant.outputs.each { output ->
+    def abiVersionCode = project.ext.abiCodes.get(output.getFilter(OutputFile.ABI))
+    if (abiVersionCode != null) {
+      output.versionCodeOverride = abiVersionCode * 1000 + variant.versionCode
+    }
+  }
 }
