@@ -1,4 +1,6 @@
 gradle-wrapper.jar
+gradlew
+gradlew.bat
 /.gradle
 /app/.cxx
 /captures/
