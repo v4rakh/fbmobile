@@ -1,7 +1,9 @@
 # CHANGELOG
 
 ## 1.6.7+25 - UNRELEASED
-* ...
+
+### 🚀 Features
+* Don't include dependency info blob in FDroid builds
 
 ## 1.6.6+24 - 2025/07/09
 

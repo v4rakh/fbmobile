@@ -28,6 +28,18 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 }
 
+def dartEnvironmentVariables = [:]
+if (project.hasProperty('dart-defines')) {
+    dartEnvironmentVariables = project.property('dart-defines')
+        .split(',')
+        .collectEntries { entry ->
+            def pair = new String(entry.decodeBase64(), 'UTF-8').split('=')
+            [(pair.first()): pair.last()]
+        }
+}
+
+def isFdroid = dartEnvironmentVariables.get('FDROID_BUILD', 'false') == 'true'
+
 android {
     compileSdkVersion 35
     ndkVersion "${ndkVersion}"
@@ -41,7 +53,7 @@ android {
     defaultConfig {
         minSdkVersion 30
         targetSdkVersion 35
-        
+
         applicationId "de.varakh.fbmobile"
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
@@ -65,6 +77,12 @@ android {
             signingConfig signingConfigs.release
         }
     }
+
+    // see https://android.izzysoft.de/articles/named/iod-scan-apkchecks#blobs
+    dependenciesInfo {
+        includeInApk = !isFdroid
+        includeInBundle = !isFdroid
+    }
 }
 
 flutter {
@@ -80,11 +98,12 @@ dependencies {
 // FIXME remove once Flutter fixed the versionCode for different ABIs upstream (for +24 it should be 1024 (armeabi-v7a), 2024 (arm64-v8a), 3024 (x86_64), ...)
 ext.abiCodes = ["armeabi-v7a": 1, "arm64-v8a": 2, "x86_64": 4]
 import com.android.build.OutputFile
+
 android.applicationVariants.all { variant ->
-  variant.outputs.each { output ->
-    def abiVersionCode = project.ext.abiCodes.get(output.getFilter(OutputFile.ABI))
-    if (abiVersionCode != null) {
-      output.versionCodeOverride = abiVersionCode * 1000 + variant.versionCode
+    variant.outputs.each { output ->
+        def abiVersionCode = project.ext.abiCodes.get(output.getFilter(OutputFile.ABI))
+        if (abiVersionCode != null) {
+            output.versionCodeOverride = abiVersionCode * 1000 + variant.versionCode
+        }
     }
-  }
 }
