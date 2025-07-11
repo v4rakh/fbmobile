@@ -7,7 +7,6 @@ import 'core/services/dialog_service.dart';
 import 'core/services/file_service.dart';
 import 'core/services/link_service.dart';
 import 'core/services/navigation_service.dart';
-import 'core/services/permission_service.dart';
 import 'core/services/refresh_service.dart';
 import 'core/services/session_service.dart';
 import 'core/services/storage_service.dart';
@@ -39,7 +38,6 @@ void setupLocator() {
   locator.registerLazySingleton(() => UserService());
   locator.registerLazySingleton(() => FileService());
   locator.registerLazySingleton(() => LinkService());
-  locator.registerLazySingleton(() => PermissionService());
   locator.registerLazySingleton(() => RefreshService());
 
   /// view models

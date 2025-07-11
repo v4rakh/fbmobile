@@ -3,7 +3,6 @@ import 'package:logger/logger.dart';
 
 import '../../core/services/session_service.dart';
 import '../../locator.dart';
-import '../services/permission_service.dart';
 import '../services/stoppable_service.dart';
 import '../util/logger.dart';
 
@@ -23,7 +22,6 @@ class _LifeCycleManagerState extends State<LifeCycleManager>
 
   List<StoppableService> servicesToManage = [
     locator<SessionService>(),
-    locator<PermissionService>()
   ];
 
   @override

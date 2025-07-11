@@ -19,9 +19,14 @@
         };
         androidComposition = pkgs.androidenv.composeAndroidPackages {
           abiVersions = [ "armeabi-v7a" "arm64-v8a" "x86_64" ];
-          # enable for emulators
-          #includeExtras = [ "extras;google;auto" ];
-          #systemImageTypes = [ "android-35" "system-images" "google_apis_playstore" "x86_64" ];
+          includeExtras = [ "extras;google;auto" ];
+          systemImageTypes = [
+            "android-35"
+            "system-images"
+            "google_apis_playstore"
+            "x86"
+            "x86_64"
+          ];
           buildToolsVersions = [ "35.0.0" ];
           cmakeVersions = [ "3.22.1" ];
           includeNDK = true;
@@ -42,6 +47,7 @@
           ];
           profile = ''
             export ANDROID_SDK_ROOT="${androidSdk}/libexec/android-sdk";
+            export ANDROID_HOME="${androidSdk}/libexec/android-sdk";
             export ANDROID_NDK_ROOT="${androidSdk}/libexec/android-sdk/ndk";
           '';
         };
