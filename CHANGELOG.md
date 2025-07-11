@@ -1,9 +1,15 @@
 # CHANGELOG
 
-## 1.6.7+25 - UNRELEASED
+## 1.6.7+25 - 2025/07/11
 
 ### 🚀 Features
-* Don't include dependency info blob in FDroid builds
+
+- Don't include dependency info blob in FDroid builds
+- Remove build number from about dialog
+
+### 🐛 Bug Fixes
+
+- Don't require storage permissions
 
 ## 1.6.6+24 - 2025/07/09
 

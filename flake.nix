@@ -40,10 +40,11 @@
             androidSdk
             pkgs.android-studio-full
             pkgs.androidenv.androidPkgs.androidsdk
+            pkgs.fastlane
             pkgs.flutter
+            pkgs.git-cliff
             pkgs.glibc
             pkgs.jdk17
-            pkgs.fastlane
           ];
           profile = ''
             export ANDROID_SDK_ROOT="${androidSdk}/libexec/android-sdk";
