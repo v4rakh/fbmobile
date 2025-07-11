@@ -49,8 +49,7 @@ class AboutView extends StatelessWidget {
                         translate('about.versions', args: {
                           'appName': model.packageInfo.appName,
                           'packageName': model.packageInfo.packageName,
-                          'version': model.packageInfo.version,
-                          'buildNumber': model.packageInfo.buildNumber
+                          'version': model.packageInfo.version
                         }),
                       )),
                       UIHelper.verticalSpaceMedium(),
