@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 1.6.8+26 - UNRELEASED
+
+- ...
+
 ## 1.6.7+25 - 2025/07/11
 
 ### 🚀 Features
