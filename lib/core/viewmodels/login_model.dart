@@ -163,7 +163,7 @@ class LoginModel extends BaseModel {
         errorMessage = translate('app.unknown_error');
         _sessionService.logout();
         setStateView(ViewState.idle);
-        _logger.e('An unknown error occurred', error: e);
+        _logger.e('[$runtimeType] An unknown error occurred', error: e);
         rethrow;
       }
 

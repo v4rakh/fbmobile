@@ -16,7 +16,7 @@ class LinkService {
     if (await canLaunchUrl(uri)) {
       await launchUrl(uri);
     } else {
-      _logger.e('Could not launch link $link');
+      _logger.e("[$runtimeType] Could not launch link '$link'");
       _dialogService.showDialog(
           title: translate('link.dialog.title'),
           description:

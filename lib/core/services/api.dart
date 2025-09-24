@@ -33,7 +33,7 @@ class Api implements ApiErrorConverter {
   Future<http.Response> fetch<T>(String route) async {
     try {
       _logger.d(
-          "Requesting GET API endpoint '${_url + route}' with headers '$_headers' and maximum timeout '$_timeout'");
+          "[$runtimeType] Requesting GET API endpoint '${_url + route}' with headers '$_headers' and maximum timeout '$_timeout'");
       var response = await http
           .get(Uri.parse(_url + route), headers: _headers)
           .timeout(_timeout);
@@ -85,7 +85,7 @@ class Api implements ApiErrorConverter {
       }
 
       _logger.d(
-          "Requesting POST API endpoint '${uri.toString()}' and ${request.files.length} files");
+          "[$runtimeType] Requesting POST API endpoint '${uri.toString()}' and ${request.files.length} files");
       var multiResponse = await request.send();
       var response = await http.Response.fromStream(multiResponse);
       handleRestErrors(response);

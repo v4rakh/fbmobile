@@ -77,7 +77,7 @@ class ProfileModel extends BaseModel {
         setStateBoolValue(_configurationButtonLoading, false);
         _sessionService.logout();
         setStateBoolValue(_configurationButtonLoading, false);
-        _logger.e('An unknown error occurred', error: e);
+        _logger.e('[$runtimeType] An unknown error occurred', error: e);
         rethrow;
       }
     }

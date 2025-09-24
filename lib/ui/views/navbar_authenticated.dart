@@ -8,7 +8,9 @@ import '../shared/app_colors.dart';
 import 'history_view.dart';
 
 class AuthenticatedNavBarView extends StatefulWidget {
-  const AuthenticatedNavBarView({super.key});
+  final Key uploadModalKey;
+
+  const AuthenticatedNavBarView({super.key, required this.uploadModalKey});
 
   @override
   AuthenticatedNavBarState createState() => AuthenticatedNavBarState();
@@ -22,7 +24,7 @@ class AuthenticatedNavBarState extends State<AuthenticatedNavBarView>
   void updateIndex(int targetIndex) {
     setState(() {
       _currentTabIndex = targetIndex;
-      _logger.d("Changing current tab index to '$targetIndex'");
+      _logger.d("[$runtimeType] Changing current tab index to '$targetIndex'");
     });
   }
 
@@ -55,7 +57,7 @@ class AuthenticatedNavBarState extends State<AuthenticatedNavBarView>
         Container(
           color: myColor,
           alignment: Alignment.center,
-          child: const UploadView(),
+          child: UploadView(key: widget.uploadModalKey),
         ),
         Container(
           color: myColor,

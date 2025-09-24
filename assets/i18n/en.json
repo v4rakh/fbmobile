@@ -19,6 +19,7 @@
         "upload": "Upload"
     },
     "upload": {
+        "processing_intent_files": "Processing shared files...",
         "and_or": "and/or",
         "open_file_explorer": "Select file(s)...",
         "clear_temporary_files": "Clear",

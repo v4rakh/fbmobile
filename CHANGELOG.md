@@ -2,7 +2,9 @@
 
 ## 1.6.8+26 - UNRELEASED
 
-- ...
+### 🐛 Bug Fixes
+
+- Some sharing intents yielded "No route defined"
 
 ## 1.6.7+25 - 2025/07/11
 

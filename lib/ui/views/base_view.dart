@@ -39,7 +39,7 @@ class _BaseViewState<T extends BaseModel> extends State<BaseView<T>> {
   @override
   void dispose() {
     Type type = T;
-    _logger.d("Disposing '${type.toString()}'");
+    _logger.d("[$runtimeType] Disposing '${type.toString()}'");
     super.dispose();
   }
 }

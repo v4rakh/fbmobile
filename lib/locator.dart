@@ -1,3 +1,4 @@
+import 'package:fbmobile/core/services/sharing_intent_service.dart';
 import 'package:get_it/get_it.dart';
 
 import 'core/repositories/file_repository.dart';
@@ -7,7 +8,7 @@ import 'core/services/dialog_service.dart';
 import 'core/services/file_service.dart';
 import 'core/services/link_service.dart';
 import 'core/services/navigation_service.dart';
-import 'core/services/refresh_service.dart';
+import 'core/services/event_service.dart';
 import 'core/services/session_service.dart';
 import 'core/services/storage_service.dart';
 import 'core/services/user_service.dart';
@@ -38,7 +39,8 @@ void setupLocator() {
   locator.registerLazySingleton(() => UserService());
   locator.registerLazySingleton(() => FileService());
   locator.registerLazySingleton(() => LinkService());
-  locator.registerLazySingleton(() => RefreshService());
+  locator.registerLazySingleton(() => EventService());
+  locator.registerLazySingleton(() => SharingIntentService());
 
   /// view models
   locator.registerFactory(() => StartUpViewModel());

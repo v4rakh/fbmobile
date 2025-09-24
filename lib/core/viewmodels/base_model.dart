@@ -64,7 +64,7 @@ class BaseModel extends ChangeNotifier {
     if (!_isDisposed) {
       notifyListeners();
       _logger
-          .d("Notified state value update '($key, ${stateValue.toString()})'");
+          .d("[$runtimeType] Notified state value update '($key, ${stateValue.toString()})'");
     }
   }
 
@@ -73,7 +73,7 @@ class BaseModel extends ChangeNotifier {
 
     if (!_isDisposed) {
       notifyListeners();
-      _logger.d("Notified state removal of '$key'");
+      _logger.d("[$runtimeType] Notified state removal of '$key'");
     }
   }
 
@@ -87,7 +87,7 @@ class BaseModel extends ChangeNotifier {
 
   @override
   void dispose() {
-    _logger.d("Calling dispose");
+    _logger.d("[$runtimeType] Calling dispose");
     super.dispose();
     _isDisposed = true;
   }

@@ -17,13 +17,13 @@ class SessionService extends StoppableService {
   StreamController<Session?> sessionController = StreamController<Session?>();
 
   void setApiConfig(String url, String? apiKey) {
-    _logger.d('Setting API config for session');
+    _logger.d('[$runtimeType] Setting API config for session');
     _api.setUrl(url);
     _api.addApiKeyAuthorization(apiKey!);
   }
 
   void unsetApiConfig() {
-    _logger.d('Removing API config');
+    _logger.d('[$runtimeType] Removing API config');
     _api.removeApiKeyAuthorization();
     _api.removeUrl();
   }
@@ -34,14 +34,14 @@ class SessionService extends StoppableService {
     var session = Session(url: url, apiKey: apiKey);
     sessionController.add(session);
     await _storageService.storeSession(session);
-    _logger.d('Session created');
+    _logger.d('[$runtimeType] Session created');
     return true;
   }
 
   Future<bool> logout() async {
     unsetApiConfig();
     sessionController.add(null);
-    _logger.d('Session destroyed');
+    _logger.d('[$runtimeType] Session destroyed');
     return await _storageService.removeSession();
   }
 
@@ -55,7 +55,7 @@ class SessionService extends StoppableService {
       _api.addApiKeyAuthorization(session.apiKey);
 
       sessionController.add(session);
-      _logger.d('Session restored');
+      _logger.d('[$runtimeType] Session restored');
     }
   }
 
@@ -63,12 +63,12 @@ class SessionService extends StoppableService {
   Future start() async {
     super.start();
     await restoreSession();
-    _logger.d('SessionService started');
+    _logger.d('[$runtimeType] SessionService started');
   }
 
   @override
   void stop() {
     super.stop();
-    _logger.d('SessionService stopped');
+    _logger.d('[$runtimeType] SessionService stopped');
   }
 }

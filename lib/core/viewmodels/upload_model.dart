@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:fbmobile/core/services/sharing_intent_service.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_sharing_intent/flutter_sharing_intent.dart';
 import 'package:flutter_sharing_intent/model/sharing_file.dart';
 import 'package:flutter_translate/flutter_translate.dart';
 import 'package:logger/logger.dart';
@@ -12,31 +12,38 @@ import 'package:path/path.dart';
 
 import '../../locator.dart';
 import '../enums/error_code.dart';
-import '../enums/refresh_event.dart';
+import '../enums/event.dart';
 import '../enums/viewstate.dart';
 import '../error/rest_service_exception.dart';
 import '../error/service_exception.dart';
 import '../models/rest/rest_error.dart';
 import '../models/rest/uploaded_multi_response.dart';
 import '../models/rest/uploaded_response.dart';
+import '../services/event_service.dart';
 import '../services/file_service.dart';
 import '../services/link_service.dart';
-import '../services/refresh_service.dart';
 import '../util/logger.dart';
 import '../util/paste_util.dart';
 import 'base_model.dart';
 
 class UploadModel extends BaseModel {
+  static const textBasedFileTypes = [
+    SharedMediaType.URL,
+    SharedMediaType.TEXT,
+  ];
   final Logger _logger = getLogger();
+
   final FileService _fileService = locator<FileService>();
   final LinkService _linkService = locator<LinkService>();
-  final RefreshService _refreshService = locator<RefreshService>();
+  final EventService _eventService = locator<EventService>();
+  final SharingIntentService _sharingIntentService =
+      locator<SharingIntentService>();
 
   final TextEditingController _pasteTextController = TextEditingController();
+
+  late StreamSubscription _sharingIntentSub;
+
   bool pasteTextTouched = false;
-
-  late StreamSubscription _intentDataStreamSubscription;
-
   bool createMulti = false;
   String? fileName;
   List<PlatformFile>? paths;
@@ -46,31 +53,67 @@ class UploadModel extends BaseModel {
 
   TextEditingController get pasteTextController => _pasteTextController;
 
-  void _parseIntentFiles(List<SharedFile> files) {
+  void parseSubscriptionFiles(List<SharedFile> files) async {
     if (files.isNotEmpty) {
       setStateView(ViewState.busy);
+      setStateMessage(translate("upload.processing_intent_files"));
 
-      paths = files.map((sharedFile) {
-        _logger.d("Shared file name: ${basename(sharedFile.value ?? '')}");
-        _logger.d("Shared file path: ${sharedFile.value}");
-        _logger.d(
-            "Shared file size: ${File(sharedFile.value ?? '').lengthSync()}");
-        _logger.d("Shared file type: ${sharedFile.type}");
-        return PlatformFile.fromMap({
-          'path': sharedFile.value,
-          'name': basename(sharedFile.value!),
-          'size': File(sharedFile.value!).lengthSync(),
-          'bytes': null
-        });
-      }).toList();
+      _logger.d(
+        "[$runtimeType] Parsing '${files.length}' sharing intent files",
+      );
 
-      setStateView(ViewState.idle);
+      try {
+        _pasteTextController.clear();
+        paths = List.empty(growable: true);
+
+        for (var sharedFile in files) {
+          _logger.d(
+            "[$runtimeType] Parsed file name '${basename(sharedFile.value ?? '')}'",
+          );
+          _logger.d("[$runtimeType] Parsed file path '${sharedFile.value}'");
+          _logger.d("[$runtimeType] Parsed file type '${sharedFile.type}'");
+
+          bool isFile = true;
+          if (textBasedFileTypes.contains(sharedFile.type)) {
+            isFile = false;
+            // library returns TEXT for .txt files, treat them as normal files
+            // Example: /data/user/0/.../cache/my-file.txt
+            if (sharedFile.value!.startsWith("/data/user/") && sharedFile.value!.endsWith(".txt")) {
+              isFile = true;
+            }
+          }
+
+          if (isFile) {
+            _logger.d(
+              "[$runtimeType] Parsed file size '${File(sharedFile.value ?? '').lengthSync()}'",
+            );
+
+            paths?.add(
+              PlatformFile.fromMap({
+                'path': sharedFile.value,
+                'name': basename(sharedFile.value!),
+                'size': File(sharedFile.value!).lengthSync(),
+                'bytes': null,
+              }),
+            );
+          } else {
+            _pasteTextController.text += sharedFile.value!;
+          }
+        }
+      } catch (err) {
+        _logger.e(
+          '[$runtimeType] Error during parsing shared intent files: $err',
+        );
+      } finally {
+        _eventService.addEvent(Event.uploadModalProcessedIntentFiles);
+        setStateView(ViewState.idle);
+      }
     }
   }
 
   void deleteIntentFile(String path) {
     setStateView(ViewState.busy);
-    _logger.d("Removing path '$path' from $paths");
+    _logger.d("[$runtimeType] Removing path '$path' from $paths");
 
     paths?.removeWhere((element) => element.path == path);
 
@@ -87,30 +130,20 @@ class UploadModel extends BaseModel {
       setStateBoolValue("PASTE_TEXT_TOUCHED", pasteTextTouched);
     });
 
-    // For sharing images coming from outside the app while the app is in the memory
-    _intentDataStreamSubscription = FlutterSharingIntent.instance
-        .getMediaStream()
-        .listen((List<SharedFile> value) {
-      _logger.d("Retrieved ${value.length} files from intent");
-      _parseIntentFiles(value);
-    }, onError: (err) {
-      _errorIntentHandle(err);
-    });
+    _sharingIntentSub = _sharingIntentService.controller.stream.listen((event) {
+      _logger.d(
+        "[$runtimeType] Received '${event.files.length}' sharing intent files",
+      );
+      parseSubscriptionFiles(event.files);
+    }, onError: _errorEventSub);
 
-    // For sharing images coming from outside the app while the app is closed
-    FlutterSharingIntent.instance
-        .getInitialSharing()
-        .then((List<SharedFile> value) {
-      _logger.d("Retrieved ${value.length} files from inactive intent");
-      _parseIntentFiles(value);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _eventService.addEvent(Event.uploadModalMounted);
     });
   }
 
-  void _errorIntentHandle(dynamic err) {
-    setStateView(ViewState.busy);
-    errorMessage = translate('upload.retrieval_intent');
-    _logger.e('Error while retrieving shared data: $err');
-    setStateView(ViewState.idle);
+  void _errorEventSub(dynamic err) {
+    _logger.e('[$runtimeType] Error during sharing intent subscription: $err');
   }
 
   String? generatePasteLinks(Map<String, bool>? uploads, String url) {
@@ -149,12 +182,11 @@ class UploadModel extends BaseModel {
         allowedExtensions: (_extension?.isNotEmpty ?? false)
             ? _extension?.replaceAll(' ', '').split(',')
             : null,
-      ))
-          ?.files;
+      ))?.files;
     } on PlatformException catch (e) {
-      _logger.e('Unsupported operation', error: e);
+      _logger.e('[$runtimeType] Unsupported operation', error: e);
     } catch (ex) {
-      _logger.e('An unknown error occurred', error: ex);
+      _logger.e('[$runtimeType] An unknown error occurred', error: ex);
     }
 
     loadingPath = false;
@@ -185,7 +217,7 @@ class UploadModel extends BaseModel {
       if (pasteTextController.text.isNotEmpty) {
         additionalFiles = Map.from({
           'paste-${(DateTime.now().millisecondsSinceEpoch / 1000).round()}.txt':
-              pasteTextController.text
+              pasteTextController.text,
         });
       }
 
@@ -193,21 +225,23 @@ class UploadModel extends BaseModel {
         files = paths!.map((e) => File(e.path!)).toList();
       }
 
-      UploadedResponse response =
-          await _fileService.uploadPaste(files, additionalFiles);
+      UploadedResponse response = await _fileService.uploadPaste(
+        files,
+        additionalFiles,
+      );
       for (var element in response.data.ids) {
         uploadedPasteIds.putIfAbsent(element, () => false);
       }
 
       if (createMulti && response.data.ids.length > 1) {
-        UploadedMultiResponse multiResponse =
-            await _fileService.uploadMultiPaste(response.data.ids);
+        UploadedMultiResponse multiResponse = await _fileService
+            .uploadMultiPaste(response.data.ids);
         uploadedPasteIds.putIfAbsent(multiResponse.data.urlId, () => true);
       }
 
       clearCachedFiles();
       _pasteTextController.clear();
-      _refreshService.addEvent(RefreshEvent.refreshHistory);
+      _eventService.addEvent(Event.historyRefresh);
       errorMessage = null;
       return uploadedPasteIds;
     } catch (e) {
@@ -221,11 +255,15 @@ class UploadModel extends BaseModel {
             e.responseBody is RestError &&
             e.responseBody.message != null) {
           if (e.statusCode == HttpStatus.badRequest) {
-            errorMessage = translate('api.bad_request',
-                args: {'reason': e.responseBody.message});
+            errorMessage = translate(
+              'api.bad_request',
+              args: {'reason': e.responseBody.message},
+            );
           } else {
-            errorMessage = translate('api.general_rest_error_payload',
-                args: {'message': e.responseBody.message});
+            errorMessage = translate(
+              'api.general_rest_error_payload',
+              args: {'message': e.responseBody.message},
+            );
           }
         } else {
           errorMessage = translate('api.general_rest_error');
@@ -238,7 +276,7 @@ class UploadModel extends BaseModel {
         errorMessage = translate('app.unknown_error');
         setStateMessage(null);
         setStateView(ViewState.idle);
-        _logger.e('An unknown error occurred', error: e);
+        _logger.e('[$runtimeType] An unknown error occurred', error: e);
         rethrow;
       }
     }
@@ -255,8 +293,7 @@ class UploadModel extends BaseModel {
   @override
   void dispose() {
     _pasteTextController.dispose();
-    _intentDataStreamSubscription.cancel();
-    FlutterSharingIntent.instance.reset();
+    _sharingIntentSub.cancel();
     paths = null;
     super.dispose();
   }

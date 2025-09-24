@@ -7,7 +7,7 @@ import 'package:logger/logger.dart';
 import '../../locator.dart';
 import '../datamodels/dialog_response.dart';
 import '../enums/error_code.dart';
-import '../enums/refresh_event.dart';
+import '../enums/event.dart';
 import '../enums/viewstate.dart';
 import '../error/rest_service_exception.dart';
 import '../error/service_exception.dart';
@@ -17,30 +17,33 @@ import '../models/uploaded_paste.dart';
 import '../services/dialog_service.dart';
 import '../services/file_service.dart';
 import '../services/link_service.dart';
-import '../services/refresh_service.dart';
+import '../services/event_service.dart';
 import '../util/logger.dart';
 import 'base_model.dart';
 
 class HistoryModel extends BaseModel {
   final Logger _logger = getLogger();
   final FileService _fileService = locator<FileService>();
-  final RefreshService _refreshService = locator<RefreshService>();
+  final EventService _eventService = locator<EventService>();
   final LinkService _linkService = locator<LinkService>();
   final DialogService _dialogService = locator<DialogService>();
 
-  late StreamSubscription _refreshTriggerSubscription;
+  late StreamSubscription _eventSub;
 
   List<UploadedPaste> pastes = [];
   String? errorMessage;
 
   void init() {
-    _refreshTriggerSubscription =
-        _refreshService.refreshEventController.stream.listen((event) {
-      if (event == RefreshEvent.refreshHistory) {
-        _logger.d('History needs a refresh');
+    _eventSub = _eventService.controller.stream.listen((event) {
+      if (Event.historyRefresh == event) {
+        _logger.d('[$runtimeType] History needs a refresh');
         getHistory();
       }
-    });
+    }, onError: _errorEventSub);
+  }
+
+  void _errorEventSub(dynamic err) {
+    _logger.e('[$runtimeType] Error during event subscription: $err');
   }
 
   Future getHistory() async {
@@ -54,16 +57,16 @@ class HistoryModel extends BaseModel {
           var millisecondsSinceEpoch = int.parse(value.date) * 1000;
           pastes.add(
             UploadedPaste(
-                id: key,
-                date:
-                    DateTime.fromMillisecondsSinceEpoch(millisecondsSinceEpoch),
-                filename: value.filename,
-                filesize: int.parse(value.filesize),
-                hash: value.hash,
-                mimetype: value.mimetype,
-                isMulti: false,
-                items: [],
-                thumbnail: value.thumbnail),
+              id: key,
+              date: DateTime.fromMillisecondsSinceEpoch(millisecondsSinceEpoch),
+              filename: value.filename,
+              filesize: int.parse(value.filesize),
+              hash: value.hash,
+              mimetype: value.mimetype,
+              isMulti: false,
+              items: [],
+              thumbnail: value.thumbnail,
+            ),
           );
         });
       }
@@ -71,11 +74,14 @@ class HistoryModel extends BaseModel {
       if (history.multipasteItems.isNotEmpty) {
         history.multipasteItems.forEach((key, multiPaste) {
           var millisecondsSinceEpoch = int.parse(multiPaste.date) * 1000;
-          pastes.add(UploadedPaste(
+          pastes.add(
+            UploadedPaste(
               id: key,
               date: DateTime.fromMillisecondsSinceEpoch(millisecondsSinceEpoch),
               isMulti: true,
-              items: multiPaste.items.entries.map((e) => e.value.id).toList()));
+              items: multiPaste.items.entries.map((e) => e.value.id).toList(),
+            ),
+          );
         });
       }
 
@@ -92,11 +98,15 @@ class HistoryModel extends BaseModel {
             e.responseBody is RestError &&
             e.responseBody.message != null) {
           if (e.statusCode == HttpStatus.badRequest) {
-            errorMessage = translate('api.bad_request',
-                args: {'reason': e.responseBody.message});
+            errorMessage = translate(
+              'api.bad_request',
+              args: {'reason': e.responseBody.message},
+            );
           } else {
-            errorMessage = translate('api.general_rest_error_payload',
-                args: {'message': e.responseBody.message});
+            errorMessage = translate(
+              'api.general_rest_error_payload',
+              args: {'message': e.responseBody.message},
+            );
           }
         } else {
           errorMessage = translate('api.general_rest_error');
@@ -108,7 +118,7 @@ class HistoryModel extends BaseModel {
       } else {
         errorMessage = translate('app.unknown_error');
         setStateView(ViewState.idle);
-        _logger.e('An unknown error occurred', error: e);
+        _logger.e('[$runtimeType] An unknown error occurred', error: e);
         rethrow;
       }
     }
@@ -118,11 +128,14 @@ class HistoryModel extends BaseModel {
 
   Future deletePaste(String id) async {
     DialogResponse res = await _dialogService.showConfirmationDialog(
-        title: translate('history.delete_dialog.title'),
-        description:
-            translate('history.delete_dialog.description', args: {'id': id}),
-        buttonTitleAccept: translate('history.delete_dialog.accept'),
-        buttonTitleDeny: translate('history.delete_dialog.deny'));
+      title: translate('history.delete_dialog.title'),
+      description: translate(
+        'history.delete_dialog.description',
+        args: {'id': id},
+      ),
+      buttonTitleAccept: translate('history.delete_dialog.accept'),
+      buttonTitleDeny: translate('history.delete_dialog.deny'),
+    );
 
     if (!res.confirmed!) {
       return;
@@ -144,8 +157,10 @@ class HistoryModel extends BaseModel {
             e.statusCode != HttpStatus.forbidden &&
             e.responseBody is RestError &&
             e.responseBody.message != null) {
-          errorMessage = translate('api.general_rest_error_payload',
-              args: {'message': e.responseBody.message});
+          errorMessage = translate(
+            'api.general_rest_error_payload',
+            args: {'message': e.responseBody.message},
+          );
         } else {
           errorMessage = translate('api.general_rest_error');
         }
@@ -156,7 +171,7 @@ class HistoryModel extends BaseModel {
       } else {
         errorMessage = translate('app.unknown_error');
         setStateView(ViewState.idle);
-        _logger.e('An unknown error occurred', error: e);
+        _logger.e('[$runtimeType] An unknown error occurred', error: e);
         rethrow;
       }
     }
@@ -170,7 +185,7 @@ class HistoryModel extends BaseModel {
 
   @override
   void dispose() {
-    _refreshTriggerSubscription.cancel();
+    _eventSub.cancel();
     super.dispose();
   }
 }

@@ -6,16 +6,20 @@ import 'package:provider/provider.dart';
 import '../../core/models/session.dart';
 
 class TabBarContainerView extends StatelessWidget {
-  const TabBarContainerView({super.key});
+  final Key navigationTabKey;
+  final Key uploadModalKey;
+
+  const TabBarContainerView({super.key, required this.navigationTabKey, required this.uploadModalKey});
 
   @override
   Widget build(BuildContext context) {
     Session? currentSession = Provider.of<Session?>(context);
-    bool isAuthenticated =
-        currentSession != null ? currentSession.apiKey.isNotEmpty : false;
+    bool isAuthenticated = currentSession != null
+        ? currentSession.apiKey.isNotEmpty
+        : false;
 
     if (isAuthenticated) {
-      return const AuthenticatedNavBarView();
+      return AuthenticatedNavBarView(key: navigationTabKey, uploadModalKey: uploadModalKey);
     }
 
     return LoginView();
