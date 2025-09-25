@@ -41,7 +41,7 @@ if (project.hasProperty('dart-defines')) {
 def isFdroid = dartEnvironmentVariables.get('FDROID_BUILD', 'false') == 'true'
 
 android {
-    compileSdkVersion 35
+    compileSdkVersion 36
     ndkVersion "${ndkVersion}"
 
     namespace "de.varakh.fbmobile"
@@ -52,7 +52,7 @@ android {
 
     defaultConfig {
         minSdkVersion 30
-        targetSdkVersion 35
+        targetSdkVersion 36
 
         applicationId "de.varakh.fbmobile"
         versionCode flutterVersionCode.toInteger()

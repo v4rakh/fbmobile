@@ -34,5 +34,19 @@
     "ignoreDeps": [
         "intl",
         "path"
+    ],
+    "packageRules": [
+        {
+            "matchPackageNames": [
+                "dart-sdk"
+            ],
+            "enabled": false
+        },
+        {
+            "matchPackageNames": [
+                "flutter"
+            ],
+            "enabled": false
+        }
     ]
 }

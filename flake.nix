@@ -21,17 +21,17 @@
           abiVersions = [ "armeabi-v7a" "arm64-v8a" "x86_64" ];
           includeExtras = [ "extras;google;auto" ];
           systemImageTypes = [
-            "android-35"
+            "android-36"
             "system-images"
             "google_apis_playstore"
             "x86"
             "x86_64"
           ];
-          buildToolsVersions = [ "35.0.0" ];
+          buildToolsVersions = [ "36.0.0" "35.0.0" ];
           cmakeVersions = [ "3.22.1" ];
           includeNDK = true;
           ndkVersions = [ "27.0.12077973" ];
-          platformVersions = [ "35" "34" "31" ];
+          platformVersions = [ "36" "35" "34" "31" ];
         };
         androidSdk = androidComposition.androidsdk;
         fhs = pkgs.buildFHSEnv {
