@@ -10,6 +10,19 @@
 
 - Bumped Android `compileSdk` and `targetSdk` to `36` (Android 16)
 - Bumped Flutter to `3.35.4` and Dart to `>=3.9.0`
+- Dependency upgrades
+    - **provider**: `6.1.5` → `6.1.5+1`
+    - **stacked**: `3.4.4` → `3.5.0`
+    - **get_it**: `8.0.3` → `8.2.0`
+    - **logger**: `2.6.0` → `2.6.1`
+    - **http**: `1.4.0` → `1.5.0`
+    - **url_launcher**: `6.3.1` → `6.3.2`
+    - **file_picker**: `10.2.0` → `10.3.3`
+    - **dynamic_color**: `1.7.0` → `1.8.1`
+    - **intl**: `0.19.0` → `0.20.2` (moved to both `dependency_overrides` and dependencies)
+    - **build_runner**: `2.5.4` → `2.8.0`
+    - **built_value_generator**: `8.10.1` → `8.12.0`
+    - **json_serializable**: `6.9.5` → `6.11.1`
 
 ## 1.6.7+25 - 2025/07/11
 
