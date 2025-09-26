@@ -8,11 +8,13 @@ import 'locator.dart';
 
 /// main entry point used to configure log level, locales, ...
 void main() async {
-  setupLogger(Level.debug);
+  setupLogger(Level.info);
   setupLocator();
 
   var delegate = await LocalizationDelegate.create(
-      fallbackLocale: 'en', supportedLocales: ['en', 'en_US']);
+    fallbackLocale: 'en',
+    supportedLocales: ['en', 'en_US'],
+  );
 
   WidgetsFlutterBinding.ensureInitialized();
   runApp(LocalizedApp(delegate, MyApp()));
