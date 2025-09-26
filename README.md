@@ -9,9 +9,10 @@ The main git repository is hosted
 at [https://git.myservermanager.com/varakh/fbmobile](https://git.myservermanager.com/varakh/fbmobile).
 Other repositories are mirrors and pull requests, issues, and planning are managed there.
 
-Contributions are very welcome, please see [Development & contribution](#development--contribution).
+Contributions are very welcome, please
+see [Development and contribution](#development-and-contribution).
 
-## Development & contribution
+## Development and contribution
 
 * Views have models
 * Model classes use services
@@ -20,19 +21,17 @@ Contributions are very welcome, please see [Development & contribution](#develop
 
 Resulting data workflow: `USER -> view -> model -> service -> repository -> API`.
 
-* *NEVER* use services in views (except for `NavigationService` or `DialogService` if needed)!
-  Create a model function instead. The UI is then fully decoupled from any business logic.
+* Try to *NEVER* use services in views (except for `NavigationService` or `DialogService` if
+  needed)! Create a model function instead. The UI is then fully decoupled from any business logic.
 * *DON'T* swallow exceptions with `catch (_/e)`
 * *ONLY* handle `ServiceException`! Other exceptions are serious errors and should therefore result
   in an error (or get caught by a global catcher)
-* *ONLY* handle `ServiceException`  in *model* classes to show the user a result
+* *ONLY* handle `ServiceException` in *model* classes to show the user a result
 * *ALWAYS* use the `DialogService` (also possible from within a service/model) and *DON'T* create
   separate dialogs
 * *ALWAYS* use the `NavigationService` for navigation and *NOT* `Navigation.of(...)`
 
 ### Getting Started
-
-This project is a starting point for a Flutter application.
 
 * In [Intellij](https://www.jetbrains.com/idea/)
   or [Android Studio](https://developer.android.com/studio/) (recommended), install the flutter and
@@ -49,7 +48,8 @@ This project is a starting point for a Flutter application.
         ```
 
 * Set up [flutter SDK](https://flutter.dev/docs/get-started/install), you probably want this also on
-  your `PATH` like `ANDROID_HOME` (pick the version listed in the pipeline image, the `flake.nix`, or in `pubspec.yaml`).
+  your `PATH` like `ANDROID_HOME` (pick the version listed in the pipeline image, the `flake.nix`,
+  or in `pubspec.yaml`).
 
     ```
     export PATH="$HOME/.flutter_sdk/bin/:$PATH"
@@ -68,40 +68,33 @@ Start by installing dependencies and generating entities!
 
 Generate required entities by using these commands:
 
-* Build once: `flutter packages pub run build_runner build --delete-conflicting-outputs`
-* File watcher: `flutter packages pub run build_runner watch`
+```shell
+# build once
+
+flutter packages pub run build_runner build --delete-conflicting-outputs
+
+# watch
+flutter packages pub run build_runner watch
+```
 
 ### Debug
 
-You should use an emulator or real device and Android Studio's internal capability to communicate
-and to deploy on it. If you want to build a plain debug version, ensure to have a clean environment
+You should use an emulator or real device and Flutter's internal capability to communicate and to
+deploy on it. If you want to build a plain debug version, ensure to have a clean environment
 like mentioned above and then execute the following:
 
-```
+```shell
+flutter clean
+flutter packages pub run build_runner build --delete-conflicting-outputs
 flutter build apk --debug
 flutter build ios --debug
 ```
 
-### Troubleshooting
-
-###### Seeing something like the following? Remove your `.gradle/` folder!
-
-```
-java.util.concurrent.ExecutionException: com.android.builder.internal.aapt.v2.Aapt2InternalException: AAPT2 aapt2-3.2.1-4818971-linux Daemon #0: Daemon startup failed
-This should not happen under normal circumstances, please file an issue if it does.
-```
-
-###### Flutter problems?
-
-Ensure to be on the version mentioned above which should be in the stable branch. If everything
-breaks, start from fresh via `flutter clean` and maybe re-do all necessary steps to get the app
-working in the first place.
-
 ### Git workflow
 
 The main branch is `master`. It's protected and only eligible users can push to it. Merge requests
-to protected branches
-are safe-guarded: they need review or at least a successful pipeline run to be merged.
+to protected branches are safe-guarded: they need review or at least a successful pipeline run to be
+merged.
 
 - Merge request branches should start with `feat/`, `fix/`, or `chore/`
 - Merge requests should be squashed and the source branch should be deleted
@@ -121,8 +114,8 @@ feat(security)!: add OpenID Connect authentication
 - This new mode is the default, which might break existing installations
 ```
 
-- Merge requests should contain an entry inside the `CHANGELOG.md` with a date to provide more
-  information if needed
+- Merge requests should contain an entry inside the `CHANGELOG.md` to provide more information if
+  needed
 - Merge requests should contain documentation changes, so that code and documentation stays in sync
 
 ### Pipeline workflow
@@ -133,8 +126,7 @@ Pipeline runs
 * on protected branches
 
 This means you need to create a merge request to trigger a pipeline run. Without merge request, no
-build is triggered,
-thus your code cannot be merged.
+build is triggered, thus your code cannot be merged.
 
 ### Release preparation & workflow
 
@@ -231,7 +223,7 @@ For iOS you need to execute `fastlane ios build` before uploading to testflight 
 
 Probably do the same Ruby/fastlane setup as mentioned under the _Android_ section.
 
-#### Release manually (not recommended)
+#### Release without fastlane (not recommended)
 
 See the following links on how to setup:
 
@@ -271,11 +263,12 @@ Updates undergo manual review.
 
 ### SDK updates
 
-The easiest way to get the same version is to look up what the flake returns, then align the rest accordingly.
+The easiest way to get the same version is to look up what the flake returns, then align the rest
+accordingly.
 
 Updates to Flutter need to be reflected in
 
-- `pubspec.yaml`: `environment.flutter`
+- `pubspec.yaml`: `environment.flutter` and `environment.sdk`
 - `.forgejo/workflows/build.yaml`: container reference
 - `flake.nix`
 
