@@ -1,6 +1,10 @@
 # CHANGELOG
 
-## 1.6.8+26 - UNRELEASED
+## 1.6.9+27 - UNRELEASED
+
+- ...
+
+## 1.6.8+26 - 2025/09/26
 
 ### 🐛 Bug Fixes
 
