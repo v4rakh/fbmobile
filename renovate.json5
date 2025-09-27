@@ -37,13 +37,12 @@
     ],
     "packageRules": [
         {
-            "matchPackageNames": [
-                "dart-sdk"
+            "matchManagers": [
+                "pub"
             ],
-            "enabled": false
-        },
-        {
             "matchPackageNames": [
+                "dart",
+                "dart-sdk",
                 "flutter"
             ],
             "enabled": false
