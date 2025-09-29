@@ -10,27 +10,40 @@ class LoginApiKeyHeaders extends StatelessWidget {
 
   final String? validationMessage;
 
-  const LoginApiKeyHeaders(
-      {super.key,
-      required this.uriController,
-      required this.apiKeyController,
-      this.validationMessage});
+  const LoginApiKeyHeaders({
+    super.key,
+    required this.uriController,
+    required this.apiKeyController,
+    this.validationMessage,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Column(children: <Widget>[
-      validationMessage != null
-          ? Text(validationMessage!, style: const TextStyle(color: redColor))
-          : Container(),
-      LoginTextField(uriController, translate('login.url_placeholder'),
-          const Icon(Icons.link),
-          keyboardType: TextInputType.url),
-      LoginTextField(
-        apiKeyController,
-        translate('login.apikey_placeholder'),
-        const Icon(Icons.vpn_key),
-        obscureText: true,
+    return AutofillGroup(
+      child: Column(
+        children: <Widget>[
+          validationMessage != null
+              ? Text(
+                  validationMessage!,
+                  style: const TextStyle(color: redColor),
+                )
+              : Container(),
+          LoginTextField(
+            uriController,
+            translate('login.url_placeholder'),
+            const Icon(Icons.link),
+            keyboardType: TextInputType.url,
+            autofillHints: [AutofillHints.url],
+          ),
+          LoginTextField(
+            apiKeyController,
+            translate('login.apikey_placeholder'),
+            const Icon(Icons.vpn_key),
+            obscureText: true,
+            autofillHints: [AutofillHints.password],
+          ),
+        ],
       ),
-    ]);
+    );
   }
 }

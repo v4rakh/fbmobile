@@ -11,28 +11,48 @@ class LoginCredentialsHeaders extends StatelessWidget {
 
   final String? validationMessage;
 
-  const LoginCredentialsHeaders(
-      {super.key,
-      required this.uriController,
-      required this.usernameController,
-      required this.passwordController,
-      this.validationMessage});
+  const LoginCredentialsHeaders({
+    super.key,
+    required this.uriController,
+    required this.usernameController,
+    required this.passwordController,
+    this.validationMessage,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Column(children: <Widget>[
-      validationMessage != null
-          ? Text(validationMessage!, style: const TextStyle(color: redColor))
-          : Container(),
-      LoginTextField(uriController, translate('login.url_placeholder'),
-          const Icon(Icons.link),
-          keyboardType: TextInputType.url),
-      LoginTextField(usernameController,
-          translate('login.username_placeholder'), const Icon(Icons.person),
-          keyboardType: TextInputType.name),
-      LoginTextField(passwordController,
-          translate('login.password_placeholder'), const Icon(Icons.vpn_key),
-          obscureText: true),
-    ]);
+    return AutofillGroup(
+      child: Column(
+        children: <Widget>[
+          validationMessage != null
+              ? Text(
+                  validationMessage!,
+                  style: const TextStyle(color: redColor),
+                )
+              : Container(),
+          LoginTextField(
+            uriController,
+            translate('login.url_placeholder'),
+            const Icon(Icons.link),
+            keyboardType: TextInputType.url,
+            autofillHints: [AutofillHints.url],
+          ),
+          LoginTextField(
+            usernameController,
+            translate('login.username_placeholder'),
+            const Icon(Icons.person),
+            keyboardType: TextInputType.name,
+            autofillHints: [AutofillHints.username],
+          ),
+          LoginTextField(
+            passwordController,
+            translate('login.password_placeholder'),
+            const Icon(Icons.vpn_key),
+            autofillHints: [AutofillHints.password],
+            obscureText: true,
+          ),
+        ],
+      ),
+    );
   }
 }

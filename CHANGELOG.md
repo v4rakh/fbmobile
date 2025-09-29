@@ -2,7 +2,9 @@
 
 ## 1.6.9+27 - UNRELEASED
 
-- ...
+### 🚀 Features
+
+- Add hints for autofill
 
 ## 1.6.8+26 - 2025/09/26
 
