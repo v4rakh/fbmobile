@@ -15,7 +15,7 @@ version: 1.6.9+27
 
 environment:
     sdk: ">=3.9.0 <4.0.0"
-    flutter: 3.35.4
+    flutter: ">=3.35.4 <3.36.0"
 
 dependency_overrides:
     intl: 0.20.2

@@ -3,24 +3,24 @@ on:
         branches:
             - master
     pull_request:
-        types: [opened, synchronize, reopened]
+        types: [ opened, synchronize, reopened ]
 jobs:
     build:
         runs-on: docker
         container:
-            image: ghcr.io/cirruslabs/flutter:3.35.4
+            image: ghcr.io/cirruslabs/flutter:3.35.7
         steps:
-            - name: Prepare requirements
-              run: |
-                  apt-get update
-                  apt-get install -y nodejs npm git
-                  rm -rf /var/lib/apt/lists/*
-            - uses: actions/checkout@v3
-            - name: Build
-              run: |
-                  flutter doctor
-                  flutter pub get
-                  flutter pub outdated
-                  flutter packages pub run build_runner build --delete-conflicting-outputs
-                  flutter analyze --no-pub --no-current-package lib/
-                  flutter build apk --debug
+            -   name: Prepare requirements
+                run: |
+                    apt-get update
+                    apt-get install -y nodejs npm git
+                    rm -rf /var/lib/apt/lists/*
+            -   uses: actions/checkout@v6
+            -   name: Build
+                run: |
+                    flutter doctor
+                    flutter pub get
+                    flutter pub outdated
+                    flutter packages pub run build_runner build --delete-conflicting-outputs
+                    flutter analyze --no-pub --no-current-package lib/
+                    flutter build apk --debug
