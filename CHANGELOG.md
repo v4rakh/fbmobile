@@ -10,6 +10,10 @@
 
 - Add fastlane metadata for automated descriptions in stores
 
+### ⚙️ Miscellaneous Tasks
+
+- Move to fastlane in the pipeline
+
 ## 1.6.8+26 - 2025/09/26
 
 ### 🐛 Bug Fixes

@@ -15,12 +15,18 @@ jobs:
                     apt-get update
                     apt-get install -y nodejs npm git
                     rm -rf /var/lib/apt/lists/*
+                    gem install bundler
+                    gem install fastlane -NV
             -   uses: actions/checkout@v6
-            -   name: Build
+                name: Checkout
+            -   name: Analysis
                 run: |
                     flutter doctor
                     flutter pub get
                     flutter pub outdated
                     flutter packages pub run build_runner build --delete-conflicting-outputs
                     flutter analyze --no-pub --no-current-package lib/
-                    flutter build apk --debug
+            -   name: Build
+                run: |
+                    cd android
+                    fastlane android build_debug
