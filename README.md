@@ -160,8 +160,8 @@ different platforms.
 
 * Copy `android/key.properties.example` to `android/key.properties`
 * Adjust properties matching your setup and folder structure
-* Point to the `android/fastlane/secrets/key.jks` you just extracted and ask for the store password.
-* Copy the `api-access.json` file into `android/fastlane/secrets/`
+* Point to the `fastlane/secrets/key.jks` you just extracted and ask for the store password.
+* Copy the `api-access.json` file into `fastlane/secrets/`
 
 ###### iOS
 

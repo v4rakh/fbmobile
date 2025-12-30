@@ -38,6 +38,11 @@ build/
 flutter_export_environment.sh
 .flutter-plugins-dependencies
 
+# Fastlane related
+**/fastlane/secrets/*
+!**/fastlane/secrets/.gitkeep
+**/fastlane/report.*
+
 # Android related
 **/android/**/gradle-wrapper.jar
 **/android/.gradle
@@ -46,9 +51,6 @@ flutter_export_environment.sh
 **/android/**/GeneratedPluginRegistrant.java
 **/android/**/gen/
 **/android/key.properties
-**/android/fastlane/secrets/*
-!**/android/fastlane/secrets/.gitkeep
-**/android/fastlane/report.*
 
 # iOS/XCode related
 **/ios/**/*.mode1v3

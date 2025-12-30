@@ -28,5 +28,4 @@ jobs:
                     flutter analyze --no-pub --no-current-package lib/
             -   name: Build
                 run: |
-                    cd android
                     fastlane android build_debug
