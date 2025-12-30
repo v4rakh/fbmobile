@@ -48,7 +48,6 @@ flutter_export_environment.sh
 **/android/key.properties
 **/android/fastlane/secrets/*
 !**/android/fastlane/secrets/.gitkeep
-**/android/fastlane/metadata/**
 **/android/fastlane/report.*
 
 # iOS/XCode related

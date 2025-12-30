@@ -70,7 +70,6 @@ Generate required entities by using these commands:
 
 ```shell
 # build once
-
 flutter packages pub run build_runner build --delete-conflicting-outputs
 
 # watch

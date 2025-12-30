@@ -1,0 +1,1 @@
+<p>This application is a mobile client for FileBin and it’s open source. It helps you to manage your pastes.</p><p>In order to use the application, you need access to a <a href='https://github.com/Bluewind/filebin' target='_blank' rel='nofollow noopener'>FileBin instance</a>.</p>

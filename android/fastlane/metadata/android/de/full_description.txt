@@ -1,0 +1,1 @@
+<p>Diese Anwendung ist ein mobiler Klient für FileBin der frei entwickelt wird. Es hilft, Ihre "Pastes" zu verwalten.</p><p>Um die Anwendung nutzen zu können, wird Zugriff auf eine <a href='https://github.com/Bluewind/filebin' target='_blank' rel='nofollow noopener'>FileBin Instanz</a>.</p> benötigt.</p>

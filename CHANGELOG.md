@@ -6,6 +6,10 @@
 
 - Add hints for autofill
 
+### 📚 Documentation
+
+- Add fastlane metadata for automated descriptions in stores
+
 ## 1.6.8+26 - 2025/09/26
 
 ### 🐛 Bug Fixes
