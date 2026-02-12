@@ -255,10 +255,7 @@ need to:
 
 ### Dependency updates
 
-Dependency updates are handled by Renovate using the `renovate.json5` file. The base branch is
-`master`.
-
-Updates undergo manual review.
+Run `flutter pub outdated` and update manually, providing a change to the primary branch.
 
 ### SDK updates
 
