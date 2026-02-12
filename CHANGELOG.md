@@ -6,6 +6,10 @@
 
 - Add hints for autofill
 
+### 🧪 Dependencies
+
+- Dependency upgrades
+
 ### 📚 Documentation
 
 - Add fastlane metadata for automated descriptions in stores
