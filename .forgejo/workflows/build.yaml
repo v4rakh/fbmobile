@@ -3,29 +3,22 @@ on:
         branches:
             - master
     pull_request:
-        types: [ opened, synchronize, reopened ]
+        types: [opened, synchronize, reopened]
 jobs:
     build:
-        runs-on: docker
-        container:
-            image: ghcr.io/cirruslabs/flutter:3.35.7
+        runs-on: native
         steps:
-            -   name: Prepare requirements
-                run: |
-                    apt-get update
-                    apt-get install -y nodejs npm git
-                    rm -rf /var/lib/apt/lists/*
-                    gem install bundler
-                    gem install fastlane -NV
-            -   uses: actions/checkout@v6
-                name: Checkout
-            -   name: Analysis
-                run: |
-                    flutter doctor
-                    flutter pub get
-                    flutter pub outdated
-                    flutter packages pub run build_runner build --delete-conflicting-outputs
-                    flutter analyze --no-pub --no-current-package lib/
-            -   name: Build
-                run: |
-                    fastlane android build_debug
+            - uses: actions/checkout@v6
+              name: Checkout
+
+            - name: Analysis
+              run: |
+                  nix run .#ci-shell -- flutter doctor
+                  nix run .#ci-shell -- flutter pub get
+                  nix run .#ci-shell -- flutter pub outdated
+                  nix run .#ci-shell -- flutter packages pub run build_runner build --delete-conflicting-outputs
+                  nix run .#ci-shell -- flutter analyze --no-pub --no-current-package lib/
+
+            - name: Build & Analyze
+              run: |
+                  nix run .#ci-shell -- fastlane android build_debug

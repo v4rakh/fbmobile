@@ -11,10 +11,6 @@
 .history
 .svn/
 
-### direnv & nix
-.direnv
-!flake.lock
-
 # IntelliJ related
 *.iml
 *.ipr
