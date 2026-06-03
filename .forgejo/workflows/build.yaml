@@ -13,10 +13,8 @@ jobs:
 
             - name: Analysis
               run: |
-                  nix run .#ci-shell -- flutter doctor
                   nix run .#ci-shell -- flutter pub get
                   nix run .#ci-shell -- flutter pub outdated
-                  nix run .#ci-shell -- flutter packages pub run build_runner build --delete-conflicting-outputs
                   nix run .#ci-shell -- flutter analyze --no-pub --no-current-package lib/
 
             - name: Build & Analyze
