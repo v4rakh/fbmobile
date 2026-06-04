@@ -11,12 +11,11 @@ jobs:
             - uses: actions/checkout@v6
               name: Checkout
 
-            - name: Analysis
-              run: |
-                  nix run .#ci-shell -- flutter pub get
-                  nix run .#ci-shell -- flutter pub outdated
-                  nix run .#ci-shell -- flutter analyze --no-pub --no-current-package lib/
-
             - name: Build & Analyze
               run: |
                   nix run .#ci-shell -- fastlane android build_debug
+
+            - name: Analysis
+              run: |
+                  nix run .#ci-shell -- flutter pub outdated
+                  nix run .#ci-shell -- flutter analyze --no-pub --no-current-package lib/
